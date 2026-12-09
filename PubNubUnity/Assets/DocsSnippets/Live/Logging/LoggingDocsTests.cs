@@ -4,6 +4,7 @@ using PubnubApi;
 // snippet.end
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -251,23 +252,69 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Logging {
                     LogLevel = PubnubLogLevel.None,
                 };
                 var live = DocsClients.Track(PubnubUnityUtils.NewUnityPubnub(liveConfiguration));
-                live.SetLogger(new PubnubUnityConsoleLoggerExample());
+                // The logger keeps the levels it receives and no text, so the keys in the configuration block stay off the console.
+                var logger = new CountingLogger();
+                live.SetLogger(logger);
+                // Pinned behavior: attaching a logger at log level none still writes the configuration block once, at debug.
+                // Pubnub.SetLogger calls the logger it is given directly (Pubnub.cs:1204), so the level check of PubnubLogModule
+                // (PubnubLogModule.cs:61 and :62) does not run for that entry. Creating the client writes nothing, because the
+                // creation entry goes through that check (Pubnub.cs:1296).
+                Assert.That(logger.Levels, Is.EqualTo(new[] { "DEBUG" }),
+                    "attaching a logger at log level none did not write exactly one debug entry");
+                Assert.That(logger.ConfigurationEntries, Is.EqualTo(1),
+                    "the entry written when the logger was attached is not the configuration block");
+
                 var result = await live.Time().ExecuteAsync();
                 Assertions.NoError(result.Status, "time with the live open keys and log level none");
                 await Task.Delay(TimeSpan.FromSeconds(1));
-                Assert.That(Log.Entries.Any(entry => IsLoggerLine(entry.Message)), Is.False,
-                    "a client with log level none wrote a logger entry");
+                Assert.That(logger.Levels.Length, Is.EqualTo(1),
+                    "a client with log level none wrote a logger entry for the request");
+            }
+        }
+
+        /// <summary>A logger that records the level of every entry it receives, and never the text.</summary>
+        private sealed class CountingLogger : IPubnubLogger {
+            private readonly object gate = new object();
+            private readonly List<string> levels = new List<string>();
+            private int configurationEntries;
+
+            /// <summary>The level of each entry, oldest first.</summary>
+            public string[] Levels {
+                get {
+                    lock (gate) {
+                        return levels.ToArray();
+                    }
+                }
+            }
+
+            /// <summary>The number of entries that carry the configuration block of a client.</summary>
+            public int ConfigurationEntries {
+                get {
+                    lock (gate) {
+                        return configurationEntries;
+                    }
+                }
+            }
+
+            public void Trace(string logMessage) => Record("TRACE", logMessage);
+            public void Debug(string logMessage) => Record("DEBUG", logMessage);
+            public void Info(string logMessage) => Record("INFO", logMessage);
+            public void Warn(string logMessage) => Record("WARN", logMessage);
+            public void Error(string logMessage) => Record("ERROR", logMessage);
+
+            private void Record(string level, string logMessage) {
+                lock (gate) {
+                    levels.Add(level);
+                    if (logMessage != null && logMessage.Contains("Create with configuration:")) {
+                        configurationEntries++;
+                    }
+                }
             }
         }
 
         /// <summary>The console entries of the Debug level, written by the custom logger or the SDK at that level.</summary>
         private int DebugEntries() {
             return Log.Entries.Count(entry => entry.Message.Contains("[DEBUG]"));
-        }
-
-        private static bool IsLoggerLine(string message) {
-            return message.Contains("[TRACE]") || message.Contains("[DEBUG]") || message.Contains("[INFO]")
-                || message.Contains("[WARN]") || message.Contains("[ERROR]");
         }
     }
 }

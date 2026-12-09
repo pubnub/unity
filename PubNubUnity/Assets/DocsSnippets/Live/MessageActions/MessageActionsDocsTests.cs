@@ -82,6 +82,12 @@ namespace PubnubApi.Unity.DocsSnippets.Live.MessageActions {
                 var recorder = DocsClients.RecorderOf(pubnub);
                 var mark = recorder.Mark();
 
+                // Pinned behavior: the sample's Execute call throws ArgumentException before any request is sent. The request
+                // query gets the sample's uuid (RemoveMessageActionOperation.cs:258) and the client's user id (Middleware.cs:36).
+                // Middleware.cs:76 merges them with Union, which keeps both entries because their values differ, and then
+                // ToDictionary throws on the duplicate key. Execute reaches that line synchronously, at
+                // RemoveMessageActionOperation.cs:84 and :143, so the exception surfaces in the sample's call.
+                var thrown = Assert.Throws<ArgumentException>(() => {
                 // snippet.remove_message_action_basic_usage
                         pubnub.RemoveMessageAction()
                             .Channel("my_channel")
@@ -93,13 +99,13 @@ namespace PubnubApi.Unity.DocsSnippets.Live.MessageActions {
                                 //empty result of type PNRemoveMessageActionResult.
                             }));
                 // snippet.end
+                });
 
-                // Pinned behavior: the sample's fixed timetokens name no action of the channel, and the service answers the
-                // removal with HTTP 400. The sample's callback prints nothing, so the status of the request is the only answer
-                // to pin. The sample passes a Uuid, which the request carries as a query parameter.
-                var removeCall = await recorder.WaitFor(PNOperationType.PNRemoveMessageActionOperation, RecordTimeout, mark);
-                Assert.That(removeCall.StatusCode, Is.EqualTo(400),
-                    "remove_message_action_basic_usage with the fixed timetokens was not answered with 400");
+                Assert.That(thrown.Message, Does.Contain("uuid"),
+                    "remove_message_action_basic_usage did not fail on the uuid query parameter");
+                Assert.That(recorder.Calls.Any(call => call.Index >= mark
+                        && call.Operation == PNOperationType.PNRemoveMessageActionOperation), Is.False,
+                    "remove_message_action_basic_usage sent a request before it failed");
 
                 // The live copy: a real message and its real timetoken.
                 var message = await pubnub.Publish().Channel(Resources.MyChannel).Message("hello").ExecuteAsync();
