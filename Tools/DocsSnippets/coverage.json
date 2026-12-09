@@ -46,6 +46,204 @@
       "mode": "live"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "create_entity_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.CreateEntityBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_entity_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetEntityBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_entities_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetEntitiesBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "set_entity_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.SetEntityBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "update_entity_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.UpdateEntityBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "remove_entity_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.RemoveEntityBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "create_relationship_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.CreateRelationshipBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_relationship_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetRelationshipBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_relationships_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetRelationshipsBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "set_relationship_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.SetRelationshipBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "update_relationship_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.UpdateRelationshipBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "remove_relationship_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.RemoveRelationshipBasicUsage",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_entities_filter_fast",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetEntitiesFilterFast",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_entities_filter",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetEntitiesFilter",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_entities_pagination",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetEntitiesPagination",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "update_entity_multiple_operations",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.UpdateEntityMultipleOperations",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_relationships_by_entity_b_id",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetRelationshipsByEntityBId",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_relationships_filter_fast",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetRelationshipsFilterFast",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_relationships_filter",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetRelationshipsFilter",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "get_relationships_pagination",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.GetRelationshipsPagination",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "data_sync_event_listener",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.DataSyncEventListener",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
+      "id": "subscribe_to_projection_channels",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests.SubscribeToProjectionChannels",
+      "group": "datasync-entities",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
       "id": "using",
       "class": "",

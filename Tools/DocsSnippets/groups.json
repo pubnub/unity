@@ -67,6 +67,15 @@
       "classes": [
         "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDataSyncDocsTests"
       ]
+    },
+    {
+      "name": "datasync-entities",
+      "roles": [
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests"
+      ]
     }
   ]
 }
