@@ -46,8 +46,224 @@
       "mode": "live"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "id": "custom_logger",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests.CustomLogger",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "id": "enable_logging",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests.EnableLogging",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "id": "multiple_loggers",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests.MultipleLoggers",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "id": "disable_logging",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests.DisableLogging",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "init",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.Init",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "encrypt_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.EncryptBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "encrypt_file_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.EncryptFileBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "encrypt_file_bytes_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.EncryptFileBytesBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "decrypt_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.DecryptBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "decrypt_file_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.DecryptFileBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "decrypt_file_bytes_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.DecryptFileBytesBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "disconnect_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.DisconnectBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "get_subscribed_channel_groups_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.GetSubscribedChannelGroupsBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "get_subscribed_channels_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.GetSubscribedChannelsBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "reconnect_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.ReconnectBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "id": "create_push_payload_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.CreatePushPayloadBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Push/PushDocsTests.cs",
+      "id": "pubnub_init",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests.PubnubInit",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Push/PushDocsTests.cs",
+      "id": "list_channels_for_device_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests.ListChannelsForDeviceBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Push/PushDocsTests.cs",
+      "id": "remove_device_from_channel_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests.RemoveDeviceFromChannelBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Push/PushDocsTests.cs",
+      "id": "remove_all_push_notifications_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests.RemoveAllPushNotificationsBasicUsage",
+      "group": "push-misc",
+      "role": "open",
+      "mode": "live"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
       "id": "add_to_group",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Misc/PubnubCleanupExample.cs",
+      "id": "cleanup_basic_usage",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Push/AddPushNotificationsExample.cs",
+      "id": "add_device_to_channel_basic_usage",
       "class": "",
       "test": "",
       "group": "",
@@ -61,6 +277,20 @@
       "class": "AddChannelsToGroupExample",
       "test": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests.AddToGroup",
       "group": "channel-groups",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Misc/PubnubCleanupExample.cs",
+      "class": "PubnubCleanupExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.PubnubCleanupExampleDocsTests.CleanupBasicUsage",
+      "group": "push-misc",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Push/AddPushNotificationsExample.cs",
+      "class": "AddPushNotificationsExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Push.AddPushNotificationsExampleDocsTests.AddDeviceToChannelBasicUsage",
+      "group": "push-misc",
       "mode": "live"
     }
   ]

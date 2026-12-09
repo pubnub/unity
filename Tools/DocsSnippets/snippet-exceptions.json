@@ -4,6 +4,16 @@
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
       "ids": ["add_to_group"],
       "reason": "Whole-file copy of the published sample. Its region sits in the sample's Start method, which the AddChannelsToGroupExampleDocsTests class runs."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Push/AddPushNotificationsExample.cs",
+      "ids": ["add_device_to_channel_basic_usage"],
+      "reason": "Whole-file copy of the published sample. Its region is the sample's Start method, which the AddPushNotificationsExampleDocsTests class runs."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Misc/PubnubCleanupExample.cs",
+      "ids": ["cleanup_basic_usage"],
+      "reason": "Whole-file copy of the published sample. Its region is the sample's OnApplicationQuit method, which the PubnubCleanupExampleDocsTests class calls through reflection."
     }
   ]
 }

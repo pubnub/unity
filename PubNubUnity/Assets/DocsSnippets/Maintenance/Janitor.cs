@@ -48,6 +48,17 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                         "delete channel group " + group,
                         () => client.DeleteChannelGroup().ChannelGroup(group).ExecuteAsync());
                 }
+
+                // Push area: the FCM registrations of the push docs tests. The APNs device id of the samples is not a device
+                // token, so the tests remove its registrations in their own teardown and the janitor does not list it.
+                foreach (var device in Support.Resources.PushFcmDevices) {
+                    await report.CallAsync(
+                        "remove the FCM registrations of " + device,
+                        () => client.RemoveAllPushNotificationsFromDeviceWithPushToken()
+                            .PushType(PNPushType.FCM)
+                            .DeviceId(device)
+                            .ExecuteAsync());
+                }
             } finally {
                 client.Destroy();
             }
