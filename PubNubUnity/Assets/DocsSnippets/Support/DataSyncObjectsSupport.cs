@@ -36,7 +36,7 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
             var removals = new List<PNStatus> {
                 await RemoveMembershipAsync(server, Resources.AliceMembership),
                 await RemoveUserAsync(server, Resources.SneakerUser),
-                await RemoveUserAsync(server, Resources.SneakerSeller),
+                await RemoveUserAsync(server, Resources.ProductSeller),
                 await RemoveChannelAsync(server, Resources.SummerChannel),
             };
             return removals.Select(Reportable).FirstOrDefault(status => status != null);

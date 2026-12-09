@@ -346,7 +346,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
 
             async Task RunAsync() {
                 var recorder = DocsClients.RecorderOf(pubnub);
-                var watch = await MessagingWatch.Start(DocsClients.Observer(Role.Open), new[] { Resources.FireChannel });
+                var watch = await MessagingWatch.Start(DocsClients.Observer(Role.Open), new[] { Resources.SampleMyChannel });
                 var mark = recorder.Mark();
 
                 // snippet.fire_basic_usage

@@ -41,11 +41,8 @@ on:
           - messaging
           - messaging-datasync
           - access-manager
-
-          - datasync-entities
-
           - datasync-objects
-
+          - datasync-entities
           - getting-started-config
       strict:
         description: 'Fail the offline job on each golden that has no new location yet. Off until every id is ported.'

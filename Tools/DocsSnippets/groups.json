@@ -82,21 +82,21 @@
       ]
     },
     {
-      "name": "datasync-entities",
-      "roles": [
-        "datasync"
-      ],
-      "classes": [
-        "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests"
-      ]
-    },
-    {
       "name": "datasync-objects",
       "roles": [
         "datasync"
       ],
       "classes": [
         "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests"
+      ]
+    },
+    {
+      "name": "datasync-entities",
+      "roles": [
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests"
       ]
     },
     {

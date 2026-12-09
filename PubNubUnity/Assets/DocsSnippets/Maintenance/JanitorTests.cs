@@ -12,7 +12,7 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
         public IEnumerator CleansTheListedChannelGroups() {
             // Throws, naming the missing variables, when the open keyset is not configured. A skipped role would pass silently.
             Env.KeysOf(Role.Open);
-            yield return Janitor.RunAsync(new[] { Role.Open }).AsCoroutine();
+            yield return Janitor.RunAsync(new[] { Role.Open, Role.Pam, Role.DataSync }).AsCoroutine();
         }
     }
 }

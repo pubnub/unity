@@ -132,9 +132,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         /// <summary>The second channel of the here now samples.</summary>
         public const string CoolChannel2 = "coolChannel2";
 
-        /// <summary>The channel of the fire sample.</summary>
-        public const string FireChannel = "my-channel";
-
         /// <summary>The channel of the signal sample.</summary>
         public const string SignalChannel = "foo";
 
@@ -221,7 +218,7 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         /// <summary>The admin projection channel of the product, which the projection docs sample subscribes to.</summary>
         public const string SneakerAdminProjection = "__admin__product-sneaker-42";
 
-        /// <summary>The seller user the relationship samples use as entity A of the ProductOwner relationship.</summary>
+        /// <summary>The seller user the relationship samples use as entity A of the ProductOwner relationship. The DataSync user tests remove it too, so the user count of the keyset is exact.</summary>
         public const string ProductSeller = "seller-bob";
 
         /// <summary>The ProductOwner relationship between the seller and the product that the relationship samples read and change.</summary>
@@ -232,9 +229,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         /// <summary>The DataSync user the user and membership samples create, read, change and remove.</summary>
         public const string SneakerUser = "user-alice";
 
-        /// <summary>The second DataSync user. The tests remove it so the user count of the keyset is exact.</summary>
-        public const string SneakerSeller = "seller-bob";
-
         /// <summary>The DataSync channel the channel and membership samples create, read, change and remove.</summary>
         public const string SummerChannel = "channel-summer-sale";
 
@@ -242,7 +236,7 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         public const string AliceMembership = "membership-alice-summer-sale";
 
         /// <summary>The DataSync users the janitor removes.</summary>
-        public static readonly IReadOnlyList<string> DataSyncUserIds = new[] { SneakerUser, SneakerSeller };
+        public static readonly IReadOnlyList<string> DataSyncUserIds = new[] { SneakerUser, ProductSeller };
 
         /// <summary>The DataSync channels the janitor removes.</summary>
         public static readonly IReadOnlyList<string> DataSyncChannelIds = new[] { SummerChannel };

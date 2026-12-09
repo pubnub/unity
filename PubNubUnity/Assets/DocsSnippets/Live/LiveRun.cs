@@ -29,7 +29,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live {
             // Throws, naming the missing variables, when the open keyset is not configured.
             Env.KeysOf(Role.Open);
             if (Env.Switch("LIVE_JANITOR", true)) {
-                await Janitor.RunAsync(new[] { Role.Open });
+                await Janitor.RunAsync(new[] { Role.Open, Role.Pam, Role.DataSync });
             }
         }
     }

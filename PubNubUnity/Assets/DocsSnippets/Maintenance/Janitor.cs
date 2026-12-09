@@ -13,7 +13,7 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
         private const string JanitorUser = "docs-snippets-janitor";
 
         /// <summary>Cleans the listed names on every role with keys, prints one summary line per role, and throws when a call failed.</summary>
-        /// <param name="roles">The roles to clean.</param>
+        /// <param name="roles">The roles to clean. A role without keys is skipped with a line in the log.</param>
         public static async Task RunAsync(IReadOnlyCollection<Role> roles) {
             var failed = new List<string>();
             foreach (var role in roles) {
@@ -41,19 +41,22 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
         }
 
         private static async Task CleanRoleAsync(Role role, Report report) {
+            // DataSync keyset: the entities first, because the ProductOwner relationship refers to the seller user.
             if (role == Role.DataSync) {
+                await CleanDataSyncEntitiesAsync(report);
                 await CleanDataSyncObjectsAsync(report);
                 return;
             }
 
+            // Access Manager keyset: only its application level grant is revoked.
+            if (role == Role.Pam) {
+                await RevokeApplicationGrantAsync(report);
+                return;
+            }
+
+            // Open keyset: the channel groups, App Context, history, push, messaging and getting started tests.
             var client = NewClient(role, JanitorUser);
             try {
-                // Access Manager (access-manager group): the pam keyset revokes its application level grant before the tests
-                // run, so a client without a token is refused as the tests expect.
-                if (role == Role.Pam) {
-                    await RevokeApplicationGrantAsync(role, report);
-                }
-
                 foreach (var group in Support.Resources.ChannelGroups) {
                     await report.CallAsync(
                         "delete channel group " + group,
@@ -80,39 +83,30 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                             .ExecuteAsync());
                 }
 
-                // The messaging docs tests (Publish and Presence samples) use the open keyset only.
-                if (role == Role.Open) {
-                    foreach (var group in Support.Resources.MessagingChannelGroups) {
-                        await report.CallAsync(
-                            "delete channel group " + group,
-                            () => client.DeleteChannelGroup().ChannelGroup(group).ExecuteAsync());
-                    }
-
-                    foreach (var channel in Support.Resources.MessagingChannelMetadata) {
-                        await report.CallAsync(
-                            "remove channel metadata " + channel,
-                            () => client.RemoveChannelMetadata().Channel(channel).ExecuteAsync());
-                    }
-
-                    foreach (var uuid in Support.Resources.MessagingUuidMetadata) {
-                        await report.CallAsync(
-                            "remove user metadata " + uuid,
-                            () => client.RemoveUuidMetadata().Uuid(uuid).ExecuteAsync());
-                    }
+                // Messaging docs tests (Publish and Presence samples).
+                foreach (var group in Support.Resources.MessagingChannelGroups) {
+                    await report.CallAsync(
+                        "delete channel group " + group,
+                        () => client.DeleteChannelGroup().ChannelGroup(group).ExecuteAsync());
                 }
 
-                // DataSync entities and relationships (Live/DataSync/DataSyncEntitiesDocsTests). The DataSync keyset has Access
-                // Manager on, so the removals use a client with the secret key.
-                if (role == Role.DataSync) {
-                    await CleanDataSyncEntitiesAsync(report);
+                foreach (var channel in Support.Resources.MessagingChannelMetadata) {
+                    await report.CallAsync(
+                        "remove channel metadata " + channel,
+                        () => client.RemoveChannelMetadata().Channel(channel).ExecuteAsync());
+                }
+
+                foreach (var uuid in Support.Resources.MessagingUuidMetadata) {
+                    await report.CallAsync(
+                        "remove user metadata " + uuid,
+                        () => client.RemoveUuidMetadata().Uuid(uuid).ExecuteAsync());
+                }
 
                 // Getting started docs tests: the history of the channel the getting started samples publish to.
-                if (role == Role.Open) {
-                    foreach (var channel in Support.Resources.GettingStartedChannels) {
-                        await report.CallAsync(
-                            "delete history of " + channel,
-                            () => client.DeleteMessages().Channel(channel).ExecuteAsync());
-                    }
+                foreach (var channel in Support.Resources.GettingStartedChannels) {
+                    await report.CallAsync(
+                        "delete history of " + channel,
+                        () => client.DeleteMessages().Channel(channel).ExecuteAsync());
                 }
             } finally {
                 client.Destroy();
@@ -158,28 +152,23 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
             }
         }
 
-        // Access Manager (access-manager group): the grant call needs the secret key, so it runs on its own client.
-        private static async Task RevokeApplicationGrantAsync(Role role, Report report) {
-            var keys = Env.KeysOf(role);
-
-        // DataSync users, channels and memberships (datasync-objects group). The DataSync keyset has Access Manager on, so the
-        // janitor removes them with a client that holds the secret key. The memberships go first, then the users and channels.
-        private static async Task CleanDataSyncObjectsAsync(Report report) {
-            var keys = Env.KeysOf(Role.DataSync);
-            var config = new PNConfiguration(new UserId(JanitorUser)) {
-                PublishKey = keys.PublishKey,
-                SubscribeKey = keys.SubscribeKey,
-                SecretKey = keys.SecretKey,
-            };
-            var server = PubnubApi.Unity.PubnubUnityUtils.NewUnityPubnub(config);
+        // Access Manager (access-manager group): the pam keyset revokes its application level grant before the tests run, so a
+        // client without a token is refused as the tests expect. The grant call needs the secret key.
+        private static async Task RevokeApplicationGrantAsync(Report report) {
+            var server = NewSecretClient(Role.Pam, JanitorUser);
             try {
                 await report.CallAsync(
                     "revoke the application level grant",
                     () => server.Grant().Read(false).Write(false).Manage(false).Delete(false).TTL(1).ExecuteAsync());
             } finally {
                 server.Destroy();
+            }
+        }
 
-            var client = PubnubApi.Unity.PubnubUnityUtils.NewUnityPubnub(config);
+        // DataSync users, channels and memberships (datasync-objects group). The DataSync keyset has Access Manager on, so the
+        // janitor removes them with a client that holds the secret key. The memberships go first, then the users and channels.
+        private static async Task CleanDataSyncObjectsAsync(Report report) {
+            var client = NewSecretClient(Role.DataSync, JanitorUser);
             try {
                 foreach (var id in Support.Resources.DataSyncMembershipIds) {
                     await report.StatusAsync(
