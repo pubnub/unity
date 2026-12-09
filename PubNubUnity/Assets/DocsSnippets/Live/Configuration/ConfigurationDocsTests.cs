@@ -191,7 +191,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Configuration {
 
             DocsClients.Track(pubnub);
             Assert.That(pnConfiguration.SubscribeKey == "my_subkey", Is.True, "init_read_only subscribe key differs");
-            Assert.That(pnConfiguration.PublishKey, Is.Null, "init_read_only sets a publish key");
+            Assert.That(pnConfiguration.PublishKey, Is.Empty, "the read-only config of init_read_only leaves PublishKey empty");
             Assert.That(pubnub.GetCurrentUserId().ToString(), Is.EqualTo(Resources.SampleUser),
                 "the client of init_read_only does not carry the documented user id");
             yield return null;
