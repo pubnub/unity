@@ -226,5 +226,28 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         /// <summary>The ProductOwner relationship between the seller and the product that the relationship samples read and change.</summary>
         public const string ProductOwnerRelationship = "rel-bob-owns-sneaker-42";
+
+        // DataSync users, channels and memberships (datasync-objects group).
+
+        /// <summary>The DataSync user the user and membership samples create, read, change and remove.</summary>
+        public const string SneakerUser = "user-alice";
+
+        /// <summary>The second DataSync user. The tests remove it so the user count of the keyset is exact.</summary>
+        public const string SneakerSeller = "seller-bob";
+
+        /// <summary>The DataSync channel the channel and membership samples create, read, change and remove.</summary>
+        public const string SummerChannel = "channel-summer-sale";
+
+        /// <summary>The DataSync membership of the sample user in the sample channel.</summary>
+        public const string AliceMembership = "membership-alice-summer-sale";
+
+        /// <summary>The DataSync users the janitor removes.</summary>
+        public static readonly IReadOnlyList<string> DataSyncUserIds = new[] { SneakerUser, SneakerSeller };
+
+        /// <summary>The DataSync channels the janitor removes.</summary>
+        public static readonly IReadOnlyList<string> DataSyncChannelIds = new[] { SummerChannel };
+
+        /// <summary>The DataSync memberships the janitor removes.</summary>
+        public static readonly IReadOnlyList<string> DataSyncMembershipIds = new[] { AliceMembership };
     }
 }
