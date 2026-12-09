@@ -80,6 +80,15 @@
         "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDataSyncDocsTests",
         "PubnubApi.Unity.DocsSnippets.Live.AccessManager.GrantTokenExampleDocsTests"
       ]
+    },
+    {
+      "name": "datasync-entities",
+      "roles": [
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests"
+      ]
     }
   ]
 }

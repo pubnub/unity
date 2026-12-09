@@ -95,8 +95,27 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                             () => client.RemoveUuidMetadata().Uuid(uuid).ExecuteAsync());
                     }
                 }
+
+                // DataSync entities and relationships (Live/DataSync/DataSyncEntitiesDocsTests). The DataSync keyset has Access
+                // Manager on, so the removals use a client with the secret key.
+                if (role == Role.DataSync) {
+                    await CleanDataSyncEntitiesAsync(report);
+                }
             } finally {
                 client.Destroy();
+            }
+        }
+
+        // DataSync entities and relationships: the fixed relationship, product and seller of the entity docs tests.
+        private static async Task CleanDataSyncEntitiesAsync(Report report) {
+            var server = NewSecretClient(Role.DataSync, JanitorUser);
+            try {
+                var failure = await Support.DataSyncEntitiesSupport.RemoveFixedAsync(server);
+                if (failure != null) {
+                    report.Failed("remove the DataSync entities and relationships", failure.Category + " status " + failure.StatusCode + " " + failure.ErrorData?.Information);
+                }
+            } finally {
+                server.Destroy();
             }
         }
 
@@ -149,6 +168,16 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
             var config = new PNConfiguration(new UserId(userId)) {
                 PublishKey = keys.PublishKey,
                 SubscribeKey = keys.SubscribeKey,
+            };
+            return PubnubApi.Unity.PubnubUnityUtils.NewUnityPubnub(config);
+        }
+
+        private static Pubnub NewSecretClient(Role role, string userId) {
+            var keys = Env.KeysOf(role);
+            var config = new PNConfiguration(new UserId(userId)) {
+                PublishKey = keys.PublishKey,
+                SubscribeKey = keys.SubscribeKey,
+                SecretKey = keys.SecretKey,
             };
             return PubnubApi.Unity.PubnubUnityUtils.NewUnityPubnub(config);
         }

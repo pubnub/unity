@@ -214,5 +214,17 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         /// <summary>The user metadata the messaging tests set, which the janitor removes.</summary>
         public static readonly IReadOnlyList<string> MessagingUuidMetadata = new[] { UserMetadataId };
+
+        // DataSync entities and relationships (Live/DataSync/DataSyncEntitiesDocsTests). The product is SneakerProduct, defined
+        // with the messaging names. The janitor removes that product, the relationship and the seller.
+
+        /// <summary>The admin projection channel of the product, which the projection docs sample subscribes to.</summary>
+        public const string SneakerAdminProjection = "__admin__product-sneaker-42";
+
+        /// <summary>The seller user the relationship samples use as entity A of the ProductOwner relationship.</summary>
+        public const string ProductSeller = "seller-bob";
+
+        /// <summary>The ProductOwner relationship between the seller and the product that the relationship samples read and change.</summary>
+        public const string ProductOwnerRelationship = "rel-bob-owns-sneaker-42";
     }
 }
