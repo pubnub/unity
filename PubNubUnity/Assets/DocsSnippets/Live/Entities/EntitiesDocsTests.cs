@@ -15,7 +15,7 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
     /// <summary>
-    /// Live tests of the App Context docs samples in Assets/Snippets/Entities/EntitiesSample.cs: user and channel metadata,
+    /// Live tests of the App Context docs samples in Entities/EntitiesSample.cs: user and channel metadata,
     /// memberships and channel members. The text between a start marker and its end marker is the published sample. The
     /// arrangement is above it and the assertions below it. The static pubnub field is the recording client of the open
     /// keyset, assigned in SetUp, so the samples that use the shared client send their requests with the live keys. The

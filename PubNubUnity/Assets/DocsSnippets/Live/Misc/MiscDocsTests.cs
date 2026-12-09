@@ -14,7 +14,7 @@ using UnityEngine.TestTools;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Misc {
     /// <summary>
-    /// Live tests of the miscellaneous docs samples (Assets/Snippets/Misc/MiscSample.cs). The text between a start marker and
+    /// Live tests of the miscellaneous docs samples (Misc/MiscSample.cs). The text between a start marker and
     /// its end marker is the published sample. The arrangement is above it and the assertions below it. The static pubnub field
     /// is the recording client of the open keyset, assigned in SetUp. The file samples read and write files in the working
     /// folder, so the tests create the files they read and delete every file they create.

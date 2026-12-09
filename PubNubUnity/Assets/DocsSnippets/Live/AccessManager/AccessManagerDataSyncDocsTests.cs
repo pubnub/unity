@@ -15,7 +15,7 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.AccessManager {
     /// <summary>
-    /// Live tests of the DataSync token docs samples (Assets/Snippets/AccessManager/AccessManagerSample.cs). The DataSync keyset
+    /// Live tests of the DataSync token docs samples (AccessManager/AccessManagerSample.cs). The DataSync keyset
     /// needs a token for its DataSync objects, and its grants need the secret key of the DataSync keyset. The sample prints the
     /// token, and the test revokes it.
     /// </summary>

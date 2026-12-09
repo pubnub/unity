@@ -108,16 +108,16 @@ The live tests share these helpers in `PubNubUnity/Assets/DocsSnippets/Support/`
 - `docs-snippets.sh`: the offline commands, and the `run` and `janitor` commands that start the editor.
 
 The tests read the Unity folders as text. `PubNubUnity/Assets/DocsSnippets/Live` and `.../Samples` hold the marked
-tests and samples, `.../Support/Resources.cs` holds the fixed names, and `PubNubUnity/Assets/Snippets` holds the
-published samples. A missing folder counts as empty, so the offline tests pass before those folders exist.
+tests and whole-file samples, and `.../Support/Resources.cs` holds the fixed names. A missing folder counts as empty, so
+the offline tests pass before those folders exist.
 
 The live tests are compiled by Unity, not by this project. They are in the assembly `PubNub.DocsSnippets.Tests`, which
 has the define constraints `UNITY_INCLUDE_TESTS` and `PUBNUB_DOCS_SNIPPETS`. The second one keeps the live tests out of
 the test run of `run-tests.yml`, because only `run` and `janitor` define it.
 
-Each whole-file sample in `Samples/` is a byte-identical copy of its published file in `PubNubUnity/Assets/Snippets`.
-The region of that copy has no test method of its own, so `snippet-exceptions.json` lists it, and its test class names
-the sample class (rule H5).
+Each whole-file sample in `Samples/` is a byte-identical copy of the file that the docs embed. Copy it without edits, so
+the published text and the file stay the same. A whole-file sample has no test method of its own, so
+`snippet-exceptions.json` lists its region, and its test class names the sample class (rule H5).
 
 ## Continuous integration
 
@@ -231,13 +231,16 @@ and that every Unity embed in the docs is covered by a test.
 snippet entry is `{ "path", "id", "found", "text" }`. The goldens come from the embeds inventory, a TSV with
 `repo_file` and `id` columns. Each unique pair becomes one entry. The generator reads the files from a git archive of
 the ref, so uncommitted changes in the working tree do not affect it, and it refuses CRLF line endings, because the
-docs fetch LF bytes.
+docs fetch LF bytes. The old sample files live at `PubNubUnity/Assets/Snippets` in the history before the samples moved
+to `PubNubUnity/Assets/DocsSnippets`. Regenerate from a ref that still holds that folder, such as the commit before the
+move, because the default `origin/master` no longer has it once the move is merged.
 
 ```bash
 Tools/DocsSnippets/docs-snippets.sh goldens <pairs.tsv> --ref origin/master
 ```
 
-`repoint.json` holds `entries`, `wholeFiles` and `newSamples`. An id entry is:
+`repoint.json` holds `entries`, `wholeFiles` and `newSamples`. An id entry is below. The entries for ids that moved out of
+the old `PubNubUnity/Assets/Snippets` folder keep that folder as their `oldPath`, which records where the text came from:
 
 ```json
 { "oldPath": "PubNubUnity/Assets/Snippets/<Area>/<File>.cs", "oldId": "<id>",

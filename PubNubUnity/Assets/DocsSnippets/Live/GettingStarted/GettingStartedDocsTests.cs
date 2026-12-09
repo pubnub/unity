@@ -16,7 +16,7 @@ using Resources = PubnubApi.Unity.DocsSnippets.Support.Resources;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.GettingStarted {
     /// <summary>
-    /// Live tests of the getting started docs samples (Assets/Snippets/GettingStarted/GettingStartedSample.cs). The text between
+    /// Live tests of the getting started docs samples (GettingStarted/GettingStartedSample.cs). The text between
     /// a start marker and its end marker is the published sample. The arrangement is above it and the assertions below it.
     /// The static pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples that use the
     /// shared client send their requests with the live keys.

@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.MessageActions {
     /// <summary>
-    /// Live tests of the message actions docs samples (Assets/Snippets/MessageActions/MessageActionsSample.cs). The text
+    /// Live tests of the message actions docs samples (MessageActions/MessageActionsSample.cs). The text
     /// between a start marker and its end marker is the published sample. The arrangement is above it and the assertions
     /// below it. The static pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples
     /// that use the shared client send their requests with the live keys.

@@ -15,7 +15,7 @@ using UnityEngine.TestTools;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Logging {
     /// <summary>
-    /// Live tests of the logging docs samples (Assets/Snippets/Logging/LoggingSample.cs). The text between a start marker and
+    /// Live tests of the logging docs samples (Logging/LoggingSample.cs). The text between a start marker and
     /// its end marker is the published sample. The arrangement is above it and the assertions below it. The samples use
     /// placeholder keys, so the tests that need a request build a client with the live open keys. The loggers write to the
     /// Unity console, so the tests read the console capture of the test.

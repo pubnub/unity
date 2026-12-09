@@ -16,7 +16,7 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
     /// <summary>
-    /// Live tests of the publish and subscribe docs samples (Assets/Snippets/Publish/PublishSubscribeSample.cs). The text
+    /// Live tests of the publish and subscribe docs samples (Publish/PublishSubscribeSample.cs). The text
     /// between a start marker and its end marker is the published sample. The arrangement is above it and the assertions
     /// below it. The static pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples that
     /// use the shared client send their requests with the live keys.

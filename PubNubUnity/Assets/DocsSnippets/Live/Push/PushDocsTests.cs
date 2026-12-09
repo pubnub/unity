@@ -9,7 +9,7 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Push {
     /// <summary>
-    /// Live tests of the push docs samples (Assets/Snippets/Push/PushSample.cs). The text between a start marker and its end
+    /// Live tests of the push docs samples (Push/PushSample.cs). The text between a start marker and its end
     /// marker is the published sample. The arrangement is above it and the assertions below it. The static pubnub field is the
     /// recording client of the open keyset, assigned in SetUp, so the samples that use the shared client send their requests
     /// with the live keys. The samples print each result with Debug.Log, so the tests read the console for the results.

@@ -17,7 +17,7 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.DataSync {
     /// <summary>
-    /// Live tests of the DataSync users, channels and memberships docs samples (Assets/Snippets/DataSync/DataSyncSample.cs),
+    /// Live tests of the DataSync users, channels and memberships docs samples (DataSync/DataSyncSample.cs),
     /// and of its pubnub_init region. The samples run on the DataSync keyset, which has Access Manager on. The sample client
     /// gets a token from the server client that holds the secret key. Each test removes the fixed objects first, seeds the
     /// ones its sample needs outside the markers, and removes them again at the end.

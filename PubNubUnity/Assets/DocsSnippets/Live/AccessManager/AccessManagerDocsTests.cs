@@ -15,7 +15,7 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.AccessManager {
     /// <summary>
-    /// Live tests of the Access Manager token docs samples (Assets/Snippets/AccessManager/AccessManagerSample.cs). The text
+    /// Live tests of the Access Manager token docs samples (AccessManager/AccessManagerSample.cs). The text
     /// between a start marker and its end marker is the published sample. The arrangement is above it and the assertions
     /// below it. The static pubnub field is the server client of the Access Manager keyset, which holds the secret key that
     /// grants and revokes need. Every token a test grants is revoked, by the sample's own call or by the test's cleanup.

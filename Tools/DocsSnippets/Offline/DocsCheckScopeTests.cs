@@ -14,7 +14,7 @@ namespace PubNub.Unity.DocsSnippets.Offline;
 [TestFixture]
 public sealed class DocsCheckScopeTests
 {
-    private const string SamplePath = "PubNubUnity/Assets/Snippets/Area/Shared.cs";
+    private const string SamplePath = "PubNubUnity/Assets/DocsSnippets/Samples/Area/Shared.cs";
     private const string SampleText = "namespace Sample;\n// snippet.a\nvar value = 1;\n// snippet.end\n";
     private const string PartialPage = "docs/partials/sdks/unity/_embed.md";
     private const string OtherPage = "docs/pub-sub/embed.mdx";

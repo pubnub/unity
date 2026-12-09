@@ -16,7 +16,7 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Presence {
     /// <summary>
-    /// Live tests of the presence docs samples (Assets/Snippets/Presence/PresenceSample.cs). The text between a start marker
+    /// Live tests of the presence docs samples (Presence/PresenceSample.cs). The text between a start marker
     /// and its end marker is the published sample. The arrangement is above it and the assertions below it. The static
     /// pubnub field is the recording client of the open keyset, assigned in SetUp.
     /// </summary>

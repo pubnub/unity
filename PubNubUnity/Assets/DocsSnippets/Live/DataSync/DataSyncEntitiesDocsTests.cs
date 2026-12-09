@@ -13,7 +13,7 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.DataSync {
     /// <summary>
-    /// Live tests of the entity and relationship DataSync docs samples in Assets/Snippets/DataSync/DataSyncSample.cs. The text
+    /// Live tests of the entity and relationship DataSync docs samples in DataSync/DataSyncSample.cs. The text
     /// between a start marker and its end marker is the published sample. The arrangement is above it and the assertions below
     /// it. The DataSync keyset has Access Manager on, so the sample client gets a token that the server client grants, and the
     /// server client holds the secret key. Each test removes the fixed entity, relationship and seller before it starts, and the

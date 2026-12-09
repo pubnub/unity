@@ -10,7 +10,7 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
     /// <summary>
-    /// Live tests of the DataSync samples in Assets/Snippets/Publish/PublishSubscribeSample.cs. They need the DataSync role
+    /// Live tests of the DataSync samples in Publish/PublishSubscribeSample.cs. They need the DataSync role
     /// (a secret key, provided by the test environment) and a grant of the sample's sneaker entity, so they run in their own
     /// class and group, messaging-datasync. The arrangement creates the product entity and the teardown removes it.
     /// </summary>
