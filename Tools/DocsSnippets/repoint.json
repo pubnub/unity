@@ -328,6 +328,174 @@
       "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Files/SendFileExample.cs",
       "newId": "send_file_basic_usage",
       "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Push/AddPushNotificationsExample.cs",
+      "oldId": "add_device_to_channel_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Push/AddPushNotificationsExample.cs",
+      "newId": "add_device_to_channel_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Push/PushSample.cs",
+      "oldId": "pubnub_init",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Push/PushDocsTests.cs",
+      "newId": "pubnub_init",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Push/PushSample.cs",
+      "oldId": "list_channels_for_device_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Push/PushDocsTests.cs",
+      "newId": "list_channels_for_device_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Push/PushSample.cs",
+      "oldId": "remove_device_from_channel_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Push/PushDocsTests.cs",
+      "newId": "remove_device_from_channel_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Push/PushSample.cs",
+      "oldId": "remove_all_push_notifications_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Push/PushDocsTests.cs",
+      "newId": "remove_all_push_notifications_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "using",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "using",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "init",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "init",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "encrypt_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "encrypt_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "encrypt_file_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "encrypt_file_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "encrypt_file_bytes_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "encrypt_file_bytes_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "decrypt_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "decrypt_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "decrypt_file_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "decrypt_file_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "decrypt_file_bytes_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "decrypt_file_bytes_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "disconnect_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "disconnect_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "get_subscribed_channel_groups_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "get_subscribed_channel_groups_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "get_subscribed_channels_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "get_subscribed_channels_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "reconnect_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "reconnect_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/MiscSample.cs",
+      "oldId": "create_push_payload_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
+      "newId": "create_push_payload_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/PubnubCleanupExample.cs",
+      "oldId": "cleanup_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Misc/PubnubCleanupExample.cs",
+      "newId": "cleanup_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Logging/LoggingSample.cs",
+      "oldId": "using",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "newId": "using",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Logging/LoggingSample.cs",
+      "oldId": "custom_logger",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "newId": "custom_logger",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Logging/LoggingSample.cs",
+      "oldId": "enable_logging",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "newId": "enable_logging",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Logging/LoggingSample.cs",
+      "oldId": "multiple_loggers",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "newId": "multiple_loggers",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Logging/LoggingSample.cs",
+      "oldId": "disable_logging",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
+      "newId": "disable_logging",
+      "approved": null
     }
   ],
   "wholeFiles": [],

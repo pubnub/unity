@@ -92,5 +92,22 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         /// <summary>The channels whose history the janitor deletes: the channels the storage, message action and file tests store messages on.</summary>
         public static readonly IReadOnlyList<string> HistoryChannels = new[] { MyChannel, HistoryChannel, MessageCountChannel, MessageCountChannel2 };
+
+        // Push and Misc area (push-misc group).
+
+        /// <summary>The FCM device the push docs samples register, list and remove.</summary>
+        public const string GoogleDevice = "googleDevice";
+
+        /// <summary>The APNs device the push docs samples register, list and remove. Its id is not a device token.</summary>
+        public const string AppleDevice = "appleDevice";
+
+        /// <summary>The APNs2 topic the push docs samples use.</summary>
+        public const string PushTopic = "myapptopic";
+
+        /// <summary>The FCM devices the janitor removes the push registrations of.</summary>
+        public static readonly IReadOnlyList<string> PushFcmDevices = new[] { GoogleDevice };
+
+        /// <summary>The channel the Misc subscription samples subscribe to.</summary>
+        public const string MiscChannel = "misc-channel";
     }
 }

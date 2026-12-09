@@ -33,6 +33,19 @@
         "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
         "PubnubApi.Unity.DocsSnippets.Live.Files.SendFileExampleDocsTests"
       ]
+    },
+    {
+      "name": "push-misc",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Push.AddPushNotificationsExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Misc.PubnubCleanupExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests"
+      ]
     }
   ]
 }
