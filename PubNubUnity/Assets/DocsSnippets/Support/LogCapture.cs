@@ -69,5 +69,17 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
     }
 
     /// <summary>One console entry: its message and its Unity log type.</summary>
-    public sealed record LogEntry(string Message, UnityEngine.LogType Type);
+    public sealed class LogEntry {
+        /// <summary>Creates the entry of one console message.</summary>
+        public LogEntry(string message, UnityEngine.LogType type) {
+            Message = message;
+            Type = type;
+        }
+
+        /// <summary>The message of the entry.</summary>
+        public string Message { get; }
+
+        /// <summary>The Unity log type of the entry.</summary>
+        public UnityEngine.LogType Type { get; }
+    }
 }

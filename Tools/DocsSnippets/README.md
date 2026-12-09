@@ -33,8 +33,9 @@ Run everything from the repository root or from this folder.
 | `docs-snippets.sh docs-check <docs repo> [--ref <git ref>] [--report-only]` | Checks the Unity embeds of a docs checkout | No |
 | `docs-snippets.sh run <group>` | Runs the live tests of a group from `groups.json` in the editor | Open role |
 | `docs-snippets.sh run --filter <names>` | Runs the named tests (a `;`-separated list of class or test names, or a regular expression) | Per test |
+| `docs-snippets.sh warm-up` | Starts the editor once in batch mode without tests, to import the project before the tests. A failure is a warning | License |
 | `docs-snippets.sh janitor` | Runs the janitor (the tests in the `Janitor` category) | Open role |
-| `docs-snippets.sh return-license` | Returns the license seat, when the license variables are set | License |
+| `docs-snippets.sh return-license` | Returns the license seat, when the license variables are set. A failure is a warning | License |
 | `docs-snippets.sh redact` | Replaces the keys and license values in the files of `out/` | No |
 
 `offline` builds first and runs every test in the `PubNub.Unity.DocsSnippets.Offline` namespace. The generator test
@@ -108,9 +109,11 @@ inputs are `group` (one group of `groups.json`, or `all`) and `strict` (off by d
 - `offline` runs on Ubuntu. It builds the project and runs the offline tests (with `LIVE_EQUIVALENCE_STRICT=1` when
   `strict` is set). It does not run the docs check, because `pubnub/documentation` is private. Run
   `docs-snippets.sh docs-check <docs repo> --ref origin/master` locally against a docs checkout.
-- One `live` job per group runs on the `organization/macos-gh` runner group, one group at a time. Each job runs the
-  janitor, then `run <group>`, then the janitor and `return-license` again, also after a failure. It redacts `out/` and
-  uploads it as the `docs-snippets-out-<group>` artifact.
+- One `live` job per group runs on the `organization/macos-gh` runner group, one group at a time. Each job runs `warm-up`
+  first, which imports the project as the runner's own step does, then the janitor, then `run <group>`, then the janitor
+  and `return-license` again, also after a failure. A failed `warm-up` or `return-license` prints a warning and does not
+  fail the job, because the runner's steps tolerate those failures too. It redacts `out/` and uploads it as the
+  `docs-snippets-out-<group>` artifact.
 - Draft pull requests run nothing. Pull requests from forks run the offline job only, because fork code must not see the
   keys.
 

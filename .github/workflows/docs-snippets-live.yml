@@ -11,8 +11,8 @@ name: Live docs snippets
 # turns that file into the job matrix, so a new group needs no change here except the group input options below. The
 # offline tests check that those options match the file. The matrix runs one group at a time (max-parallel: 1), because
 # the groups share the keysets. It does not stop at a failed group (fail-fast: false), so every group reports its own
-# result. Each group runs the janitor before and after its tests, and the job runs it again after a failure or a cancel,
-# so a group can be run again alone.
+# result. Each group warms up the editor and runs the janitor before and after its tests. The job runs the janitor again
+# after a failure or a cancel, so a group can be run again alone.
 #
 # Secrets: the live steps take the keys and the license only from the repository secrets, passed as environment
 # variables to the steps that need them. LIVE_ENV_FILE is /dev/null, so an env file left in a checkout is never read.
@@ -124,6 +124,22 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # Imports the project before the janitor, as the runner's own step does. The import can rewrite package code, and
+      # the runner tolerates its failure, so a failure only warns.
+      - name: Warm up the editor
+        env:
+          UNITY_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_PUBLISH_KEY }}
+          UNITY_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_SUBSCRIBE_KEY }}
+          UNITY_PAM_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_PUBLISH_KEY }}
+          UNITY_PAM_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SUBSCRIBE_KEY }}
+          UNITY_PAM_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SECRET_KEY }}
+          UNITY_DS_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_PUBLISH_KEY }}
+          UNITY_DS_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SUBSCRIBE_KEY }}
+          UNITY_DS_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SECRET_KEY }}
+          UNITY_LICENSE_USERNAME: ${{ secrets.UNITYCI_NEW_USER }}
+          UNITY_LICENSE_PASSWORD: ${{ secrets.UNITYCI_NEW_PASS }}
+          UNITY_LICENSE_SERIAL: ${{ secrets.UNITYCI_NEW_SERIAL }}
+        run: Tools/DocsSnippets/docs-snippets.sh warm-up
       - name: Clean up before the run
         env:
           UNITY_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_PUBLISH_KEY }}
@@ -170,7 +186,8 @@ jobs:
           UNITY_LICENSE_PASSWORD: ${{ secrets.UNITYCI_NEW_PASS }}
           UNITY_LICENSE_SERIAL: ${{ secrets.UNITYCI_NEW_SERIAL }}
         run: Tools/DocsSnippets/docs-snippets.sh janitor
-      # Gives the license seat back, so the next job on this runner can activate it. Needs only the license.
+      # Gives the license seat back, so the next job on this runner can activate it. Needs only the license. A failure
+      # only warns, as the runner's deactivate step does.
       - name: Return the license
         if: ${{ always() }}
         env:

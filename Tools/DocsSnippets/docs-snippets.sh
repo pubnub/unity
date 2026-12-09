@@ -28,6 +28,7 @@ Usage: docs-snippets.sh <command>
   run <group> | run --filter <names>
                                  Run the live tests of a group from groups.json, or the named tests, in the Unity
                                  editor (batch mode, live keys). One live run at a time on this machine.
+  warm-up                        Start the editor once in batch mode to import the project, before the tests (live)
   janitor                        Run the janitor tests (live, Janitor category)
   return-license                 Return the Unity license seat (needs the license variables, otherwise does nothing)
   redact                         Replace the keys and license values in the files of out/, for upload
@@ -286,6 +287,43 @@ cmd_run() {
     exit "$TEST_EXIT"
 }
 
+# Starts the editor once in batch mode without tests, as the shared runner action does before the tests. The import lets
+# Unity's API updater rewrite package code, so the first test run starts from an imported project. A failure is only a
+# warning, because the runner's own step tolerates it too. The log goes to out/.
+cmd_warm_up() {
+    local stamp log unity_status
+    local -a args
+    [ -x "$UNITY_EDITOR_PATH" ] || { echo "no Unity editor at $UNITY_EDITOR_PATH" >&2; exit 1; }
+    check_editor_version
+    check_license_vars
+    acquire_lock
+    if pgrep -x Unity > /dev/null; then
+        echo "a Unity editor is running, close it before a warm-up" >&2
+        exit 1
+    fi
+    write_csc_rsp
+
+    mkdir -p "$OUT_DIR"
+    stamp="$(date +%Y%m%d-%H%M%S)"
+    log="$OUT_DIR/warm-up-$stamp.log"
+    args=(-quit -batchmode -nographics -logFile "$log" -projectPath "$UNITY_PROJECT")
+    if license_set; then
+        args+=(-username "$UNITY_LICENSE_USERNAME" -password "$UNITY_LICENSE_PASSWORD" -serial "$UNITY_LICENSE_SERIAL")
+    fi
+
+    echo "warm-up: starting the editor in batch mode"
+    set +e
+    "$UNITY_EDITOR_PATH" "${args[@]}"
+    unity_status=$?
+    set -e
+    if [ "$unity_status" -ne 0 ]; then
+        echo "warning: warm-up exited with code $unity_status, the tests run anyway, log: $log" >&2
+    else
+        echo "warm-up: unity exit code 0, log: $log"
+    fi
+    exit 0
+}
+
 cmd_janitor() {
     acquire_lock
     run_unity janitor "" "Janitor"
@@ -506,7 +544,8 @@ cmd_docs_check() {
 }
 
 # Returns the Unity license seat that the live runs activate. It takes the lock, so it never returns a seat that a run
-# is using. Without the license variables it does nothing.
+# is using. Without the license variables it does nothing. A failed return is a warning that exits 0, because the
+# runner's deactivate step tolerates it too.
 cmd_return_license() {
     check_license_vars
     if ! license_set; then
@@ -525,7 +564,10 @@ cmd_return_license() {
     unity_status=$?
     set -e
     echo "return-license: unity exit code $unity_status, log: $log"
-    exit "$unity_status"
+    if [ "$unity_status" -ne 0 ]; then
+        echo "warning: return-license failed with exit code $unity_status, the license seat may stay active, log: $log" >&2
+    fi
+    exit 0
 }
 
 # Redacts the files under out/ in place. The workflow runs it before it uploads the folder.
@@ -554,6 +596,9 @@ case "${1:-}" in
     run)
         shift
         cmd_run "$@"
+        ;;
+    warm-up)
+        cmd_warm_up
         ;;
     janitor)
         cmd_janitor
