@@ -1,6 +1,168 @@
 {
   "snippets": [
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDataSyncDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDataSyncDocsTests.cs",
+      "id": "grant_token_datasync",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDataSyncDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDataSyncDocsTests.GrantTokenDatasync",
+      "group": "access-manager",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDataSyncDocsTests.cs",
+      "id": "grant_token_datasync_projection",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDataSyncDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDataSyncDocsTests.GrantTokenDatasyncProjection",
+      "group": "access-manager",
+      "role": "datasync",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "pubnub_init",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.PubnubInit",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "revoke_token",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.RevokeToken",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "set_token",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.SetToken",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "parse_token_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.ParseTokenUsage",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "parse_token_result",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.ParseTokenUsage",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "parse_token_categories",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.ParseTokenCategories",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "grant_token_complex",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.GrantTokenComplex",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "grant_token_regex",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.GrantTokenRegex",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "grant_token_complex_with_regex",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.GrantTokenComplexWithRegex",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "grant_token_categories",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.GrantTokenCategories",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "basic_usage_old",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.BasicUsageOld",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "grant_token_complex_old",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.GrantTokenComplexOld",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "grant_token_old_regex",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.GrantTokenOldRegex",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "id": "grant_token_complex_old_with_regex",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests.GrantTokenComplexOldWithRegex",
+      "group": "access-manager",
+      "role": "pam",
+      "mode": "live"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs",
       "id": "using",
       "class": "",
@@ -1018,6 +1180,15 @@
       "mode": "live"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/AccessManager/GrantTokenExample.cs",
+      "id": "grant_token_example",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
       "id": "add_to_group",
       "class": "",
@@ -1091,6 +1262,13 @@
     }
   ],
   "files": [
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/AccessManager/GrantTokenExample.cs",
+      "class": "GrantTokenExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.AccessManager.GrantTokenExampleDocsTests.GrantTokenExampleRuns",
+      "group": "access-manager",
+      "mode": "live"
+    },
     {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
       "class": "AddChannelsToGroupExample",

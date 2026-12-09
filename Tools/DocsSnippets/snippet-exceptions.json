@@ -55,6 +55,13 @@
         "here_now_basic_usage"
       ],
       "reason": "Whole-file copy of the published sample. Its region is the whole file, which the HereNowExampleDocsTests class runs through a PNManagerBehaviour."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/AccessManager/GrantTokenExample.cs",
+      "ids": [
+        "grant_token_example"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region covers the file, and the GrantTokenExampleDocsTests class runs the sample on a GameObject with a PNManagerBehaviour that holds the Access Manager keyset and its secret key."
     }
   ]
 }

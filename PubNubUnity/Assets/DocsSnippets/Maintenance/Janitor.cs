@@ -43,6 +43,12 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
         private static async Task CleanRoleAsync(Role role, Report report) {
             var client = NewClient(role, JanitorUser);
             try {
+                // Access Manager (access-manager group): the pam keyset revokes its application level grant before the tests
+                // run, so a client without a token is refused as the tests expect.
+                if (role == Role.Pam) {
+                    await RevokeApplicationGrantAsync(role, report);
+                }
+
                 foreach (var group in Support.Resources.ChannelGroups) {
                     await report.CallAsync(
                         "delete channel group " + group,
@@ -117,6 +123,24 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                 await report.CallAsync(
                     "remove the metadata of " + channel,
                     () => client.RemoveChannelMetadata().Channel(channel).ExecuteAsync());
+            }
+        }
+
+        // Access Manager (access-manager group): the grant call needs the secret key, so it runs on its own client.
+        private static async Task RevokeApplicationGrantAsync(Role role, Report report) {
+            var keys = Env.KeysOf(role);
+            var config = new PNConfiguration(new UserId(JanitorUser)) {
+                PublishKey = keys.PublishKey,
+                SubscribeKey = keys.SubscribeKey,
+                SecretKey = keys.SecretKey,
+            };
+            var server = PubnubApi.Unity.PubnubUnityUtils.NewUnityPubnub(config);
+            try {
+                await report.CallAsync(
+                    "revoke the application level grant",
+                    () => server.Grant().Read(false).Write(false).Manage(false).Delete(false).TTL(1).ExecuteAsync());
+            } finally {
+                server.Destroy();
             }
         }
 

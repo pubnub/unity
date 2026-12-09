@@ -67,6 +67,19 @@
       "classes": [
         "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDataSyncDocsTests"
       ]
+    },
+    {
+      "name": "access-manager",
+      "roles": [
+        "open",
+        "pam",
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDataSyncDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.AccessManager.GrantTokenExampleDocsTests"
+      ]
     }
   ]
 }
