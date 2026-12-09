@@ -1,0 +1,216 @@
+name: Live docs snippets
+
+# Live tests of the Unity docs snippets: every code sample that the public Unity SDK docs embed from this repository,
+# run against the real PubNub service in the Unity Editor. The tests are in PubNubUnity/Assets/DocsSnippets, and the
+# tooling that starts them is in Tools/DocsSnippets (see its README).
+#
+# Runs on every pull request into master and on demand. Draft pull requests run nothing. Pull requests from forks run
+# the offline checks only, because fork code must not see the keys.
+#
+# One live job per API group. The groups and their test classes are in Tools/DocsSnippets/groups.json. The offline job
+# turns that file into the job matrix, so a new group needs no change here except the group input options below. The
+# offline tests check that those options match the file. The matrix runs one group at a time (max-parallel: 1), because
+# the groups share the keysets. It does not stop at a failed group (fail-fast: false), so every group reports its own
+# result. Each group runs the janitor before and after its tests, and the job runs it again after a failure or a cancel,
+# so a group can be run again alone.
+#
+# Secrets: the live steps take the keys and the license only from the repository secrets, passed as environment
+# variables to the steps that need them. LIVE_ENV_FILE is /dev/null, so an env file left in a checkout is never read.
+# The repository is public, but only PubNub people have push access. Push access is the trust boundary: a pull request
+# from a branch of this repository runs its own code with these secrets, so it is only as trusted as its author.
+
+on:
+  pull_request:
+    branches:
+      - master
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'Run only this group (groups.json of the docs snippet tests). "all" runs every group, one after another.'
+        required: false
+        default: 'all'
+        type: choice
+        # Must list all and then every group name of groups.json, in file order. The offline tests check this list.
+        options:
+          - all
+          - channel-groups
+      strict:
+        description: 'Fail the offline job on each golden that has no new location yet. Off until every id is ported.'
+        required: false
+        default: false
+        type: boolean
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Offline checks (build, lint, plan)
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install .NET SDK 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      # No keys: the offline tests need no network.
+      - name: Build the docs snippet tests
+        run: Tools/DocsSnippets/docs-snippets.sh build
+      - name: Run the offline tests
+        env:
+          # Strict mode fails on each golden that has no new location. Without it, such goldens are only counted.
+          LIVE_EQUIVALENCE_STRICT: ${{ inputs.strict && '1' || '0' }}
+        run: Tools/DocsSnippets/docs-snippets.sh offline
+      # The public docs, Unity pages only. The check reports rather than fails while the port of the samples is partial.
+      - name: Check out the public docs
+        uses: actions/checkout@v4
+        with:
+          repository: pubnub/documentation
+          ref: master
+          path: documentation
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/sdks/unity.md
+            docs/sdks/unity
+      - name: Check the Unity embeds of the docs
+        run: Tools/DocsSnippets/docs-snippets.sh docs-check documentation --report-only
+      - name: Plan the group jobs
+        id: plan
+        env:
+          # Empty on pull requests: every group. Reaches the script only through the environment.
+          GROUP: ${{ inputs.group }}
+        run: |
+          matrix="$(python3 -I -c '
+          import json, os, sys
+          names = [g["name"] for g in json.load(open(sys.argv[1], encoding="utf-8"))["groups"]]
+          selected = os.environ.get("GROUP") or "all"
+          if selected != "all" and selected not in names:
+              sys.exit("unknown group " + selected)
+          print(json.dumps({"group": names if selected == "all" else [selected]}))
+          ' Tools/DocsSnippets/groups.json)"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "$matrix"
+
+  live:
+    name: ${{ matrix.group }}
+    needs: [offline]
+    # Only when the offline checks passed, on a non-draft pull request from this repository (never from a fork), or on
+    # a manual run. The success() check is needed because a custom if replaces the default check of the needs.
+    if: ${{ success() && (github.event_name != 'pull_request' || (!github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository)) }}
+    runs-on:
+      group: organization/macos-gh
+    timeout-minutes: 90
+    # The live job shares the concurrency group unity_run with run-tests.yml. Both jobs run on the same runner group,
+    # use the same Unity license seat, and must not overlap. This group never cancels in progress, so a run waits for
+    # the one before it. The docs tests also use fixed resource names on shared keysets, so two docs runs must not
+    # overlap either, and the same group keeps them apart.
+    concurrency:
+      group: unity_run
+      cancel-in-progress: false
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.offline.outputs.matrix) }}
+    env:
+      # The editor installed on the runner. The script checks its version against the project before it starts a run.
+      UNITY_EDITOR: /Applications/Unity/Unity.app/Contents/MacOS/Unity
+      # Never read an env file: the keys come only from the repository secrets of the steps below.
+      LIVE_ENV_FILE: /dev/null
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Clean up before the run
+        env:
+          UNITY_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_PUBLISH_KEY }}
+          UNITY_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_SUBSCRIBE_KEY }}
+          UNITY_PAM_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_PUBLISH_KEY }}
+          UNITY_PAM_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SUBSCRIBE_KEY }}
+          UNITY_PAM_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SECRET_KEY }}
+          UNITY_DS_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_PUBLISH_KEY }}
+          UNITY_DS_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SUBSCRIBE_KEY }}
+          UNITY_DS_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SECRET_KEY }}
+          UNITY_LICENSE_USERNAME: ${{ secrets.UNITYCI_NEW_USER }}
+          UNITY_LICENSE_PASSWORD: ${{ secrets.UNITYCI_NEW_PASS }}
+          UNITY_LICENSE_SERIAL: ${{ secrets.UNITYCI_NEW_SERIAL }}
+        run: Tools/DocsSnippets/docs-snippets.sh janitor
+      - name: Docs samples (${{ matrix.group }})
+        env:
+          UNITY_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_PUBLISH_KEY }}
+          UNITY_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_SUBSCRIBE_KEY }}
+          UNITY_PAM_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_PUBLISH_KEY }}
+          UNITY_PAM_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SUBSCRIBE_KEY }}
+          UNITY_PAM_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SECRET_KEY }}
+          UNITY_DS_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_PUBLISH_KEY }}
+          UNITY_DS_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SUBSCRIBE_KEY }}
+          UNITY_DS_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SECRET_KEY }}
+          UNITY_LICENSE_USERNAME: ${{ secrets.UNITYCI_NEW_USER }}
+          UNITY_LICENSE_PASSWORD: ${{ secrets.UNITYCI_NEW_PASS }}
+          UNITY_LICENSE_SERIAL: ${{ secrets.UNITYCI_NEW_SERIAL }}
+          LIVE_GROUP: ${{ matrix.group }}
+        run: Tools/DocsSnippets/docs-snippets.sh run "$LIVE_GROUP"
+      # Runs after a failed or cancelled test run too. The test teardown may not have run, so the janitor removes what
+      # the tests left behind, and the next group starts from a clean keyset.
+      - name: Clean up after the run
+        if: ${{ always() }}
+        env:
+          UNITY_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_PUBLISH_KEY }}
+          UNITY_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_SUBSCRIBE_KEY }}
+          UNITY_PAM_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_PUBLISH_KEY }}
+          UNITY_PAM_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SUBSCRIBE_KEY }}
+          UNITY_PAM_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SECRET_KEY }}
+          UNITY_DS_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_PUBLISH_KEY }}
+          UNITY_DS_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SUBSCRIBE_KEY }}
+          UNITY_DS_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SECRET_KEY }}
+          UNITY_LICENSE_USERNAME: ${{ secrets.UNITYCI_NEW_USER }}
+          UNITY_LICENSE_PASSWORD: ${{ secrets.UNITYCI_NEW_PASS }}
+          UNITY_LICENSE_SERIAL: ${{ secrets.UNITYCI_NEW_SERIAL }}
+        run: Tools/DocsSnippets/docs-snippets.sh janitor
+      # Gives the license seat back, so the next job on this runner can activate it. Needs only the license.
+      - name: Return the license
+        if: ${{ always() }}
+        env:
+          UNITY_LICENSE_USERNAME: ${{ secrets.UNITYCI_NEW_USER }}
+          UNITY_LICENSE_PASSWORD: ${{ secrets.UNITYCI_NEW_PASS }}
+          UNITY_LICENSE_SERIAL: ${{ secrets.UNITYCI_NEW_SERIAL }}
+        run: Tools/DocsSnippets/docs-snippets.sh return-license
+      # Replaces the keys and the license values in the output before anything is uploaded. Needs the same variables as
+      # the steps that wrote the output.
+      - name: Redact the output
+        id: redact
+        if: ${{ always() }}
+        env:
+          UNITY_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_PUBLISH_KEY }}
+          UNITY_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_OPEN_SUBSCRIBE_KEY }}
+          UNITY_PAM_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_PUBLISH_KEY }}
+          UNITY_PAM_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SUBSCRIBE_KEY }}
+          UNITY_PAM_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_PAM_SECRET_KEY }}
+          UNITY_DS_PUBLISH_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_PUBLISH_KEY }}
+          UNITY_DS_SUBSCRIBE_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SUBSCRIBE_KEY }}
+          UNITY_DS_SECRET_KEY: ${{ secrets.SDK_DOCS_UNITY_DS_SECRET_KEY }}
+          UNITY_LICENSE_USERNAME: ${{ secrets.UNITYCI_NEW_USER }}
+          UNITY_LICENSE_PASSWORD: ${{ secrets.UNITYCI_NEW_PASS }}
+          UNITY_LICENSE_SERIAL: ${{ secrets.UNITYCI_NEW_SERIAL }}
+        run: Tools/DocsSnippets/docs-snippets.sh redact
+      # Uploads only after a successful redaction, so an unredacted file is never uploaded.
+      - name: Upload the output
+        if: ${{ always() && steps.redact.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-snippets-out-${{ matrix.group }}
+          path: Tools/DocsSnippets/out/
+          if-no-files-found: ignore

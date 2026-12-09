@@ -1,0 +1,24 @@
+{
+  "entries": [
+    { "oldPath": "PubNubUnity/Assets/Snippets/ChannelGroup/ChannelGroupsSample.cs", "oldId": "using",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs", "newId": "using",
+      "approved": null },
+    { "oldPath": "PubNubUnity/Assets/Snippets/ChannelGroup/ChannelGroupsSample.cs", "oldId": "pubnub_init",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs", "newId": "pubnub_init",
+      "approved": null },
+    { "oldPath": "PubNubUnity/Assets/Snippets/ChannelGroup/ChannelGroupsSample.cs", "oldId": "list",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs", "newId": "list",
+      "approved": null },
+    { "oldPath": "PubNubUnity/Assets/Snippets/ChannelGroup/ChannelGroupsSample.cs", "oldId": "remove",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs", "newId": "remove",
+      "approved": null },
+    { "oldPath": "PubNubUnity/Assets/Snippets/ChannelGroup/ChannelGroupsSample.cs", "oldId": "delete",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs", "newId": "delete",
+      "approved": null },
+    { "oldPath": "PubNubUnity/Assets/Snippets/ChannelGroup/AddChannelsToGroupExample.cs", "oldId": "add_to_group",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs", "newId": "add_to_group",
+      "approved": null }
+  ],
+  "wholeFiles": [],
+  "newSamples": []
+}

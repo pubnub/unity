@@ -1,0 +1,239 @@
+# Unity docs snippet tooling
+
+The docs embed the code samples of this repository by URL, so a sample that breaks or drifts from its published text
+breaks the docs. The live tests that run the samples against real keysets are in `PubNubUnity/Assets/DocsSnippets/`.
+This folder holds the offline checks, which need no keys and no Unity Editor, and the commands that start the live
+tests in the editor.
+
+The folder is a plain .NET project, `PubNub.Unity.DocsSnippets.Offline.csproj`, which targets net10.0. It references no
+PubNub assembly. It sits outside `PubNubUnity/`, so Unity never compiles it.
+
+## Prerequisites
+
+- The .NET SDK 10.0. `docs-snippets.sh` uses `$DOTNET` when it is set, then `$HOME/.dotnet/dotnet` when that file exists,
+  then `dotnet` from `PATH`.
+- A git checkout of the docs repository for `docs-check`, and of this repository for `goldens`.
+- For the live commands: Unity 2021.3.8f1 (the version in `PubNubUnity/ProjectSettings/ProjectVersion.txt`), a Unity
+  license that activates in batch mode, and the keys (see Live tests). By default the script runs the editor from
+  `/Applications/Unity/Hub/Editor/2021.3.8f1/Unity.app`. Set `UNITY_EDITOR` to run another install. The script reads the
+  version of that app and stops unless it is 2021.3.8f1, because another version upgrades the project files.
+
+## Commands
+
+Run everything from the repository root or from this folder.
+
+| Command | What it does | Keys |
+| --- | --- | --- |
+| `docs-snippets.sh build` | Builds the project | No |
+| `docs-snippets.sh offline` | Runs the offline tests (`PubNub.Unity.DocsSnippets.Offline`) | No |
+| `docs-snippets.sh manifest` | Regenerates `coverage.json` from the scan | No |
+| `docs-snippets.sh goldens <pairs.tsv> [--ref <git ref>]` | Regenerates `Fixtures/goldens.json` from the files at a git ref (default `origin/master`) | No |
+| `docs-snippets.sh docs-check <docs repo> [--ref <git ref>] [--report-only]` | Checks the Unity embeds of a docs checkout | No |
+| `docs-snippets.sh run <group>` | Runs the live tests of a group from `groups.json` in the editor | Open role |
+| `docs-snippets.sh run --filter <names>` | Runs the named tests (a `;`-separated list of class or test names, or a regular expression) | Per test |
+| `docs-snippets.sh janitor` | Runs the janitor (the tests in the `Janitor` category) | Open role |
+| `docs-snippets.sh return-license` | Returns the license seat, when the license variables are set | License |
+| `docs-snippets.sh redact` | Replaces the keys and license values in the files of `out/` | No |
+
+`offline` builds first and runs every test in the `PubNub.Unity.DocsSnippets.Offline` namespace. The generator test
+in `Generate/` runs only through `goldens`, and the docs check only through `docs-check`.
+
+The `preflight` command of the C# tooling is not written for Unity yet.
+
+## Live tests
+
+`run` and `janitor` start the Unity editor in batch mode. They run the PlayMode tests with `-runTests`, the tests of
+`PubNubUnity/Assets/DocsSnippets/Live` and `.../Maintenance`, and never run the existing `Tests` assembly. Each run:
+
+- takes the lock `/tmp/pubnub-unity-docs-snippets-live.lock`, and stops with exit code 2 when another run holds it,
+- fails before starting the editor when a Unity editor is already running (`pgrep -x Unity`), or when the project is not
+  pinned to 2021.3.8f1,
+- writes `PubNubUnity/Assets/csc.rsp` with `-define:PUBNUB_DOCS_SNIPPETS`, which compiles the live tests. It stops when a
+  `csc.rsp` already exists. On exit it removes `csc.rsp`, and its `.meta` when the run created that too,
+- writes the results (NUnit XML) and the editor log to `Tools/DocsSnippets/out/`,
+- passes the license variables to the editor when they are set (see Continuous integration),
+- prints the counts, then the name and the failure message of every test that did not pass, with the keys redacted.
+  The run fails on a failed test, a skipped test, or no test at all.
+
+The license variables are `UNITY_LICENSE_USERNAME`, `UNITY_LICENSE_PASSWORD` and `UNITY_LICENSE_SERIAL`. Set all three or
+none. With none, the editor uses the license it already has. A local live run needs a license that activates in batch
+mode. Where batch mode does not activate the license, run the live tests in CI.
+
+Keys come from the process environment first, then from the file at `LIVE_ENV_FILE`, or `.env.local` in the repository
+root when that is not set. The names are `UNITY_PUBLISH_KEY`, `UNITY_SUBSCRIBE_KEY`, `UNITY_PAM_PUBLISH_KEY`,
+`UNITY_PAM_SUBSCRIBE_KEY`, `UNITY_PAM_SECRET_KEY`, `UNITY_DS_PUBLISH_KEY`, `UNITY_DS_SUBSCRIBE_KEY` and
+`UNITY_DS_SECRET_KEY`. A missing key fails the test that needs it, and names the key. The values are never printed.
+In CI the workflow passes the keys from repository secrets, and sets `LIVE_ENV_FILE` to `/dev/null`.
+
+Before the first test, `LiveRun` checks the open keys and runs the janitor once. Set `LIVE_JANITOR=off` to skip the
+janitor. Every test runs in a fresh client with a recording transport, and its teardown runs its cleanups and destroys
+its clients. A run does not run the janitor after the tests, so run `janitor` again after a run when it matters.
+
+Live tests use the `DocsSnippets` folder layout: `Live/` holds the marked test classes, `Samples/` holds the whole-file
+copies of published samples, `Support/` holds the helpers, and `Maintenance/` holds the janitor. `Support/Resources.cs`
+lists every channel and group name a test uses, so the janitor can clean it.
+
+## Layout
+
+- `Support/`: the scanner (`SnippetScan`), the extractor (`SnippetExtractor`), the lint (`LintMarkers`), the
+  equivalence check (`Equivalence`), the docs check (`DocsCheck`), the coverage manifest (`Manifest`) and the groups
+  check (`GroupsCheck`).
+- `Offline/`: the offline tests for each of those.
+- `DocsCheck/`: the docs check test, which needs a docs checkout in `DOCS_CHECK_ROOT`.
+- `Generate/`: the goldens generator, which writes `Fixtures/goldens.json` only when `LIVE_GOLDENS_WRITE=1`.
+- `Fixtures/`: `extractor-fixtures.json` and `remove-fixtures.json`, copied from the docs' TypeScript extractor, and
+  `goldens.json`. The build copies all three to the output folder.
+- `groups.json`, `coverage.json`, `repoint.json`, `snippet-exceptions.json`: data files. `coverage.json` is generated
+  by `manifest`. The others are written by hand.
+- `docs-snippets.sh`: the offline commands, and the `run` and `janitor` commands that start the editor.
+
+The tests read the Unity folders as text. `PubNubUnity/Assets/DocsSnippets/Live` and `.../Samples` hold the marked
+tests and samples, `.../Support/Resources.cs` holds the fixed names, and `PubNubUnity/Assets/Snippets` holds the
+published samples. A missing folder counts as empty, so the offline tests pass before those folders exist.
+
+The live tests are compiled by Unity, not by this project. They are in the assembly `PubNub.DocsSnippets.Tests`, which
+has the define constraints `UNITY_INCLUDE_TESTS` and `PUBNUB_DOCS_SNIPPETS`. The second one keeps the live tests out of
+the test run of `run-tests.yml`, because only `run` and `janitor` define it.
+
+Each whole-file sample in `Samples/` is a byte-identical copy of its published file in `PubNubUnity/Assets/Snippets`.
+The region of that copy has no test method of its own, so `snippet-exceptions.json` lists it, and its test class names
+the sample class (rule H5).
+
+## Continuous integration
+
+`.github/workflows/docs-snippets-live.yml` runs on each pull request into `master`, and on demand. Its `workflow_dispatch`
+inputs are `group` (one group of `groups.json`, or `all`) and `strict` (off by default).
+
+- `offline` runs on Ubuntu. It builds the project, runs the offline tests (with `LIVE_EQUIVALENCE_STRICT=1` when `strict`
+  is set), and runs `docs-check --report-only` on the Unity pages of `pubnub/documentation` at `master`.
+- One `live` job per group runs on the `organization/macos-gh` runner group, one group at a time. Each job runs the
+  janitor, then `run <group>`, then the janitor and `return-license` again, also after a failure. It redacts `out/` and
+  uploads it as the `docs-snippets-out-<group>` artifact.
+- Draft pull requests run nothing. Pull requests from forks run the offline job only, because fork code must not see the
+  keys.
+
+The live job holds the concurrency group `unity_run`, which `run-tests.yml` also uses. Both jobs use the same runner
+group and the same Unity license seat, and the docs tests use fixed resource names on shared keysets, so no two live jobs
+may overlap. `docs-snippets-cancel-superseded.yml` cancels the older live runs of a pull request when it gets a new commit.
+
+The live steps read these repository secrets: the keys `SDK_DOCS_UNITY_OPEN_PUBLISH_KEY`, `SDK_DOCS_UNITY_OPEN_SUBSCRIBE_KEY`,
+`SDK_DOCS_UNITY_PAM_{PUBLISH,SUBSCRIBE,SECRET}_KEY` and `SDK_DOCS_UNITY_DS_{PUBLISH,SUBSCRIBE,SECRET}_KEY`, and the license
+secrets `UNITYCI_NEW_USER`, `UNITYCI_NEW_PASS` and `UNITYCI_NEW_SERIAL`. Each step gets only the variables it uses.
+
+`PubNubUnity/Assets/csc.rsp` and its `.meta` exist only while `run` or `janitor` works, and `.gitignore` lists both.
+
+## Marker rules
+
+A region starts with `// snippet.<id>` and ends with `// snippet.end`. A hidden block holds the lines between
+`// snippet.hide` and `// snippet.show`, which readers do not see. The scanner is line based. It blanks comments and
+strings with a small lexer and tracks braces, so it reads the marker, brace and call shapes it sees and nothing more.
+
+### Lint rules
+
+- M1: a marker is exactly `// snippet.<id>` alone on its line, and the id uses only `[a-zA-Z0-9_-]`.
+- M2: every start has one end, no start sits inside an open region, and no end lacks a start.
+- M3: every hide has a show, and every show has a hide.
+- M4: an id appears once in each file.
+- M5: a region has at least one visible line that is not blank.
+- M6: the visible text holds no test-only code. The list covers `Assert.`, `Wait.`, `Watch`, `DocsClients`, `AsCoroutine(`,
+  `WaitFor(` and the names of the test helpers.
+- M7: a region with a `catch` has a `.WaitFor(` call after its end marker in the same method. Exception regions are exempt.
+- M8: a hidden block holds 1 to 3 lines.
+- H1: a region is in a `[Test]` or `[UnityTest]` method, or it is the `using` region, or a lint comment follows it, or its
+  id is listed in `snippet-exceptions.json` for its file.
+- H2: a live region has an assertion after its end marker in the same method.
+- H3: no `return` sits at the depth of a region's start, so no return skips the assertions.
+- H4: no `[Ignore`, `[Explicit`, `[UnityPlatform`, `Assert.Ignore`, `Assert.Inconclusive`, `Assume.That` or `Assert.Pass`
+  under `PubNubUnity/Assets/DocsSnippets`.
+- H5: a whole-file sample, a file with markers and no test method, is named by the class of some test method.
+- H6: no region sits inside an open `Retry.`, `Wait.Eventually` or `Wait.Settled` call.
+- W1 (warning): a test method is named the PascalCase of the first region it holds. The comparison ignores case.
+- R1: a string literal that is an argument of a channel, group, user or device call in the visible text of a region is
+  written in `PubNubUnity/Assets/DocsSnippets/Support/Resources.cs`.
+
+### Escape comments
+
+- `// lint: used-by <MethodName>` right after `// snippet.end` of a class member or file-scope region names the
+  `[Test]` or `[UnityTest]` method in the same file that runs it.
+- `// lint: compile-only <reason>` right after `// snippet.end` marks a region that is compiled but not run. The reason
+  is required.
+- `// lint: no-request <reason>` right after `// snippet.end` says the region sends no request. A catch in such a region
+  needs no `.WaitFor(` call under rule M7. The reason is required.
+- A region listed in `snippet-exceptions.json` needs no lint comment. Its file is the `path` of the entry, its id is in
+  `ids`, and an empty `ids` list covers the whole file. Its mode in `coverage.json` is `exception`.
+
+### Self-test
+
+`Offline/LintTests.cs` writes one defective file per rule into a temporary tree, checks that each rule reports on the
+right line, and checks that a clean example and the brace tracker cases pass. The test output lists the rule ids it
+proved.
+
+## Manifest
+
+`coverage.json` lists each region with its class, test method, group, role and mode, and each whole-file sample with
+the test that names it. Regenerate it after any marker change:
+
+```bash
+Tools/DocsSnippets/docs-snippets.sh manifest
+```
+
+`ManifestIsCurrent` fails with "coverage.json is stale" when the committed file differs from the scan. The role of a
+region is the first `Role.Open`, `Role.Pam` or `Role.DataSync` in its test method, then in its class, else `open`.
+
+## Groups
+
+`groups.json` assigns each test class to one group, and each group lists the roles its classes use. The groups check
+requires that:
+
+- each test class is in exactly one group,
+- each class named in a group exists,
+- each role a class uses is listed by its group, and
+- the choices of the `group` input of `.github/workflows/docs-snippets-live.yml` are the group names and `all`.
+
+## Equivalence and docs check
+
+These checks need no keys. They prove that the published text of each docs sample is what the sample files contain,
+and that every Unity embed in the docs is covered by a test.
+
+| Check | Test class | What it proves |
+| --- | --- | --- |
+| Extractor | `Offline/ExtractorFixtureTests` | `Support/SnippetExtractor.cs` returns the stored `expected`, `resolved` and `missingIds` of every case in `Fixtures/extractor-fixtures.json`. Those values come from the docs' TypeScript `extractSnippets` and `resolveSnippet`. |
+| Remove | `Offline/RemoveFixtureTests` | `ApplyRemove` gives the stored text for each case in `Fixtures/remove-fixtures.json`. |
+| Equivalence | `Offline/EquivalenceTests` | Each golden in `Fixtures/goldens.json` equals the text the extractor extracts from its new location, byte for byte. A new location is an entry in `repoint.json`. |
+| Docs check | `DocsCheck/DocsCheckTests`, `Offline/DocsCheckRepointTests` | Every `<EmbeddedCode>` tag in `docs/sdks/unity.md` and `docs/sdks/unity/**/*.md(x)` whose url points at `pubnub/unity` is covered. Its file and id exist, the extractor finds the id with the tag's `remove` and `prefixes`, and `coverage.json` lists it as `live`, `compile-only` or `exception`. Every ref must be `refs/heads/master`. |
+
+### Goldens
+
+`Fixtures/goldens.json` holds `source` (the git ref and commit it was read from), `snippets` and `wholeFiles`. Each
+snippet entry is `{ "path", "id", "found", "text" }`. The goldens come from the embeds inventory, a TSV with
+`repo_file` and `id` columns. Each unique pair becomes one entry. The generator reads the files from a git archive of
+the ref, so uncommitted changes in the working tree do not affect it, and it refuses CRLF line endings, because the
+docs fetch LF bytes.
+
+```bash
+Tools/DocsSnippets/docs-snippets.sh goldens <pairs.tsv> --ref origin/master
+```
+
+`repoint.json` holds `entries`, `wholeFiles` and `newSamples`. An id entry is:
+
+```json
+{ "oldPath": "PubNubUnity/Assets/Snippets/<Area>/<File>.cs", "oldId": "<id>",
+  "newPath": "PubNubUnity/Assets/DocsSnippets/Live/<Area>/<File>DocsTests.cs", "newId": "<id>",
+  "approved": null }
+```
+
+A whole-file entry is `{ "oldPath", "newPath", "remove": [...], "approved": null }` in `wholeFiles`. When a docs text
+changes on purpose, set `approved` to `{ "date": "YYYY-MM-DD", "note": "...", "text": "<the approved new text>" }`. The
+approved text then replaces the golden for that entry. `newSamples` is empty, and no check reads it yet.
+
+`LIVE_EQUIVALENCE_STRICT=1` makes `offline` fail on each golden that has no new location. Without it, those goldens
+are only counted (`not yet ported: <n> ids`).
+
+### Docs check
+
+`docs-check` reads `docs/sdks/unity.md` and `docs/sdks/unity/` from a docs checkout. With `--ref`, it reads them from
+that git ref into a temporary folder, which it removes on exit. Without `--ref`, it reads the working tree.
+
+The check fails on any `NOT COVERED` or `REF` line. `--report-only` prints the same report without failing. Each
+`NOT COVERED` line names the tag location, the target and the reason. The counts table counts each (tag, id) pair.
+

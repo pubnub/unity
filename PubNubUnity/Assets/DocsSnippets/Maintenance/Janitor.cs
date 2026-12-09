@@ -1,0 +1,121 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using PubnubApi.Unity.DocsSnippets.Support;
+
+namespace PubnubApi.Unity.DocsSnippets.Maintenance {
+    /// <summary>
+    /// Removes the test objects named in Support/Resources.cs on the keysets of the roles that have keys. It cleans exactly
+    /// the listed names, and never lists objects to find more. A missing object (404) is not a failure, so a second pass
+    /// makes the same calls. Each role prints one summary line with its call, removal and failure counts.
+    /// </summary>
+    public static class Janitor {
+        private const string JanitorUser = "docs-snippets-janitor";
+
+        /// <summary>Cleans the listed names on every role with keys, prints one summary line per role, and throws when a call failed.</summary>
+        /// <param name="roles">The roles to clean.</param>
+        public static async Task RunAsync(IReadOnlyCollection<Role> roles) {
+            var failed = new List<string>();
+            foreach (var role in roles) {
+                if (!Env.HasRole(role)) {
+                    Say("janitor: " + RoleName(role) + " skipped, no keys");
+                    continue;
+                }
+
+                var report = new Report(role);
+                try {
+                    await CleanRoleAsync(role, report);
+                } catch (Exception ex) {
+                    report.Failed("the role run", ex.Message);
+                }
+
+                Say(report.Summary());
+                if (report.Failures > 0) {
+                    failed.Add(RoleName(role) + " " + report.Failures + " failed call(s)");
+                }
+            }
+
+            if (failed.Count > 0) {
+                throw new InvalidOperationException("janitor: " + string.Join("; ", failed) + ". The lines above name them.");
+            }
+        }
+
+        private static async Task CleanRoleAsync(Role role, Report report) {
+            var client = NewClient(role, JanitorUser);
+            try {
+                foreach (var group in Support.Resources.ChannelGroups) {
+                    await report.CallAsync(
+                        "delete channel group " + group,
+                        () => client.DeleteChannelGroup().ChannelGroup(group).ExecuteAsync());
+                }
+            } finally {
+                client.Destroy();
+            }
+        }
+
+        private static Pubnub NewClient(Role role, string userId) {
+            var keys = Env.KeysOf(role);
+            var config = new PNConfiguration(new UserId(userId)) {
+                PublishKey = keys.PublishKey,
+                SubscribeKey = keys.SubscribeKey,
+            };
+            return PubnubApi.Unity.PubnubUnityUtils.NewUnityPubnub(config);
+        }
+
+        private static string RoleName(Role role) => role.ToString().ToLowerInvariant();
+
+        private static void Say(string line) {
+            UnityEngine.Debug.Log(Redact.Text(line));
+        }
+
+        /// <summary>Counts the calls, removals and failures of one role.</summary>
+        private sealed class Report {
+            private readonly Role role;
+
+            public Report(Role role) {
+                this.role = role;
+            }
+
+            public int Calls { get; private set; }
+
+            public int Removals { get; private set; }
+
+            public int Failures { get; private set; }
+
+            /// <summary>
+            /// Runs a call with transient retries. Returns the result when the call succeeded, otherwise null. A 404 is
+            /// returned as null without a failure, because the object is already gone.
+            /// </summary>
+            public async Task<PNResult<T>> CallAsync<T>(string label, Func<Task<PNResult<T>>> call) {
+                Calls++;
+                PNResult<T> result;
+                try {
+                    result = await Retry.Transient(call, label);
+                } catch (Exception ex) {
+                    Failed(label, ex.Message);
+                    return null;
+                }
+
+                if (!result.Status.Error) {
+                    Removals++;
+                    return result;
+                }
+
+                if (result.Status.StatusCode != 404) {
+                    Failed(label, result.Status.Category + " status " + result.Status.StatusCode + " " + result.Status.ErrorData?.Information);
+                }
+
+                return null;
+            }
+
+            public void Failed(string label, string message) {
+                Failures++;
+                Say("janitor: FAILED " + label + ": " + Redact.Text(message).Replace('\r', ' ').Replace('\n', ' '));
+            }
+
+            public string Summary() {
+                return "janitor: " + RoleName(role) + " calls " + Calls + ", removed " + Removals + ", failures " + Failures;
+            }
+        }
+    }
+}

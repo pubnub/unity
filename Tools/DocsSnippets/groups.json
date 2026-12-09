@@ -1,0 +1,12 @@
+{
+  "groups": [
+    {
+      "name": "channel-groups",
+      "roles": ["open"],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests"
+      ]
+    }
+  ]
+}

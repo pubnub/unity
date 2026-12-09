@@ -1,0 +1,67 @@
+{
+  "snippets": [
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs",
+      "id": "pubnub_init",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests.PubnubInit",
+      "group": "channel-groups",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs",
+      "id": "list",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests.List",
+      "group": "channel-groups",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs",
+      "id": "remove",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests.Remove",
+      "group": "channel-groups",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/ChannelGroup/ChannelGroupsDocsTests.cs",
+      "id": "delete",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests.Delete",
+      "group": "channel-groups",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
+      "id": "add_to_group",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    }
+  ],
+  "files": [
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
+      "class": "AddChannelsToGroupExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests.AddToGroup",
+      "group": "channel-groups",
+      "mode": "live"
+    }
+  ]
+}
