@@ -7,6 +7,18 @@
         "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
         "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests"
       ]
+    },
+    {
+      "name": "history-files",
+      "roles": ["open"],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Storage.FetchLastMessageExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.MessageActions.MessageActionsDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.MessageActions.AddMessageActionExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Files.SendFileExampleDocsTests"
+      ]
     }
   ]
 }

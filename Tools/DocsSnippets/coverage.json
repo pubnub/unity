@@ -46,8 +46,215 @@
       "mode": "live"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Files/FilesDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Files/FilesDocsTests.cs",
+      "id": "init",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests.Init",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Files/FilesDocsTests.cs",
+      "id": "list_files_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests.ListFilesBasicUsage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Files/FilesDocsTests.cs",
+      "id": "get_file_url_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests.GetFileUrlBasicUsage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Files/FilesDocsTests.cs",
+      "id": "download_file_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests.DownloadFileBasicUsage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Files/FilesDocsTests.cs",
+      "id": "delete_file_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests.DeleteFileBasicUsage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Files/FilesDocsTests.cs",
+      "id": "publish_file_message_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests.PublishFileMessageBasicUsage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/MessageActions/MessageActionsDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/MessageActions/MessageActionsDocsTests.cs",
+      "id": "init",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.MessageActions.MessageActionsDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.MessageActions.MessageActionsDocsTests.Init",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/MessageActions/MessageActionsDocsTests.cs",
+      "id": "remove_message_action_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.MessageActions.MessageActionsDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.MessageActions.MessageActionsDocsTests.RemoveMessageActionBasicUsage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/MessageActions/MessageActionsDocsTests.cs",
+      "id": "get_message_actions_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.MessageActions.MessageActionsDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.MessageActions.MessageActionsDocsTests.GetMessageActionsBasicUsage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Storage/StorageAndPlaybackDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Storage/StorageAndPlaybackDocsTests.cs",
+      "id": "pubnub_init",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests.PubnubInit",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Storage/StorageAndPlaybackDocsTests.cs",
+      "id": "fetch_history_synchronous",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests.FetchHistorySynchronous",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Storage/StorageAndPlaybackDocsTests.cs",
+      "id": "delete_messages_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests.DeleteMessagesBasicUsage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Storage/StorageAndPlaybackDocsTests.cs",
+      "id": "delete_messages_synchronous",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests.DeleteMessagesSynchronous",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Storage/StorageAndPlaybackDocsTests.cs",
+      "id": "delete_specific_message",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests.DeleteSpecificMessage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Storage/StorageAndPlaybackDocsTests.cs",
+      "id": "message_counts_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests.MessageCountsBasicUsage",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Storage/StorageAndPlaybackDocsTests.cs",
+      "id": "message_counts_synchronous",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests.MessageCountsSynchronous",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Storage/StorageAndPlaybackDocsTests.cs",
+      "id": "message_counts_multiple_channels",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests.MessageCountsMultipleChannels",
+      "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
       "id": "add_to_group",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Files/SendFileExample.cs",
+      "id": "send_file_basic_usage",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/MessageActions/AddMessageActionExample.cs",
+      "id": "add_message_action_basic_usage",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Storage/FetchLastMessageExample.cs",
+      "id": "fetch_history_basic_usage",
       "class": "",
       "test": "",
       "group": "",
@@ -61,6 +268,27 @@
       "class": "AddChannelsToGroupExample",
       "test": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests.AddToGroup",
       "group": "channel-groups",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Files/SendFileExample.cs",
+      "class": "SendFileExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Files.SendFileExampleDocsTests.SendFileBasicUsage",
+      "group": "history-files",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/MessageActions/AddMessageActionExample.cs",
+      "class": "AddMessageActionExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.MessageActions.AddMessageActionExampleDocsTests.AddMessageActionBasicUsage",
+      "group": "history-files",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Storage/FetchLastMessageExample.cs",
+      "class": "FetchLastMessageExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Storage.FetchLastMessageExampleDocsTests.FetchHistoryBasicUsage",
+      "group": "history-files",
       "mode": "live"
     }
   ]

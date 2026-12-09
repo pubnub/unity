@@ -48,6 +48,13 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                         "delete channel group " + group,
                         () => client.DeleteChannelGroup().ChannelGroup(group).ExecuteAsync());
                 }
+
+                // Storage, MessageActions and Files: the history of the channels the tests store messages on.
+                foreach (var channel in Support.Resources.HistoryChannels) {
+                    await report.CallAsync(
+                        "delete history of " + channel,
+                        () => client.DeleteMessages().Channel(channel).ExecuteAsync());
+                }
             } finally {
                 client.Destroy();
             }
