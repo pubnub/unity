@@ -73,20 +73,8 @@ jobs:
           # Strict mode fails on each golden that has no new location. Without it, such goldens are only counted.
           LIVE_EQUIVALENCE_STRICT: ${{ inputs.strict && '1' || '0' }}
         run: Tools/DocsSnippets/docs-snippets.sh offline
-      # The public docs, Unity pages only. The check reports rather than fails while the port of the samples is partial.
-      - name: Check out the public docs
-        uses: actions/checkout@v4
-        with:
-          repository: pubnub/documentation
-          ref: master
-          path: documentation
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            docs/sdks/unity.md
-            docs/sdks/unity
-      - name: Check the Unity embeds of the docs
-        run: Tools/DocsSnippets/docs-snippets.sh docs-check documentation --report-only
+      # The docs check is not in CI because pubnub/documentation is private. Run it locally against a docs checkout:
+      # docs-snippets.sh docs-check <docs repo> --ref origin/master
       - name: Plan the group jobs
         id: plan
         env:

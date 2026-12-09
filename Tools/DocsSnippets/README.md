@@ -104,8 +104,9 @@ the sample class (rule H5).
 `.github/workflows/docs-snippets-live.yml` runs on each pull request into `master`, and on demand. Its `workflow_dispatch`
 inputs are `group` (one group of `groups.json`, or `all`) and `strict` (off by default).
 
-- `offline` runs on Ubuntu. It builds the project, runs the offline tests (with `LIVE_EQUIVALENCE_STRICT=1` when `strict`
-  is set), and runs `docs-check --report-only` on the Unity pages of `pubnub/documentation` at `master`.
+- `offline` runs on Ubuntu. It builds the project and runs the offline tests (with `LIVE_EQUIVALENCE_STRICT=1` when
+  `strict` is set). It does not run the docs check, because `pubnub/documentation` is private. Run
+  `docs-snippets.sh docs-check <docs repo> --ref origin/master` locally against a docs checkout.
 - One `live` job per group runs on the `organization/macos-gh` runner group, one group at a time. Each job runs the
   janitor, then `run <group>`, then the janitor and `return-license` again, also after a failure. It redacts `out/` and
   uploads it as the `docs-snippets-out-<group>` artifact.
