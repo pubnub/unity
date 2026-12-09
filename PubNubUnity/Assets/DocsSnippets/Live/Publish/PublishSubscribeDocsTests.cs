@@ -24,8 +24,8 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
     public class PublishSubscribeDocsTests : DocsSnippetTest {
         private static Pubnub pubnub;
 
-        // Covers the SDK's whole handshake retry schedule for the placeholder keys, which takes about 70 seconds.
-        private static readonly TimeSpan GiveUpTimeout = TimeSpan.FromSeconds(120);
+        // Covers the second handshake rejection of the placeholder keys, which follows about 65 seconds after Subscribe.
+        private static readonly TimeSpan HandshakeRetryTimeout = TimeSpan.FromSeconds(120);
 
         [SetUp]
         public void SetUp() {
@@ -503,48 +503,41 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
                 DocsClients.Track(pubnub);
 
                 // The sample's client writes its SDK debug output through System.Diagnostics.Debug, which the Release build of
-                // the SDK does not emit (PubnubDefaultLogger.cs), so the Unity console never shows it. The test reads the
-                // outcome from the client's status events instead. The watch is attached right after the sample returns,
-                // before any network response can arrive.
+                // the SDK does not emit (PubnubDefaultLogger.cs), so no SDK line reaches the Unity console before a Unity logger
+                // is attached.
+                Assert.That(Log.Contains("PubNub-" + pubnub.InstanceId), Is.False,
+                    "the sample's SDK output reached the Unity console before a Unity logger was attached");
+
+                // The transport writes each HTTP response at debug level (TransportLogger.cs:40-55). The first handshake response
+                // arrives about 30 seconds after Subscribe, so a logger attached here still receives every handshake response.
+                // The watch is attached at the same point, before any network response can arrive.
+                pubnub.SetLogger(new UnityPubNubLogger(pubnub.InstanceId));
                 var watch = MessagingWatch.Listen(pubnub);
-                var waited = System.Diagnostics.Stopwatch.StartNew();
 
-                // The placeholder keys are rejected with HTTP 400 on every handshake attempt. The SDK retries with the
-                // exponential policy of PNConfiguration.cs:312, Exponential(2, 150, 6): the waits before the attempts are
-                // 2, 2, 4, 8, 16 and 32 seconds, 64 to 70 seconds in all (RetryConfiguration.cs:57-86 and
-                // HandshakeEffectHandler.cs:120-145). The SDK emits no status while it retries (HandshakeReconnectingState.cs:49-54),
-                // so the first status is the give-up, and the wait covers the whole schedule.
-                var rejected = await watch.NextStatus(
-                    status => status.Error && status.StatusCode == 400,
-                    GiveUpTimeout);
-                Assert.That(waited.Elapsed, Is.GreaterThanOrEqualTo(TimeSpan.FromSeconds(60)),
-                    "the client gave up before the SDK's retry schedule had run");
+                // Measured against the public origin, a subscribe with the placeholder key gets HTTP 400 with the body
+                // "Invalid Subscribe Key" after about 30 seconds, not at once. The SDK retries with the exponential policy of
+                // PNConfiguration.cs:312, Exponential(2, 150, 6), after waits of 2, 2, 4, 8, 16 and 32 seconds
+                // (RetryConfiguration.cs:71-81 and HandshakeEffectHandler.cs:135-138). The second rejection therefore follows
+                // about 65 seconds after Subscribe. The give-up comes after the seventh rejection, about 275 seconds after
+                // Subscribe, which is past the 180 second limit of a Unity test, so this test pins the retry instead.
+                await Wait.Eventually(
+                    () => Task.FromResult(Log.Entries.Count(entry => entry.Message.Contains("operation=PNSubscribeOperation")
+                        && entry.Message.Contains("Status: 400"))),
+                    count => count >= 2,
+                    "subscribe_with_logging second handshake rejection",
+                    timeout: HandshakeRetryTimeout,
+                    interval: TimeSpan.FromSeconds(1));
 
-                // The give-up status is a copy made by PNStatus(object) (PNStatus.cs:32-41), used at
-                // HandshakeReconnectingState.cs:46. The copy keeps the category, the error and the status code, but not the
-                // operation or the channels. These assertions pin that behavior, so they fail once the SDK copies the rest.
-                Assert.That(rejected.Category, Is.EqualTo(PNStatusCategory.PNConnectionErrorCategory),
-                    "the give-up status has another category");
-                Assert.That(rejected.Operation, Is.EqualTo(PNOperationType.None),
-                    "the give-up status now carries an operation");
-                Assert.That(rejected.AffectedChannels, Is.Null,
-                    "the give-up status now carries the affected channels");
-
-                // The client with placeholder keys never connects. A connected status would arrive within the window.
-                var connectedWithPlaceholderKeys = true;
+                // The SDK emits no status while it retries (HandshakingState.cs:36-43 and HandshakeReconnectingState.cs:49-54),
+                // so no status of any kind reaches the watch during the retries.
+                var heard = true;
                 try {
-                    await watch.NextStatus(
-                        status => status.Category == PNStatusCategory.PNConnectedCategory,
-                        TimeSpan.FromSeconds(3));
+                    await watch.NextStatus(status => true, TimeSpan.FromSeconds(1));
                 } catch (TimeoutException) {
-                    connectedWithPlaceholderKeys = false;
+                    heard = false;
                 }
 
-                Assert.That(connectedWithPlaceholderKeys, Is.False,
-                    "the client with placeholder keys reached the connected state");
-                // The sample's SDK output never reaches the Unity console, so LogLevel Debug has no visible effect.
-                Assert.That(Log.Contains("PubNub-" + pubnub.InstanceId), Is.False,
-                    "the sample's SDK output reached the Unity console, so LogLevel Debug now has a visible effect");
+                Assert.That(heard, Is.False, "a status reached the listener while the SDK was retrying the handshake");
 
                 // The same subscribe with the live open keyset connects.
                 var live = DocsClients.Recording(Role.Open, Resources.SampleUser);
