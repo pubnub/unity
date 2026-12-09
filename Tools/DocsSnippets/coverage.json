@@ -317,6 +317,24 @@
     },
     {
       "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "web_gl_init_one",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.WebGlInitOne",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "web_gl_init_two",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.WebGlInitTwo",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
       "id": "http2_yahh",
       "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
       "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.Http2Yahh",
@@ -1616,6 +1634,15 @@
       "id": "add_listeners_basic_usage",
       "class": "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDocsTests",
       "test": "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDocsTests.AddListenersBasicUsage",
+      "group": "messaging",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Publish/PublishSubscribeDocsTests.cs",
+      "id": "add_listener_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDocsTests.AddListenerBasicUsage",
       "group": "messaging",
       "role": "open",
       "mode": "live"

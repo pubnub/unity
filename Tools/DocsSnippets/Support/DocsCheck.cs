@@ -59,12 +59,13 @@ public sealed class DocsCheckReport
 }
 
 /// <summary>
-/// The docs check. It reads the EmbeddedCode tags of the docs pages (a checkout or a git archive), and classifies every
-/// (tag, id) and every whole-file tag that points at pubnub/unity. A classification is live, compile-only or
-/// exception, or NOT COVERED: the file is missing from the repository working tree, the extractor does not find the id
-/// with the tag's remove and prefixes, or coverage.json does not list it for that path. The file and id are the ones
-/// that repoint.json gives for the embed, or the embed's own when it has no entry. A ref other than refs/heads/master
-/// is REF.
+/// The docs check. It reads the EmbeddedCode tags of every docs page under docs/ (a checkout or a git archive), and
+/// classifies every (tag, id) and every whole-file tag that points at pubnub/unity. A tag points at pubnub/unity when its
+/// url is a raw.githubusercontent.com url under pubnub/unity/, so tags of other repositories, such as pubnub/unity-chat,
+/// are not counted. A classification is live, compile-only or exception, or NOT COVERED: the file is missing from the
+/// repository working tree, the extractor does not find the id with the tag's remove and prefixes, or coverage.json does
+/// not list it for that path. The file and id are the ones that repoint.json gives for the embed, or the embed's own when
+/// it has no entry. A ref other than refs/heads/master is REF.
 /// </summary>
 public static class DocsCheck
 {
@@ -72,7 +73,7 @@ public static class DocsCheck
     private const string RawMarker = "raw.githubusercontent.com/pubnub/unity/";
     private const string MasterRef = "refs/heads/master";
 
-    /// <summary>Runs the check. The docs root holds docs/sdks/unity.md and docs/sdks/unity/.</summary>
+    /// <summary>Runs the check. The docs root holds a docs folder, and every Markdown and MDX page under it is read.</summary>
     /// <param name="docsRoot">A docs checkout, or a folder that holds the same two paths.</param>
     /// <param name="repoRoot">The repository working tree that the urls point at.</param>
     /// <param name="projectFolder">The DocsSnippets folder, which holds coverage.json and snippet-exceptions.json.</param>
@@ -321,16 +322,11 @@ public static class DocsCheck
         counts[status] = counts.TryGetValue(status, out var value) ? value + 1 : 1;
     }
 
+    /// <summary>The Markdown and MDX pages under docs/, as paths relative to the docs root, sorted.</summary>
     private static List<string> DocsPages(string docsRoot)
     {
         var pages = new List<string>();
-        var single = Path.Combine(docsRoot, "docs", "sdks", "unity.md");
-        if (File.Exists(single))
-        {
-            pages.Add("docs/sdks/unity.md");
-        }
-
-        var folder = Path.Combine(docsRoot, "docs", "sdks", "unity");
+        var folder = Path.Combine(docsRoot, "docs");
         if (Directory.Exists(folder))
         {
             foreach (var file in Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories))

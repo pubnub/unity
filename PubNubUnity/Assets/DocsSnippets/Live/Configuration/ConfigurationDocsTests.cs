@@ -198,6 +198,45 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Configuration {
         }
 
         [UnityTest]
+        public IEnumerator WebGlInitOne() {
+            PNConfiguration pnConfig = new PNConfiguration(new UserId(Resources.SampleUser)) {
+                SubscribeKey = "demo",
+                PublishKey = "demo",
+                Secure = true
+            };
+
+            		    // snippet.web_gl_init_one
+            		    var pubnub = new Pubnub(pnConfig, httpTransportService: new UnityWebGLHttpClientService(),
+            			    ipnsdkSource: new UnityPNSDKSource());
+            		    // snippet.end
+
+            // The client is built with the WebGL transport and sends no request, so the test checks the user id.
+            DocsClients.Track(pubnub);
+            Assert.That(pubnub.GetCurrentUserId().ToString(), Is.EqualTo(Resources.SampleUser),
+                "web_gl_init_one client does not carry the documented user id");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator WebGlInitTwo() {
+            PNConfiguration pnConfig = new PNConfiguration(new UserId(Resources.SampleUser)) {
+                SubscribeKey = "demo",
+                PublishKey = "demo",
+                Secure = true
+            };
+
+            		    // snippet.web_gl_init_two
+            		    var pubnub = PubnubUnityUtils.NewUnityPubnub(pnConfig, webGLBuildMode: true);
+            		    // snippet.end
+
+            // The client is built with the WebGL transport and sends no request, so the test checks the user id.
+            DocsClients.Track(pubnub);
+            Assert.That(pubnub.GetCurrentUserId().ToString(), Is.EqualTo(Resources.SampleUser),
+                "web_gl_init_two client does not carry the documented user id");
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator Http2Yahh() {
             // The sample sits inside #if false in the published file, because it needs YetAnotherHttpHandler, which the Unity
             // project does not reference. The region is not compiled, so the test checks that the handler is still absent.

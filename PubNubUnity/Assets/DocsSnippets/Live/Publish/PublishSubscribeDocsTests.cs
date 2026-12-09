@@ -1138,6 +1138,72 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
         }
 
         [UnityTest]
+        public IEnumerator AddListenerBasicUsage() {
+            yield return RunAsync().AsCoroutine();
+
+            async Task RunAsync() {
+                var watch = MessagingWatch.Listen(pubnub);
+                var connectedChannel = watch.NextConnected(new[] { Resources.ChannelName });
+                var connectedFirst = watch.NextConnected(new[] { Resources.First });
+
+                // snippet.add_listener_basic_usage
+                // Add event-specific listeners
+                // Add a listener to receive Message changes
+                Subscription subscription1 = pubnub.Channel("channelName").Subscription();
+
+                subscription1.onMessage += (Pubnub pn, PNMessageResult<object> messageEvent) =>
+                {
+                    Debug.Log($"Message received {messageEvent.Message}");
+                };
+
+                subscription1.Subscribe<object>();
+
+
+                // Add multiple listeners
+                SubscribeCallbackListener eventListener = new SubscribeCallbackListener(
+                    delegate(Pubnub pn, PNMessageResult<object> messageEvent)
+                    {
+                        Debug.Log($"received message {messageEvent.Message}");
+                    },
+                    delegate(Pubnub pn, PNPresenceEventResult e) { Debug.Log("Presence event"); },
+                    delegate(Pubnub pn, PNSignalResult<object> e) { Debug.Log("Signal event"); },
+                    delegate(Pubnub pn, PNObjectEventResult e) { Debug.Log("Object event"); },
+                    delegate(Pubnub pn, PNDataSyncEventResult e) { Debug.Log("Data Sync event"); },
+                    delegate(Pubnub pn, PNMessageActionEventResult e) { Debug.Log("Message Action event"); },
+                    delegate(Pubnub pn, PNFileEventResult e) { Debug.Log("File event"); },
+                    delegate(Pubnub pn, PNStatus e) { Debug.Log("Status event"); }
+                );
+
+                Channel firstChannel = pubnub.Channel("first");
+                var subscription = firstChannel.Subscription(SubscriptionOptions.ReceivePresenceEvents);
+                subscription.AddListener(eventListener);
+                subscription.Subscribe<object>();
+                // snippet.end
+
+                Assert.That((await connectedChannel).Error, Is.False, "the channelName subscription reported an error status");
+                Assert.That((await connectedFirst).Error, Is.False, "the first subscription reported an error status");
+
+                var observer = DocsClients.Observer(Role.Open);
+                await MessagingSupport.PublishAsync(observer, Resources.ChannelName, "hello");
+                await MessagingSupport.PublishAsync(observer, Resources.First, "there");
+
+                // The sample's subscription logs the channelName message, and its listener logs the message of the first channel.
+                var messageLine = await Wait.Eventually(
+                    () => Task.FromResult(MessagingSupport.FirstLine(Log, "Message received ")),
+                    line => line != null,
+                    "add_listener_basic_usage message line",
+                    timeout: MessagingSupport.ReceiveTimeout);
+                Assert.That(messageLine, Does.Contain("hello"), "the channelName message was not received");
+                var firstLine = await Wait.Eventually(
+                    () => Task.FromResult(MessagingSupport.FirstLine(Log, "received message ")),
+                    line => line != null,
+                    "add_listener_basic_usage first line",
+                    timeout: MessagingSupport.ReceiveTimeout);
+                Assert.That(firstLine, Does.Contain("there"), "the first message was not received by the listener");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator AddListenerMethod1() {
             yield return RunAsync().AsCoroutine();
 

@@ -521,7 +521,7 @@ cmd_docs_check() {
     if [ -n "$ref" ]; then
         DOCS_CHECK_TMP="$(mktemp -d)"
         trap 'rm -rf "$DOCS_CHECK_TMP"' EXIT
-        git -C "$docs" archive "$ref" docs/sdks/unity.md docs/sdks/unity | tar -x -C "$DOCS_CHECK_TMP"
+        git -C "$docs" archive "$ref" docs | tar -x -C "$DOCS_CHECK_TMP"
         root="$DOCS_CHECK_TMP"
     else
         # The tests run from the test output folder, so the path must be absolute.

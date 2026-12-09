@@ -7,7 +7,7 @@ using DocsChecker = PubNub.Unity.DocsSnippets.Support.DocsCheck;
 namespace PubNub.Unity.DocsSnippets.DocsCheck;
 
 /// <summary>
-/// The docs check. It needs a docs checkout in DOCS_CHECK_ROOT (docs/sdks/unity.md and docs/sdks/unity/),
+/// The docs check. It needs a docs checkout in DOCS_CHECK_ROOT (its docs folder),
 /// so it is not an offline test. DOCS_CHECK_REPORT_ONLY=1 prints the report without failing.
 /// </summary>
 [TestFixture]
@@ -23,9 +23,9 @@ public sealed class DocsCheckTests
             Assert.Fail("DOCS_CHECK_ROOT is not set. Run docs-snippets.sh docs-check <docs repo> [--ref <git ref>] to set it.");
         }
 
-        if (!File.Exists(Path.Combine(docsRoot!, "docs", "sdks", "unity.md")))
+        if (!Directory.Exists(Path.Combine(docsRoot!, "docs")))
         {
-            Assert.Fail($"DOCS_CHECK_ROOT has no docs/sdks/unity.md: {docsRoot}");
+            Assert.Fail($"DOCS_CHECK_ROOT has no docs folder: {docsRoot}");
         }
 
         var report = DocsChecker.Run(docsRoot!, Equivalence.RepoRoot(), Equivalence.ProjectFolder());

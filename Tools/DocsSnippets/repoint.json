@@ -1476,6 +1476,27 @@
       "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
       "newId": "configuration_basic_usage",
       "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "web_gl_init_one",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "web_gl_init_one",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "web_gl_init_two",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "web_gl_init_two",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Publish/PublishSubscribeSample.cs",
+      "oldId": "add_listener_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Publish/PublishSubscribeDocsTests.cs",
+      "newId": "add_listener_basic_usage",
+      "approved": null
     }
   ],
   "wholeFiles": [],

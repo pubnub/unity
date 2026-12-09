@@ -227,6 +227,18 @@
       "text": "using PubnubApi;\nusing PubnubApi.Unity;\n"
     },
     {
+      "path": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "id": "web_gl_init_one",
+      "found": true,
+      "text": "var pubnub = new Pubnub(pnConfig, httpTransportService: new UnityWebGLHttpClientService(),\n ipnsdkSource: new UnityPNSDKSource());"
+    },
+    {
+      "path": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "id": "web_gl_init_two",
+      "found": true,
+      "text": "var pubnub = PubnubUnityUtils.NewUnityPubnub(pnConfig, webGLBuildMode: true);"
+    },
+    {
       "path": "PubNubUnity/Assets/Snippets/Configuration/PubnubConfigurationExample.cs",
       "id": "configuration_basic_usage",
       "found": true,
@@ -975,6 +987,12 @@
       "id": "add_datasync_listener",
       "found": true,
       "text": "Subscription subscription = pubnub.Channel(\"product-sneaker-42\").Subscription();\n\nSubscribeCallbackListener listener = new SubscribeCallbackListener();\nlistener.onDataSync += (pn, dataSyncEvent) => { /* handle event */ };\nlistener.onStatus += (pn, status) => { /* handle status */ };\n\nsubscription.AddListener(listener);"
+    },
+    {
+      "path": "PubNubUnity/Assets/Snippets/Publish/PublishSubscribeSample.cs",
+      "id": "add_listener_basic_usage",
+      "found": true,
+      "text": "// Add event-specific listeners\n// Add a listener to receive Message changes\nSubscription subscription1 = pubnub.Channel(\"channelName\").Subscription();\n\nsubscription1.onMessage += (Pubnub pn, PNMessageResult<object> messageEvent) =>\n{\n    Debug.Log($\"Message received {messageEvent.Message}\");\n};\n\nsubscription1.Subscribe<object>();\n\n\n// Add multiple listeners\nSubscribeCallbackListener eventListener = new SubscribeCallbackListener(\n    delegate(Pubnub pn, PNMessageResult<object> messageEvent)\n    {\n        Debug.Log($\"received message {messageEvent.Message}\");\n    },\n    delegate(Pubnub pn, PNPresenceEventResult e) { Debug.Log(\"Presence event\"); },\n    delegate(Pubnub pn, PNSignalResult<object> e) { Debug.Log(\"Signal event\"); },\n    delegate(Pubnub pn, PNObjectEventResult e) { Debug.Log(\"Object event\"); },\n    delegate(Pubnub pn, PNDataSyncEventResult e) { Debug.Log(\"Data Sync event\"); },\n    delegate(Pubnub pn, PNMessageActionEventResult e) { Debug.Log(\"Message Action event\"); },\n    delegate(Pubnub pn, PNFileEventResult e) { Debug.Log(\"File event\"); },\n    delegate(Pubnub pn, PNStatus e) { Debug.Log(\"Status event\"); }\n);\n\nChannel firstChannel = pubnub.Channel(\"first\");\nvar subscription = firstChannel.Subscription(SubscriptionOptions.ReceivePresenceEvents);\nsubscription.AddListener(eventListener);\nsubscription.Subscribe<object>();"
     },
     {
       "path": "PubNubUnity/Assets/Snippets/Publish/PublishSubscribeSample.cs",

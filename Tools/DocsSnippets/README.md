@@ -223,7 +223,7 @@ and that every Unity embed in the docs is covered by a test.
 | Extractor | `Offline/ExtractorFixtureTests` | `Support/SnippetExtractor.cs` returns the stored `expected`, `resolved` and `missingIds` of every case in `Fixtures/extractor-fixtures.json`. Those values come from the docs' TypeScript `extractSnippets` and `resolveSnippet`. |
 | Remove | `Offline/RemoveFixtureTests` | `ApplyRemove` gives the stored text for each case in `Fixtures/remove-fixtures.json`. |
 | Equivalence | `Offline/EquivalenceTests` | Each golden in `Fixtures/goldens.json` equals the text the extractor extracts from its new location, byte for byte. A new location is an entry in `repoint.json`. |
-| Docs check | `DocsCheck/DocsCheckTests`, `Offline/DocsCheckRepointTests` | Every `<EmbeddedCode>` tag in `docs/sdks/unity.md` and `docs/sdks/unity/**/*.md(x)` whose url points at `pubnub/unity` is covered. Its file and id exist, the extractor finds the id with the tag's `remove` and `prefixes`, and `coverage.json` lists it as `live`, `compile-only` or `exception`. Every ref must be `refs/heads/master`. |
+| Docs check | `DocsCheck/DocsCheckTests`, `Offline/DocsCheckRepointTests`, `Offline/DocsCheckScopeTests` | Every `<EmbeddedCode>` tag in `docs/**/*.md(x)` whose url points at `pubnub/unity` is covered. Tags of other repositories, such as `pubnub/unity-chat`, are not read. Its file and id exist, the extractor finds the id with the tag's `remove` and `prefixes`, and `coverage.json` lists it as `live`, `compile-only` or `exception`. Every ref must be `refs/heads/master`. |
 
 ### Goldens
 
@@ -254,8 +254,10 @@ are only counted (`not yet ported: <n> ids`).
 
 ### Docs check
 
-`docs-check` reads `docs/sdks/unity.md` and `docs/sdks/unity/` from a docs checkout. With `--ref`, it reads them from
-that git ref into a temporary folder, which it removes on exit. Without `--ref`, it reads the working tree.
+`docs-check` reads every Markdown and MDX page under `docs/` of a docs checkout, including the partials. With `--ref`, it
+reads them from that git ref into a temporary folder, which it removes on exit. Without `--ref`, it reads the working
+tree. A tag points at this repository when its url is a `raw.githubusercontent.com/pubnub/unity/` url, so the tags of
+`pubnub/unity-chat` are not counted.
 
 The check fails on any `NOT COVERED` or `REF` line. `--report-only` prints the same report without failing. Each
 `NOT COVERED` line names the tag location, the target and the reason. The counts table counts each (tag, id) pair.
