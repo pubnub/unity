@@ -12,7 +12,7 @@ namespace PubNub.Unity.DocsSnippets.Generate;
 
 /// <summary>
 /// Writes Fixtures/goldens.json: the text the docs show for each (path, id) embed, extracted with the port from the
-/// files at one git ref. It runs only through docs-snippets.sh goldens, which sets LIVE_GOLDENS_WRITE=1,
+/// files at one git ref, and the whole-file goldens of the repoint wholeFiles entries. It runs only through docs-snippets.sh goldens, which sets LIVE_GOLDENS_WRITE=1,
 /// GOLDENS_PAIRS (a TSV with repo_file and id columns), GOLDENS_SOURCE_ROOT (a folder with the files at the ref),
 /// GOLDENS_REF and GOLDENS_COMMIT. Without LIVE_GOLDENS_WRITE the test passes without writing anything.
 /// </summary>
@@ -52,11 +52,41 @@ public sealed class GoldensTests
             entries.Add((repoPath, id, resolved.Content));
         }
 
+        // A repoint entry without a pair would lose its golden, so the pairs must cover every entry.
+        var repoint = Equivalence.LoadRepoint(Path.Combine(Equivalence.ProjectFolder(), "repoint.json"));
+        var pairSet = pairs.ToHashSet();
+        foreach (var entry in repoint.Entries.Where(e => !pairSet.Contains((e.OldPath, e.OldId))))
+        {
+            failures.Add($"{entry.OldPath}#{entry.OldId}: the repoint entry has no pair, add it to the pairs file");
+        }
+
+        // The whole-file goldens are the files of the repoint wholeFiles entries, read at the same ref, with their
+        // remove patterns applied as the equivalence check applies them to the new file.
+        var wholeFiles = new List<(string Path, IReadOnlyList<string> Remove, string Text)>();
+        foreach (var entry in repoint.WholeFiles)
+        {
+            if (!File.Exists(Path.Combine(sourceRoot, entry.OldPath.Replace('/', Path.DirectorySeparatorChar))))
+            {
+                failures.Add($"{entry.OldPath}: the whole file is not found at {Environment.GetEnvironmentVariable("GOLDENS_REF")}");
+                continue;
+            }
+
+            var text = Equivalence.ReadRepoText(sourceRoot, entry.OldPath);
+            var refusal = Equivalence.RefuseCarriageReturn(entry.OldPath, text);
+            if (refusal != null)
+            {
+                failures.Add(refusal);
+                continue;
+            }
+
+            wholeFiles.Add((entry.OldPath, entry.Remove, SnippetExtractor.ApplyRemove(text, entry.Remove)));
+        }
+
         Assert.That(failures, Is.Empty, string.Join("\n", failures));
 
         var target = Path.Combine(Equivalence.ProjectFolder(), "Fixtures", "goldens.json");
-        File.WriteAllText(target, Render(entries), new UTF8Encoding(false));
-        TestContext.Progress.WriteLine($"wrote {Path.GetFileName(target)} with {entries.Count} snippets");
+        File.WriteAllText(target, Render(entries, wholeFiles), new UTF8Encoding(false));
+        TestContext.Progress.WriteLine($"wrote {Path.GetFileName(target)} with {entries.Count} snippets and {wholeFiles.Count} whole files");
     }
 
     private static string RequiredVariable(string name)
@@ -92,7 +122,9 @@ public sealed class GoldensTests
             .ToList();
     }
 
-    private static string Render(IReadOnlyList<(string Path, string Id, string Text)> entries)
+    private static string Render(
+        IReadOnlyList<(string Path, string Id, string Text)> entries,
+        IReadOnlyList<(string Path, IReadOnlyList<string> Remove, string Text)> wholeFiles)
     {
         var options = new JsonWriterOptions { Indented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
         using var stream = new MemoryStream();
@@ -116,6 +148,21 @@ public sealed class GoldensTests
 
             writer.WriteEndArray();
             writer.WriteStartArray("wholeFiles");
+            foreach (var file in wholeFiles)
+            {
+                writer.WriteStartObject();
+                writer.WriteString("path", file.Path);
+                writer.WriteStartArray("remove");
+                foreach (var pattern in file.Remove)
+                {
+                    writer.WriteStringValue(pattern);
+                }
+
+                writer.WriteEndArray();
+                writer.WriteString("text", file.Text);
+                writer.WriteEndObject();
+            }
+
             writer.WriteEndArray();
             writer.WriteEndObject();
         }

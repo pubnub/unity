@@ -1499,6 +1499,73 @@
       "approved": null
     }
   ],
-  "wholeFiles": [],
+  "wholeFiles": [
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/GrantTokenExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/AccessManager/GrantTokenExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/ChannelGroup/AddChannelsToGroupExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/PubnubConfigurationExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Entities/GetAllUuidMetadataExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Entities/GetAllUuidMetadataExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Files/SendFileExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Files/SendFileExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/GettingStarted/GettingStartedExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/GettingStarted/GettingStartedExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/MessageActions/AddMessageActionExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/MessageActions/AddMessageActionExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Misc/PubnubCleanupExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Misc/PubnubCleanupExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Presence/HereNowExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Presence/HereNowExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Push/AddPushNotificationsExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Push/AddPushNotificationsExample.cs",
+      "remove": [],
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Storage/FetchLastMessageExample.cs",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Storage/FetchLastMessageExample.cs",
+      "remove": [],
+      "approved": null
+    }
+  ],
   "newSamples": []
 }

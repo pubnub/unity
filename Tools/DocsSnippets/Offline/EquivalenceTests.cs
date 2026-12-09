@@ -146,6 +146,36 @@ public sealed class EquivalenceTests
         Assert.That(failing, Is.Not.Null);
     }
 
+    /// <summary>
+    /// A one-byte change to a whole-file sample fails the check. The fixture is the smallest sample, and the test first
+    /// checks the file as it is, so the failure comes from the changed byte alone.
+    /// </summary>
+    [Test]
+    public void OneByteChangeToWholeFileSampleIsCaught()
+    {
+        const string SampleOldPath = "PubNubUnity/Assets/Snippets/Misc/PubnubCleanupExample.cs";
+        var goldens = Equivalence.LoadGoldens(Path.Combine(Equivalence.FixtureFolder, "goldens.json"));
+        var repoint = Equivalence.LoadRepoint(Path.Combine(Equivalence.ProjectFolder(), "repoint.json"));
+        var repoRoot = Equivalence.RepoRoot();
+
+        var entry = repoint.WholeFiles.Single(e => e.OldPath == SampleOldPath);
+        var golden = goldens.WholeFiles.Single(g => g.Path == SampleOldPath);
+        var text = Equivalence.ReadRepoText(repoRoot, entry.NewPath);
+        Assert.That(Equivalence.CheckWholeFileText(golden, entry, text), Is.Null, "the sample as committed must pass");
+
+        var index = text.Length / 2;
+        while (text[index] is '\n' or '\r')
+        {
+            index++;
+        }
+
+        var changed = text.Substring(0, index) + (char)(text[index] ^ 1) + text.Substring(index + 1);
+        Assert.That(changed.Length, Is.EqualTo(text.Length), "the change keeps the length");
+        var message = Equivalence.CheckWholeFileText(golden, entry, changed);
+        Assert.That(message, Is.Not.Null, "a one-byte change must fail");
+        Assert.That(message, Does.Contain("differs at line"));
+    }
+
     /// <summary>The newly-added id must exist, so a blank or unknown id fails.</summary>
     [Test]
     public void UnknownNewIdFails()

@@ -29,7 +29,7 @@ Run everything from the repository root or from this folder.
 | `docs-snippets.sh build` | Builds the project | No |
 | `docs-snippets.sh offline` | Runs the offline tests (`PubNub.Unity.DocsSnippets.Offline`) | No |
 | `docs-snippets.sh manifest` | Regenerates `coverage.json` from the scan | No |
-| `docs-snippets.sh goldens <pairs.tsv> [--ref <git ref>]` | Regenerates `Fixtures/goldens.json` from the files at a git ref (default `origin/master`) | No |
+| `docs-snippets.sh goldens <pairs.tsv> [--ref <git ref>]` | Regenerates `Fixtures/goldens.json` from the files at a git ref (default `origin/master`, which no longer holds the old samples, so pass `--ref 91c46612`) | No |
 | `docs-snippets.sh docs-check <docs repo> [--ref <git ref>] [--report-only]` | Checks the Unity embeds of a docs checkout | No |
 | `docs-snippets.sh run <group>` | Runs the live tests of a group from `groups.json` in the editor | Open role |
 | `docs-snippets.sh run --filter <names>` | Runs the named tests (a `;`-separated list of class or test names, or a regular expression) | Per test |
@@ -222,22 +222,28 @@ and that every Unity embed in the docs is covered by a test.
 | --- | --- | --- |
 | Extractor | `Offline/ExtractorFixtureTests` | `Support/SnippetExtractor.cs` returns the stored `expected`, `resolved` and `missingIds` of every case in `Fixtures/extractor-fixtures.json`. Those values come from the docs' TypeScript `extractSnippets` and `resolveSnippet`. |
 | Remove | `Offline/RemoveFixtureTests` | `ApplyRemove` gives the stored text for each case in `Fixtures/remove-fixtures.json`. |
-| Equivalence | `Offline/EquivalenceTests` | Each golden in `Fixtures/goldens.json` equals the text the extractor extracts from its new location, byte for byte. A new location is an entry in `repoint.json`. |
+| Equivalence | `Offline/EquivalenceTests` | Each golden in `Fixtures/goldens.json` equals the text the extractor extracts from its new location, byte for byte. A new location is an entry in `repoint.json`. Each whole-file golden equals its file in `Samples/` after the entry's `remove` patterns, so a one-byte change to a sample fails. |
 | Docs check | `DocsCheck/DocsCheckTests`, `Offline/DocsCheckRepointTests`, `Offline/DocsCheckScopeTests` | Every `<EmbeddedCode>` tag in `docs/**/*.md(x)` whose url points at `pubnub/unity` is covered. Tags of other repositories, such as `pubnub/unity-chat`, are not read. Its file and id exist, the extractor finds the id with the tag's `remove` and `prefixes`, and `coverage.json` lists it as `live`, `compile-only` or `exception`. Every ref must be `refs/heads/master`. |
 
 ### Goldens
 
 `Fixtures/goldens.json` holds `source` (the git ref and commit it was read from), `snippets` and `wholeFiles`. Each
 snippet entry is `{ "path", "id", "found", "text" }`. The goldens come from the embeds inventory, a TSV with
-`repo_file` and `id` columns. Each unique pair becomes one entry. The generator reads the files from a git archive of
-the ref, so uncommitted changes in the working tree do not affect it, and it refuses CRLF line endings, because the
-docs fetch LF bytes. The old sample files live at `PubNubUnity/Assets/Snippets` in the history before the samples moved
-to `PubNubUnity/Assets/DocsSnippets`. Regenerate from a ref that still holds that folder, such as the commit before the
-move, because the default `origin/master` no longer has it once the move is merged.
+`repo_file` and `id` columns. Each unique pair becomes one entry. The pairs must also cover every `entries` pair of
+`repoint.json`, because the generator fails when one is missing, so its golden would otherwise be dropped. The generator
+reads the files from a git archive of the ref, so uncommitted changes in the working tree do not affect it, and it refuses
+CRLF line endings, because the docs fetch LF bytes. The old sample files live at `PubNubUnity/Assets/Snippets` in the
+history before the samples moved to `PubNubUnity/Assets/DocsSnippets`. Regenerate from a ref that still holds that folder,
+such as `91c46612`, the commit the goldens were read from. The default `origin/master` no longer has it once the move is
+merged.
 
 ```bash
-Tools/DocsSnippets/docs-snippets.sh goldens <pairs.tsv> --ref origin/master
+Tools/DocsSnippets/docs-snippets.sh goldens <pairs.tsv> --ref 91c46612
 ```
+
+The `wholeFiles` goldens come from the `wholeFiles` entries of `repoint.json`, read at the same ref. Each golden holds the
+file with the entry's `remove` patterns applied, and it records those patterns in its `remove` list. The whole-file samples have no remove patterns, so
+their goldens are the complete original files.
 
 `repoint.json` holds `entries`, `wholeFiles` and `newSamples`. An id entry is below. The entries for ids that moved out of
 the old `PubNubUnity/Assets/Snippets` folder keep that folder as their `oldPath`, which records where the text came from:
@@ -248,7 +254,8 @@ the old `PubNubUnity/Assets/Snippets` folder keep that folder as their `oldPath`
   "approved": null }
 ```
 
-A whole-file entry is `{ "oldPath", "newPath", "remove": [...], "approved": null }` in `wholeFiles`. When a docs text
+A whole-file entry is `{ "oldPath", "newPath", "remove": [...], "approved": null }` in `wholeFiles`. Its `oldPath` is the
+`Assets/Snippets` file, and its `newPath` is the copy in `Samples/`. When a docs text
 changes on purpose, set `approved` to `{ "date": "YYYY-MM-DD", "note": "...", "text": "<the approved new text>" }`. The
 approved text then replaces the golden for that entry. `newSamples` is empty, and no check reads it yet.
 
