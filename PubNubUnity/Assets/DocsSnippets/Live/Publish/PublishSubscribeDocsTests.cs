@@ -499,27 +499,34 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
                 // The sample's client is a local of the sample, so the test tracks it to destroy it in teardown.
                 DocsClients.Track(pubnub);
 
-                // The placeholder keys are rejected: the heartbeat gets HTTP 400, and the client stays in the handshake state.
-                // The asserts below pin the SDK's log wording (the PNHeartbeatOperation name, the "Status: 400" text and the
-                // /v2/subscribe/ path), so they fail when the SDK changes those log lines.
-                var rejected = await Wait.Eventually(
-                    () => Task.FromResult(Log.Entries
-                        .Select(entry => entry.Message)
-                        .Where(line => line.Contains("PNHeartbeatOperation") && line.Contains("Status: 400"))
-                        .ToList()),
-                    matches => matches.Count > 0,
-                    "subscribe_with_logging heartbeat rejection",
-                    timeout: MessagingSupport.ReceiveTimeout);
-                Assert.That(rejected.Count > 0, Is.True, "the heartbeat rejection was not logged");
-                Assert.That(Log.Entries.Any(entry => entry.Message.Contains("/v2/subscribe/")
-                        && entry.Message.Contains("/" + Resources.MyChannel + "/")), Is.True,
-                    "the sample did not send its subscribe handshake");
-                await MessagingSupport.SleepToProveAbsenceAsync(TimeSpan.FromSeconds(3));
-                // The asserts below pin SDK log wording ("Entering state ..."). They may need updating after an SDK upgrade.
-                Assert.That(Log.Contains("Entering state ReceivingState"), Is.False,
-                    "the client with placeholder keys reached the receiving state");
-                Assert.That(Log.Contains("Entering state HandshakingState"), Is.True,
-                    "the client with placeholder keys did not enter the handshake state");
+                // The sample's client writes its SDK debug output through System.Diagnostics.Debug, which the Release build of
+                // the SDK does not emit (PubnubDefaultLogger.cs), so the Unity console never shows it. The test reads the
+                // rejection from the client's status events instead. The watch is attached right after the sample returns,
+                // before any network response can arrive.
+                var watch = MessagingWatch.Listen(pubnub);
+                var rejected = await watch.NextStatus(
+                    status => status.Error && status.StatusCode == 400,
+                    MessagingSupport.ReceiveTimeout);
+                Assert.That(rejected.Operation, Is.EqualTo(PNOperationType.PNSubscribeOperation),
+                    "the rejected request was not the subscribe handshake");
+                Assert.That(rejected.AffectedChannels, Does.Contain(Resources.MyChannel),
+                    "the rejected subscribe did not name my_channel");
+
+                // The client with placeholder keys never connects. A connected status would arrive within the window.
+                var connectedWithPlaceholderKeys = true;
+                try {
+                    await watch.NextStatus(
+                        status => status.Category == PNStatusCategory.PNConnectedCategory,
+                        TimeSpan.FromSeconds(3));
+                } catch (TimeoutException) {
+                    connectedWithPlaceholderKeys = false;
+                }
+
+                Assert.That(connectedWithPlaceholderKeys, Is.False,
+                    "the client with placeholder keys reached the connected state");
+                // The sample's SDK output never reaches the Unity console, so LogLevel Debug has no visible effect.
+                Assert.That(Log.Contains("PubNub-" + pubnub.InstanceId), Is.False,
+                    "the sample's SDK output reached the Unity console, so LogLevel Debug now has a visible effect");
 
                 // The same subscribe with the live open keyset connects.
                 var live = DocsClients.Recording(Role.Open, Resources.SampleUser);
@@ -601,8 +608,15 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
             yield return RunAsync().AsCoroutine();
 
             async Task RunAsync() {
-                var presence = await MessagingWatch.Start(DocsClients.Observer(Role.Open), new[] { Resources.MyChannel },
-                    withPresence: true);
+                // Earlier tests of the run subscribed the same user to my_channel and did not leave it, and the teardown
+                // destroys clients without a leave. The service does not send a join for a user that is still present, so
+                // the user leaves first, and the test waits until the here now of the channel stops listing it.
+                var observer = DocsClients.Observer(Role.Open);
+                var reset = await MessagingWatch.Start(pubnub, new[] { Resources.MyChannel });
+                reset.Stop();
+                await WaitUntilNotPresentAsync(observer, Resources.MyChannel, Resources.DefaultUser);
+
+                var presence = await MessagingWatch.Start(observer, new[] { Resources.MyChannel }, withPresence: true);
 
                 // snippet.subscribe_with_presence
                 pubnub.Subscribe<string>()
@@ -615,9 +629,23 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
                     .Execute();
                 // snippet.end
 
+                // The sample's client keeps the user present until it unsubscribes, so the next test starts clean.
+                Cleanup.AfterTest("leave my_channel", () => {
+                    pubnub.UnsubscribeAll<object>();
+                    return Task.CompletedTask;
+                });
+
                 var join = await presence.NextPresence(evt => evt.Event == "join" && evt.Uuid == Resources.DefaultUser);
                 Assert.That(join.Channel, Is.EqualTo(Resources.MyChannel), "the join event is on another channel");
                 presence.Stop();
+            }
+
+            static async Task WaitUntilNotPresentAsync(Pubnub reader, string channel, string userId) {
+                await Wait.Eventually(
+                    () => MessagingSupport.OccupantsAsync(reader, channel, withState: false),
+                    occupants => !occupants.Any(occupant => occupant.Uuid == userId),
+                    "the presence of " + userId + " on " + channel + " to clear",
+                    timeout: MessagingSupport.PresenceTimeout);
             }
         }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using NUnit.Framework;
 using PubnubApi.Unity.DocsSnippets.Support;
@@ -18,7 +19,9 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
 
         [SetUp]
         public void SetUp() {
-            pubnub = DocsClients.Recording(Role.Open);
+            // The DataSync entities, their events and the tokens the samples use all belong to the DataSync keyset, so the
+            // sample's client is on that keyset too. A client on the open keyset never receives the events.
+            pubnub = DocsClients.Recording(Role.DataSync);
         }
 
         [UnityTest]
@@ -106,8 +109,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
                 Assert.That(status.Error, Is.False, "the product subscription reported an error status");
 
                 await MessagingDataSyncSupport.SetSneakerPriceAsync(server, 999);
+                // The baseline price of the arrangement can still arrive, so the wait matches the price this test set.
                 var priceLine = await Wait.Eventually(
-                    () => Task.FromResult(MessagingSupport.FirstLine(Log, "New price: ")),
+                    () => Task.FromResult(Log.Entries.Select(entry => entry.Message)
+                        .FirstOrDefault(text => text == "New price: 999")),
                     line => line != null,
                     "handle_datasync_event price line",
                     timeout: MessagingSupport.ReceiveTimeout);
