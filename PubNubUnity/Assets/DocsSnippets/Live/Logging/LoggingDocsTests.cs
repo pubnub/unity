@@ -167,13 +167,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Logging {
                     "the documented user id is not uniqueUserId");
                 DocsClients.Track(pubnub);
 
-                var keys = Env.KeysOf(Role.Open);
-                var liveConfiguration = new PNConfiguration(new UserId("uniqueUserId")) {
-                    PublishKey = keys.PublishKey,
-                    SubscribeKey = keys.SubscribeKey,
-                    LogLevel = PubnubLogLevel.Debug,
-                };
-                var live = DocsClients.Track(PubnubUnityUtils.NewUnityPubnub(liveConfiguration));
+                var live = DocsClients.Recording(Role.Open, "uniqueUserId", config => config.LogLevel = PubnubLogLevel.Debug);
                 var liveLogger = new PubnubUnityConsoleLoggerExample();
                 live.SetLogger(liveLogger);
                 var before = DebugEntries();
@@ -245,13 +239,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Logging {
                     "the documented log level is not none");
 
                 // A client with the live open keys and log level none, with a logger attached. No entry of any level may appear.
-                var keys = Env.KeysOf(Role.Open);
-                var liveConfiguration = new PNConfiguration(new UserId("uniqueUserId")) {
-                    PublishKey = keys.PublishKey,
-                    SubscribeKey = keys.SubscribeKey,
-                    LogLevel = PubnubLogLevel.None,
-                };
-                var live = DocsClients.Track(PubnubUnityUtils.NewUnityPubnub(liveConfiguration));
+                var live = DocsClients.Recording(Role.Open, "uniqueUserId", config => config.LogLevel = PubnubLogLevel.None);
                 // The logger keeps the levels it receives and no text, so the keys in the configuration block stay off the console.
                 var logger = new CountingLogger();
                 live.SetLogger(logger);

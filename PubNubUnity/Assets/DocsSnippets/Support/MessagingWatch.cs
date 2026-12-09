@@ -221,9 +221,12 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
             }
 
             var seconds = limit.TotalSeconds.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+            var subscriptions = channels.Length == 0 && channelGroups.Length == 0
+                ? "No names of its own, so it is listening to an existing subscription."
+                : "Subscribed to channels [" + string.Join(", ", channels) + "] and channel groups ["
+                    + string.Join(", ", channelGroups) + "].";
             return Redact.Text("watch: timed out after " + seconds + " s waiting for a " + what + ". " + summary
-                + " Subscribed to channels [" + string.Join(", ", channels) + "] and channel groups ["
-                + string.Join(", ", channelGroups) + "].");
+                + " " + subscriptions);
         }
 
         private static string Describe(PNStatus status) {

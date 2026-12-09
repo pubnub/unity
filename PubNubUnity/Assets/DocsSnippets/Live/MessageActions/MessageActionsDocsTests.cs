@@ -61,13 +61,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.MessageActions {
                 DocsClients.Track(pubnub);
 
                 // The same user id and security on the live open keyset. Only the keys differ from the documented client.
-                var keys = Env.KeysOf(Role.Open);
-                var liveConfig = new PNConfiguration(new UserId(Resources.SampleUser)) {
-                    PublishKey = keys.PublishKey,
-                    SubscribeKey = keys.SubscribeKey,
-                    Secure = pnConfiguration.Secure,
-                };
-                var live = DocsClients.Track(PubnubUnityUtils.NewUnityPubnub(liveConfig));
+                var live = DocsClients.Recording(Role.Open, Resources.SampleUser, config => config.Secure = pnConfiguration.Secure);
                 var time = await live.Time().ExecuteAsync();
                 Assertions.NoError(time.Status, "time with the live open keys");
                 Assertions.Timetoken(time.Result.Timetoken, "time with the live open keys");

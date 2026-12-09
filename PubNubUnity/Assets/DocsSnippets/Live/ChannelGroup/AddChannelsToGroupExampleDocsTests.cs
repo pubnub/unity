@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using NUnit.Framework;
 using PubnubApi.Unity.DocsSnippets.Support;
@@ -19,28 +18,14 @@ namespace PubnubApi.Unity.DocsSnippets.Live.ChannelGroup {
             yield return RunAsync().AsCoroutine();
 
             async Task RunAsync() {
-                var keys = Env.KeysOf(Role.Open);
                 var reader = DocsClients.Observer(Role.Open);
                 ChannelGroupSupport.DeleteGroupAfterTest(Resources.Cg1, reader);
 
-                var asset = UnityEngine.ScriptableObject.CreateInstance<PNConfigAsset>();
-                asset.PublishKey = keys.PublishKey;
-                asset.SubscribeKey = keys.SubscribeKey;
-                var host = new UnityEngine.GameObject("add_to_group test");
-                Cleanup.AfterTest("destroy the add_to_group test objects", () => {
-                    UnityEngine.Object.Destroy(host);
-                    UnityEngine.Object.Destroy(asset);
-                    return Task.CompletedTask;
-                });
-
                 // The manager holds the live keys. The sample reads its client from the manager in Start.
-                var manager = host.AddComponent<PNManagerBehaviour>();
-                manager.pnConfiguration = asset;
-                DocsClients.Track(manager.Initialize("docs-snippets-add-to-group"));
+                var host = SampleHost.Create("add_to_group test").WithKeys(Role.Open, "docs-snippets-add-to-group");
 
                 // The sample's Start runs on the next frame, so the manager is set before the first frame.
-                var sample = host.AddComponent<AddChannelsToGroupExample>();
-                SetSerializedField(sample, "pubnubManager", manager);
+                var sample = host.AddSample<AddChannelsToGroupExample>();
 
                 await Wait.Eventually(
                     () => Task.FromResult(Log.Contains("Successfully added channels to group " + Resources.Cg1)),
@@ -57,15 +42,6 @@ namespace PubnubApi.Unity.DocsSnippets.Live.ChannelGroup {
                 Assert.That(channels, Is.EquivalentTo(new[] { Resources.Ch1, Resources.Ch2, Resources.Ch3 }),
                     "add_to_group left channels in the group that the sample did not add");
             }
-        }
-
-        private static void SetSerializedField(object target, string name, object value) {
-            var field = target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            if (field == null) {
-                throw new InvalidOperationException("the sample has no field named " + name);
-            }
-
-            field.SetValue(target, value);
         }
     }
 }

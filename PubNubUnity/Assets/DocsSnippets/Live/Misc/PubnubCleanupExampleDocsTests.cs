@@ -18,13 +18,8 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Misc {
             yield return RunAsync().AsCoroutine();
 
             Task RunAsync() {
-                var host = new UnityEngine.GameObject("cleanup_basic_usage test");
-                Cleanup.AfterTest("destroy the cleanup_basic_usage test object", () => {
-                    UnityEngine.Object.Destroy(host);
-                    return Task.CompletedTask;
-                });
-
-                var sample = host.AddComponent<PubnubCleanupExample>();
+                var host = SampleHost.Create("cleanup_basic_usage test");
+                var sample = host.AddSample<PubnubCleanupExample>();
                 var onApplicationQuit = typeof(PubnubCleanupExample).GetMethod(
                     "OnApplicationQuit",
                     BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);

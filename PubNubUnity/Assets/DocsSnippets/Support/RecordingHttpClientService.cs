@@ -36,13 +36,19 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         }
 
         /// <summary>
-        /// Completes with the first call of the operation, at or after sinceMark. Calls already recorded count. Polls the
-        /// record on the main thread, one frame at a time, and throws TimeoutException with the calls seen since sinceMark.
+        /// Completes with the first call of the operation, at or after sinceMark, that the match accepts. Calls already recorded
+        /// count. Polls the record on the main thread, one frame at a time, and throws TimeoutException with the calls seen
+        /// since sinceMark. Pass a match when a test tells two calls of one operation apart, such as two subscribes.
         /// </summary>
-        public async Task<RecordedCall> WaitFor(PNOperationType operation, TimeSpan timeout, int sinceMark = 0) {
+        public async Task<RecordedCall> WaitFor(
+            PNOperationType operation,
+            TimeSpan timeout,
+            int sinceMark = 0,
+            Func<RecordedCall, bool> match = null) {
             var clock = Stopwatch.StartNew();
             while (true) {
-                var found = Calls.FirstOrDefault(call => call.Index >= sinceMark && call.Operation == operation);
+                var found = Calls.FirstOrDefault(call => call.Index >= sinceMark && call.Operation == operation
+                    && (match == null || match(call)));
                 if (found != null) {
                     return found;
                 }

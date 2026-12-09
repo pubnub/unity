@@ -13,14 +13,17 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         private static readonly ConditionalWeakTable<Pubnub, RecordingHttpClientService> recorders =
             new ConditionalWeakTable<Pubnub, RecordingHttpClientService>();
 
-        /// <summary>A tracked client with the role's publish and subscribe keys, no secret key, and a recorder.</summary>
-        public static Pubnub Recording(Role role, string userId = "docs-snippets-user") {
-            return Build(role, userId);
+        /// <summary>
+        /// A tracked client with the role's publish and subscribe keys, no secret key, and a recorder. The configure action,
+        /// when given, changes the configuration before the client is built, such as its log level.
+        /// </summary>
+        public static Pubnub Recording(Role role, string userId = "docs-snippets-user", Action<PNConfiguration> configure = null) {
+            return Build(role, userId, configure);
         }
 
         /// <summary>A new tracked client, for observing a channel or a group from another client.</summary>
         public static Pubnub Observer(Role role, string userId = "docs-snippets-observer") {
-            return Build(role, userId);
+            return Build(role, userId, configure: null);
         }
 
         /// <summary>Tracks a client that a sample or a test built itself, and returns it.</summary>
@@ -41,6 +44,20 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
             throw new InvalidOperationException("the client was not built by DocsClients, it has no recorder");
         }
 
+        /// <summary>
+        /// Unsubscribes every tracked client, newest first, so the service sees each user leave before the clients are destroyed.
+        /// A failure prints one line and never throws.
+        /// </summary>
+        internal static void UnsubscribeAll() {
+            foreach (var client in NewestFirst()) {
+                try {
+                    client.UnsubscribeAll<object>();
+                } catch (Exception ex) {
+                    UnityEngine.Debug.Log("docs snippets: leave failed for a tracked client: " + Redact.Text(ex.Message));
+                }
+            }
+        }
+
         /// <summary>Destroys every tracked client, newest first, then clears the list. A failure prints one line and never throws.</summary>
         internal static void DestroyAll() {
             List<Pubnub> clients;
@@ -59,12 +76,21 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
             }
         }
 
-        private static Pubnub Build(Role role, string userId) {
+        private static List<Pubnub> NewestFirst() {
+            lock (gate) {
+                var newest = new List<Pubnub>(tracked);
+                newest.Reverse();
+                return newest;
+            }
+        }
+
+        private static Pubnub Build(Role role, string userId, Action<PNConfiguration> configure) {
             var keys = Env.KeysOf(role);
             var config = new PNConfiguration(new UserId(userId)) {
                 PublishKey = keys.PublishKey,
                 SubscribeKey = keys.SubscribeKey,
             };
+            configure?.Invoke(config);
 
             var recorder = new RecordingHttpClientService(config);
             var pubnub = PubnubUnityUtils.NewUnityPubnub(config, customIHttpClientService: recorder);

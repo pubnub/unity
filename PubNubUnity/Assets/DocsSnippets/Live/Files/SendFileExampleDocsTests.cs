@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Linq;
-using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -23,29 +22,15 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Files {
             yield return RunAsync().AsCoroutine();
 
             async Task RunAsync() {
-                var keys = Env.KeysOf(Role.Open);
                 var observer = DocsClients.Observer(Role.Open);
                 var filePath = FilesSupport.WriteFixtureFile(FilesSupport.SampleFileName);
 
-                var asset = UnityEngine.ScriptableObject.CreateInstance<PNConfigAsset>();
-                asset.PublishKey = keys.PublishKey;
-                asset.SubscribeKey = keys.SubscribeKey;
-                var host = new UnityEngine.GameObject("send_file_basic_usage test");
-                Cleanup.AfterTest("destroy the send_file_basic_usage test objects", () => {
-                    UnityEngine.Object.Destroy(host);
-                    UnityEngine.Object.Destroy(asset);
-                    return Task.CompletedTask;
-                });
-
                 // The manager holds the live keys. The sample reads its client from the manager in Start.
-                var manager = host.AddComponent<PNManagerBehaviour>();
-                manager.pnConfiguration = asset;
-                DocsClients.Track(manager.Initialize("docs-snippets-send-file"));
+                var host = SampleHost.Create("send_file_basic_usage test").WithKeys(Role.Open, "docs-snippets-send-file");
 
                 // The sample's Start runs on the next frame, so the fields are set before the first frame.
-                var sample = host.AddComponent<SendFileExample>();
-                SetSerializedField(sample, "pubnubManager", manager);
-                SetSerializedField(sample, "filePath", filePath);
+                var sample = host.AddSample<SendFileExample>();
+                SampleHost.SetSerializedField(sample, "filePath", filePath);
 
                 var uploadLine = await Wait.Eventually(
                     () => Task.FromResult(Log.Entries
@@ -82,15 +67,6 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Files {
                 Assert.That(withoutKey.Result?.FileBytes?.SequenceEqual(FilesSupport.FixtureBytes) == true, Is.False,
                     "the file sent with the cipher key downloads without the key");
             }
-        }
-
-        private static void SetSerializedField(object target, string name, object value) {
-            var field = target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            if (field == null) {
-                throw new InvalidOperationException("the sample has no field named " + name);
-            }
-
-            field.SetValue(target, value);
         }
     }
 }

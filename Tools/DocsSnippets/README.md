@@ -75,6 +75,24 @@ Live tests use the `DocsSnippets` folder layout: `Live/` holds the marked test c
 copies of published samples, `Support/` holds the helpers, and `Maintenance/` holds the janitor. `Support/Resources.cs`
 lists every channel and group name a test uses, so the janitor can clean it.
 
+## Support helpers
+
+The live tests share these helpers in `PubNubUnity/Assets/DocsSnippets/Support/`:
+
+- `DocsClients`: builds the tracked clients, each with a recording transport. `Recording` takes an optional action that
+  changes the configuration before the client is built, such as its log level. `Observer` builds a client on a keyset for
+  reads and observation. `Track` keeps a client that a sample built. The teardown unsubscribes every tracked client, waits
+  one second, and destroys them.
+- `RecordingHttpClientService.WaitFor`: waits for the first recorded call of an operation at or after a mark. The optional
+  match picks one call when a test runs two of the same operation. Take `Mark()` before the action, so earlier calls do not
+  count.
+- `Wait.Eventually`: polls a read until its value passes the accept check, for state that takes a moment to show.
+- `SampleHost`: puts a whole-file sample on its own GameObject. `WithKeys` adds a `PNManagerBehaviour` that holds a keyset
+  through a `PNConfigAsset`, and `AddSample` adds the sample and sets its `pubnubManager` field. `SampleHost.SetSerializedField`
+  sets the other serialized fields of a sample.
+- `Cleanup.AfterTest`: registers a step that runs in the teardown, newest first, before the clients are destroyed.
+- `MessagingWatch`: records the events of a client for the messaging tests and waits for them.
+
 ## Layout
 
 - `Support/`: the scanner (`SnippetScan`), the extractor (`SnippetExtractor`), the lint (`LintMarkers`), the

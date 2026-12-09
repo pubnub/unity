@@ -18,29 +18,15 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Presence {
             yield return RunAsync().AsCoroutine();
 
             async Task RunAsync() {
-                var keys = Env.KeysOf(Role.Open);
                 var reader = DocsClients.Observer(Role.Open);
                 var occupantClient = DocsClients.Observer(Role.Open, Resources.PresenceOccupant);
                 var presence = await MessagingSupport.JoinAsync(occupantClient, Resources.CoolChannel);
                 await MessagingSupport.WaitForOccupantAsync(reader, Resources.CoolChannel, Resources.PresenceOccupant);
 
-                var asset = UnityEngine.ScriptableObject.CreateInstance<PNConfigAsset>();
-                asset.PublishKey = keys.PublishKey;
-                asset.SubscribeKey = keys.SubscribeKey;
-                var host = new UnityEngine.GameObject("here_now_basic_usage test");
-                Cleanup.AfterTest("destroy the here_now_basic_usage test objects", () => {
-                    UnityEngine.Object.Destroy(host);
-                    UnityEngine.Object.Destroy(asset);
-                    return Task.CompletedTask;
-                });
-
                 // The manager holds the live keys. The sample reads its client from the manager in Start.
-                var manager = host.AddComponent<PNManagerBehaviour>();
-                manager.pnConfiguration = asset;
-                DocsClients.Track(manager.Initialize("docs-snippets-here-now"));
+                var host = SampleHost.Create("here_now_basic_usage test").WithKeys(Role.Open, "docs-snippets-here-now");
 
-                var sample = host.AddComponent<HereNowExample>();
-                MessagingSupport.SetSerializedField(sample, "pubnubManager", manager);
+                var sample = host.AddSample<HereNowExample>();
 
                 // The sample walks a dictionary, so the order of the channel lines is not fixed. The test checks for the line only.
                 await Wait.Eventually(

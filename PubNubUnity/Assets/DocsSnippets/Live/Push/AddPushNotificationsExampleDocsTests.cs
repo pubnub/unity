@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using NUnit.Framework;
 using PubnubApi.Unity.DocsSnippets.Support;
@@ -30,29 +29,15 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Push {
                     return Task.CompletedTask;
                 });
 
-                var keys = Env.KeysOf(Role.Open);
                 var reader = DocsClients.Observer(Role.Open);
                 PushSupport.RemoveFcmAfterTest(Resources.GoogleDevice);
                 PushSupport.RemoveApnsAfterTest(Resources.AppleDevice);
 
-                var asset = UnityEngine.ScriptableObject.CreateInstance<PNConfigAsset>();
-                asset.PublishKey = keys.PublishKey;
-                asset.SubscribeKey = keys.SubscribeKey;
-                var host = new UnityEngine.GameObject("add_device_to_channel test");
-                Cleanup.AfterTest("destroy the add_device_to_channel test objects", () => {
-                    UnityEngine.Object.Destroy(host);
-                    UnityEngine.Object.Destroy(asset);
-                    return Task.CompletedTask;
-                });
-
                 // The manager holds the live keys. The sample reads its client from the manager in Start.
-                var manager = host.AddComponent<PNManagerBehaviour>();
-                manager.pnConfiguration = asset;
-                DocsClients.Track(manager.Initialize("docs-snippets-add-push"));
+                var host = SampleHost.Create("add_device_to_channel test").WithKeys(Role.Open, "docs-snippets-add-push");
 
                 // The sample's Start runs on the next frame, so the manager is set before the first frame.
-                var sample = host.AddComponent<AddPushNotificationsExample>();
-                SetSerializedField(sample, "pubnubManager", manager);
+                var sample = host.AddSample<AddPushNotificationsExample>();
 
                 await Wait.Eventually(
                     () => Task.FromResult(Log.Contains("Successfully added FCM notifications.")),
@@ -76,15 +61,6 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Push {
                 Assert.That(listed, Is.EquivalentTo(new[] { Resources.Ch1, Resources.Ch2, Resources.Ch3 }),
                     "the FCM device lists channels the sample did not add");
             }
-        }
-
-        private static void SetSerializedField(object target, string name, object value) {
-            var field = target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            if (field == null) {
-                throw new InvalidOperationException("the sample has no field named " + name);
-            }
-
-            field.SetValue(target, value);
         }
     }
 }

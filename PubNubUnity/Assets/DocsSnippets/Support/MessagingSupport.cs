@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using NUnit.Framework;
 
@@ -138,16 +137,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         /// <summary>Waits for a fixed time, so that an absence of output or of a state can be checked afterwards.</summary>
         public static async Task SleepToProveAbsenceAsync(TimeSpan duration) {
             await Task.Delay(duration);
-        }
-
-        /// <summary>Sets a private or serialized field of a component, the way the sample's inspector would.</summary>
-        public static void SetSerializedField(object target, string name, object value) {
-            var field = target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            if (field == null) {
-                throw new InvalidOperationException("the sample has no field named " + name);
-            }
-
-            field.SetValue(target, value);
         }
     }
 }
