@@ -24,7 +24,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live {
             yield return TearDownAsync().AsCoroutine();
         }
 
-        private static async Task TearDownAsync() {
+        private async Task TearDownAsync() {
             try {
                 Log?.Dispose();
             } catch (Exception ex) {
