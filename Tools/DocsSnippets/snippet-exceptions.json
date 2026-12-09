@@ -2,8 +2,17 @@
   "exceptions": [
     {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
-      "ids": ["add_to_group"],
+      "ids": [
+        "add_to_group"
+      ],
       "reason": "Whole-file copy of the published sample. Its region sits in the sample's Start method, which the AddChannelsToGroupExampleDocsTests class runs."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Presence/HereNowExample.cs",
+      "ids": [
+        "here_now_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the whole file, which the HereNowExampleDocsTests class runs through a PNManagerBehaviour."
     }
   ]
 }

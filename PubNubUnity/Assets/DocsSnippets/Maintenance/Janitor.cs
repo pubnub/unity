@@ -48,6 +48,27 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                         "delete channel group " + group,
                         () => client.DeleteChannelGroup().ChannelGroup(group).ExecuteAsync());
                 }
+
+                // The messaging docs tests (Publish and Presence samples) use the open keyset only.
+                if (role == Role.Open) {
+                    foreach (var group in Support.Resources.MessagingChannelGroups) {
+                        await report.CallAsync(
+                            "delete channel group " + group,
+                            () => client.DeleteChannelGroup().ChannelGroup(group).ExecuteAsync());
+                    }
+
+                    foreach (var channel in Support.Resources.MessagingChannelMetadata) {
+                        await report.CallAsync(
+                            "remove channel metadata " + channel,
+                            () => client.RemoveChannelMetadata().Channel(channel).ExecuteAsync());
+                    }
+
+                    foreach (var uuid in Support.Resources.MessagingUuidMetadata) {
+                        await report.CallAsync(
+                            "remove user metadata " + uuid,
+                            () => client.RemoveUuidMetadata().Uuid(uuid).ExecuteAsync());
+                    }
+                }
             } finally {
                 client.Destroy();
             }

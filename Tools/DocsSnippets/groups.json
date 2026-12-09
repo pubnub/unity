@@ -2,10 +2,33 @@
   "groups": [
     {
       "name": "channel-groups",
-      "roles": ["open"],
+      "roles": [
+        "open"
+      ],
       "classes": [
         "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
         "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests"
+      ]
+    },
+    {
+      "name": "messaging",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Presence.PresenceDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Presence.HereNowExampleDocsTests"
+      ]
+    },
+    {
+      "name": "messaging-datasync",
+      "roles": [
+        "open",
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDataSyncDocsTests"
       ]
     }
   ]
