@@ -48,6 +48,13 @@
         "cleanup_basic_usage"
       ],
       "reason": "Whole-file copy of the published sample. Its region is the sample's OnApplicationQuit method, which the PubnubCleanupExampleDocsTests class calls through reflection."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Presence/HereNowExample.cs",
+      "ids": [
+        "here_now_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the whole file, which the HereNowExampleDocsTests class runs through a PNManagerBehaviour."
     }
   ]
 }

@@ -46,6 +46,27 @@
         "PubnubApi.Unity.DocsSnippets.Live.Misc.PubnubCleanupExampleDocsTests",
         "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests"
       ]
+    },
+    {
+      "name": "messaging",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Presence.PresenceDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Presence.HereNowExampleDocsTests"
+      ]
+    },
+    {
+      "name": "messaging-datasync",
+      "roles": [
+        "open",
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDataSyncDocsTests"
+      ]
     }
   ]
 }
