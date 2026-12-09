@@ -38,7 +38,16 @@ USAGE
 # UNITY_EDITOR to the editor installed on the runner.
 UNITY_EDITOR_PATH="${UNITY_EDITOR:-/Applications/Unity/Hub/Editor/2021.3.8f1/Unity.app/Contents/MacOS/Unity}"
 UNITY_PROJECT="$REPO_ROOT/PubNubUnity"
-UNITY_VERSION="2021.3.8f1"
+# The pinned version is the one committed at HEAD. An older editor rewrites the working copy of ProjectVersion.txt when it
+# opens the project (on the CI runner, the janitor does that first), so the working copy is only the fallback.
+pinned_version() {
+    local text
+    text="$(git -C "$REPO_ROOT" show "HEAD:PubNubUnity/ProjectSettings/ProjectVersion.txt" 2>/dev/null)" \
+        || text="$(cat "$UNITY_PROJECT/ProjectSettings/ProjectVersion.txt" 2>/dev/null || true)"
+    printf '%s\n' "$text" | tr -d '\r' | sed -n 's/^m_EditorVersion: *\([^[:space:]]*\).*/\1/p' | head -n 1
+}
+UNITY_VERSION="$(pinned_version)"
+[ -n "$UNITY_VERSION" ] || { echo "no m_EditorVersion in ProjectVersion.txt" >&2; exit 1; }
 # The live tests compile only when PUBNUB_DOCS_SNIPPETS is defined (the define constraint of their assembly). Each live
 # run writes this compiler response file with the define, and removes it on exit.
 CSC_RSP="$UNITY_PROJECT/Assets/csc.rsp"
@@ -135,14 +144,20 @@ with open(sys.argv[1], "rb") as handle:
 
 # Exits unless the editor app at UNITY_EDITOR_PATH is the version that the project pins. CI sets UNITY_EDITOR to an
 # editor on the runner, so the check guards that path too. A newer editor would upgrade the project files.
+# UNITY_EDITOR_VERSION_OVERRIDE accepts one more exact version, for the runner's editor. It does not change the pin.
 check_editor_version() {
     local app version
     app="$(dirname "$(dirname "$(dirname "$UNITY_EDITOR_PATH")")")"
     version="$(python3 -I -c "$PY_EDITOR_VERSION" "$app/Contents/Info.plist" 2>/dev/null || true)"
-    if [ "$version" != "$UNITY_VERSION" ]; then
-        echo "the editor at $app is version '${version:-unknown}', the project is pinned to $UNITY_VERSION" >&2
-        exit 1
+    if [ "$version" = "$UNITY_VERSION" ]; then
+        return 0
     fi
+    if [ -n "${UNITY_EDITOR_VERSION_OVERRIDE:-}" ] && [ "$version" = "$UNITY_EDITOR_VERSION_OVERRIDE" ]; then
+        echo "editor $version accepted by UNITY_EDITOR_VERSION_OVERRIDE, the project is pinned to $UNITY_VERSION"
+        return 0
+    fi
+    echo "the editor at $app is version '${version:-unknown}', the project is pinned to $UNITY_VERSION" >&2
+    exit 1
 }
 
 # The license needs all three variables or none. A partial set cannot activate, so it stops the script before a run.
@@ -186,8 +201,6 @@ run_unity() {
     local -a args
     [ -x "$UNITY_EDITOR_PATH" ] || { echo "no Unity editor at $UNITY_EDITOR_PATH" >&2; exit 1; }
     check_editor_version
-    grep -q "m_EditorVersion: $UNITY_VERSION\$" "$UNITY_PROJECT/ProjectSettings/ProjectVersion.txt" \
-        || { echo "the project is not pinned to Unity $UNITY_VERSION" >&2; exit 1; }
     check_license_vars
     if pgrep -x Unity > /dev/null; then
         echo "a Unity editor is running, close it before a live run" >&2

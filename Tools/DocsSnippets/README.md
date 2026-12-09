@@ -13,10 +13,12 @@ PubNub assembly. It sits outside `PubNubUnity/`, so Unity never compiles it.
 - The .NET SDK 10.0. `docs-snippets.sh` uses `$DOTNET` when it is set, then `$HOME/.dotnet/dotnet` when that file exists,
   then `dotnet` from `PATH`.
 - A git checkout of the docs repository for `docs-check`, and of this repository for `goldens`.
-- For the live commands: Unity 2021.3.8f1 (the version in `PubNubUnity/ProjectSettings/ProjectVersion.txt`), a Unity
+- For the live commands: Unity 2021.3.8f1 (the version committed in `PubNubUnity/ProjectSettings/ProjectVersion.txt`), a Unity
   license that activates in batch mode, and the keys (see Live tests). By default the script runs the editor from
   `/Applications/Unity/Hub/Editor/2021.3.8f1/Unity.app`. Set `UNITY_EDITOR` to run another install. The script reads the
-  version of that app and stops unless it is 2021.3.8f1, because another version upgrades the project files.
+  version of that app and stops unless it is 2021.3.8f1, because another version upgrades the project files. In CI,
+  `UNITY_EDITOR_VERSION_OVERRIDE` names one more exact version to accept, the runner's 2021.2.2f1. The script then prints a
+  line that says it accepted that version.
 
 ## Commands
 
@@ -46,8 +48,7 @@ The `preflight` command of the C# tooling is not written for Unity yet.
 `PubNubUnity/Assets/DocsSnippets/Live` and `.../Maintenance`, and never run the existing `Tests` assembly. Each run:
 
 - takes the lock `/tmp/pubnub-unity-docs-snippets-live.lock`, and stops with exit code 2 when another run holds it,
-- fails before starting the editor when a Unity editor is already running (`pgrep -x Unity`), or when the project is not
-  pinned to 2021.3.8f1,
+- fails before starting the editor when a Unity editor is already running (`pgrep -x Unity`),
 - writes `PubNubUnity/Assets/csc.rsp` with `-define:PUBNUB_DOCS_SNIPPETS`, which compiles the live tests. It stops when a
   `csc.rsp` already exists. On exit it removes `csc.rsp`, and its `.meta` when the run created that too,
 - writes the results (NUnit XML) and the editor log to `Tools/DocsSnippets/out/`,

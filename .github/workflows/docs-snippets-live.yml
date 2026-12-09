@@ -113,8 +113,10 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.offline.outputs.matrix) }}
     env:
-      # The editor installed on the runner. The script checks its version against the project before it starts a run.
+      # The editor installed on the runner is 2021.2.2f1. run-tests.yml runs on it too, so the script accepts this version
+      # only through the override.
       UNITY_EDITOR: /Applications/Unity/Unity.app/Contents/MacOS/Unity
+      UNITY_EDITOR_VERSION_OVERRIDE: 2021.2.2f1
       # Never read an env file: the keys come only from the repository secrets of the steps below.
       LIVE_ENV_FILE: /dev/null
     steps:
