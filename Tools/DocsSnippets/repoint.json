@@ -846,6 +846,216 @@
       "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Publish/PublishSubscribeDocsTests.cs",
       "newId": "wildcard_subscribe",
       "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "using",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "using",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "pubnub_init",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "pubnub_init",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "create_user_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "create_user_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_user_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_user_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_users_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_users_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "set_user_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "set_user_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "update_user_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "update_user_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "remove_user_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "remove_user_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "create_channel_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "create_channel_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_channel_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_channel_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_channels_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_channels_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "set_channel_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "set_channel_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "update_channel_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "update_channel_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "remove_channel_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "remove_channel_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "create_membership_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "create_membership_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_membership_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_membership_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_memberships_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_memberships_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "set_membership_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "set_membership_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "update_membership_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "update_membership_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "remove_membership_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "remove_membership_basic_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_users_filter_fast",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_users_filter_fast",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_users_filter",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_users_filter",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_users_pagination",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_users_pagination",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_channels_filter_fast",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_channels_filter_fast",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_channels_filter",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_channels_filter",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_channels_pagination",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_channels_pagination",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_memberships_by_channel_id",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_memberships_by_channel_id",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_memberships_filter_fast",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_memberships_filter_fast",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_memberships_filter",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_memberships_filter",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
+      "oldId": "get_memberships_pagination",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "newId": "get_memberships_pagination",
+      "approved": null
     }
   ],
   "wholeFiles": [],
