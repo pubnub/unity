@@ -846,6 +846,132 @@
       "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Publish/PublishSubscribeDocsTests.cs",
       "newId": "wildcard_subscribe",
       "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "using",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "using",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "pubnub_init",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "pubnub_init",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "grant_token_complex",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "grant_token_complex",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "grant_token_regex",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "grant_token_regex",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "grant_token_complex_with_regex",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "grant_token_complex_with_regex",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "grant_token_categories",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "grant_token_categories",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "basic_usage_old",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "basic_usage_old",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "grant_token_complex_old",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "grant_token_complex_old",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "grant_token_old_regex",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "grant_token_old_regex",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "grant_token_complex_old_with_regex",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "grant_token_complex_old_with_regex",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "revoke_token",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "revoke_token",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "set_token",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "set_token",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "parse_token_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "parse_token_usage",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "parse_token_result",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "parse_token_result",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "parse_token_categories",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
+      "newId": "parse_token_categories",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "grant_token_datasync",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDataSyncDocsTests.cs",
+      "newId": "grant_token_datasync",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
+      "oldId": "grant_token_datasync_projection",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDataSyncDocsTests.cs",
+      "newId": "grant_token_datasync_projection",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/GrantTokenExample.cs",
+      "oldId": "grant_token_example",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/AccessManager/GrantTokenExample.cs",
+      "newId": "grant_token_example",
+      "approved": null
     }
   ],
   "wholeFiles": [],
