@@ -65,7 +65,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         public static async Task SetSneakerPriceAsync(Pubnub server, int price) {
             var set = await server.DataSync.SetEntity(new SetEntityParameters {
                 Id = Resources.SneakerProduct,
-                EntityClass = "product",
                 EntityClassVersion = 1,
                 Payload = SneakerPayload(price),
             });

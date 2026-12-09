@@ -36,9 +36,8 @@ on:
           - all
           - channel-groups
           - app-context
-
+          - history-files
           - push-misc
-
           - messaging
           - messaging-datasync
       strict:

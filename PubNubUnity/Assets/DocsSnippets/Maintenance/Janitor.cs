@@ -56,6 +56,7 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                     await report.CallAsync(
                         "delete history of " + channel,
                         () => client.DeleteMessages().Channel(channel).ExecuteAsync());
+                }
 
                 // Push area: the FCM registrations of the push docs tests. The APNs device id of the samples is not a device
                 // token, so the tests remove its registrations in their own teardown and the janitor does not list it.
@@ -66,6 +67,7 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                             .PushType(PNPushType.FCM)
                             .DeviceId(device)
                             .ExecuteAsync());
+                }
 
                 // The messaging docs tests (Publish and Presence samples) use the open keyset only.
                 if (role == Role.Open) {

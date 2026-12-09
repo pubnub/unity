@@ -40,7 +40,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Presence {
                 DocsClients.Track(manager.Initialize("docs-snippets-here-now"));
 
                 var sample = host.AddComponent<HereNowExample>();
-                SetSerializedField(sample, "pubnubManager", manager);
+                MessagingSupport.SetSerializedField(sample, "pubnubManager", manager);
 
                 // The sample walks a dictionary, so the order of the channel lines is not fixed. The test checks for the line only.
                 await Wait.Eventually(

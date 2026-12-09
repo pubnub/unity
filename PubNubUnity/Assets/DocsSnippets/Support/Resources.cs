@@ -8,6 +8,17 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
     /// Add a name here in the same change that adds the test that uses it.
     /// </summary>
     public static class Resources {
+        // Shared by several areas, so each name has one definition here.
+
+        /// <summary>The user id of the recording and observer clients. The App Context, Presence, Publish and DataSync tests use it.</summary>
+        public const string DefaultUser = "docs-snippets-user";
+
+        /// <summary>The channel of the message actions, file, history, presence and publish docs samples.</summary>
+        public const string MyChannel = "my_channel";
+
+        /// <summary>The user id the docs samples put in their own configuration. The message action, file, history, presence and publish tests use it.</summary>
+        public const string SampleUser = "myUniqueUserId";
+
         /// <summary>The channel group of the channel group docs samples.</summary>
         public const string Cg1 = "cg1";
 
@@ -33,9 +44,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         public static readonly IReadOnlyList<string> ChannelGroups = new[] { Cg1, Family };
 
         // App Context (Entities) samples.
-
-        /// <summary>The user id of the recording and observer clients. The App Context tests seed and remove its metadata.</summary>
-        public const string DefaultUser = "docs-snippets-user";
 
         /// <summary>The user the App Context samples write and read, with its memberships and channel members.</summary>
         public const string SampleMyUuid = "my-uuid";
@@ -72,9 +80,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         // Storage, MessageActions and Files: the channels and user id of the history, message action and file docs samples.
 
-        /// <summary>The channel of the message actions, file and publish docs samples.</summary>
-        public const string MyChannel = "my_channel";
-
         /// <summary>The channel the history and delete docs samples read and delete from.</summary>
         public const string HistoryChannel = "history_channel";
 
@@ -83,9 +88,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         /// <summary>The second channel of the multiple channel message count docs sample.</summary>
         public const string MessageCountChannel2 = "message_count_channel2";
-
-        /// <summary>The user id the docs samples put in their own configuration.</summary>
-        public const string SampleUser = "myUniqueUserId";
 
         /// <summary>The action owner the remove message action sample passes.</summary>
         public const string MyTestUuid = "mytestuuid";
@@ -111,9 +113,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         public const string MiscChannel = "misc-channel";
 
         // Messaging docs tests: the Publish and Presence samples.
-
-        /// <summary>The channel of the publish, subscribe and presence samples.</summary>
-        public const string MyChannel = "my_channel";
 
         /// <summary>A second channel of the subscribe samples.</summary>
         public const string MyChannel1 = "my_channel1";
@@ -195,12 +194,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         /// <summary>The channel group of the here now channel group sample.</summary>
         public const string HereNowGroup = "my_group";
-
-        /// <summary>The user id the publish and presence samples use for their client.</summary>
-        public const string SampleUser = "myUniqueUserId";
-
-        /// <summary>The user id of the client the docs tests build by default.</summary>
-        public const string DefaultUser = "docs-snippets-user";
 
         /// <summary>The user that joins a channel in the presence tests.</summary>
         public const string PresenceOccupant = "docs-snippets-occupant";

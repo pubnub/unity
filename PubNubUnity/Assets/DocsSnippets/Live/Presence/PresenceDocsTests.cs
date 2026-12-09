@@ -392,7 +392,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Presence {
                 var getStateCall = await recorder.WaitFor(PNOperationType.PNGetStateOperation, MessagingSupport.RecordTimeout, mark);
                 Assertions.RecordedOk(getStateCall, "get_presence_state_basic_usage get state");
                 Assertions.NoError(status, "get_presence_state_basic_usage get state");
-                var state = pubnub.JsonPluggableLibrary.SerializeToJsonString(getstateResult.State);
+                var state = pubnub.JsonPluggableLibrary.SerializeToJsonString(getstateResult.StateByUUID);
                 Assert.That(state.Contains("\"age\":20"), Is.True, "the state of suchUUID was not returned");
                 presence.Stop();
             }

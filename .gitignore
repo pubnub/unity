@@ -77,3 +77,6 @@ Tools/DocsSnippets/obj/
 Tools/DocsSnippets/out/
 PubNubUnity/Assets/csc.rsp
 PubNubUnity/Assets/csc.rsp.meta
+
+# Claude Code agent worktrees
+.claude/worktrees/
