@@ -62,6 +62,20 @@
         "grant_token_example"
       ],
       "reason": "Whole-file copy of the published sample. Its region covers the file, and the GrantTokenExampleDocsTests class runs the sample on a GameObject with a PNManagerBehaviour that holds the Access Manager keyset and its secret key."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/GettingStarted/GettingStartedExample.cs",
+      "ids": [
+        "getting_started_full"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the whole file, which the GettingStartedExampleDocsTests class runs on a GameObject with a config asset that holds the keys."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
+      "ids": [
+        "configuration_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the whole file, which the PubnubConfigurationExampleDocsTests class runs on a GameObject with a config asset that holds the keys."
     }
   ]
 }

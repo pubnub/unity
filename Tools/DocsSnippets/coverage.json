@@ -46,7 +46,7 @@
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
       "id": "using",
       "class": "",
       "test": "",
@@ -55,264 +55,111 @@
       "mode": "compile-only"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "pubnub_init",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.PubnubInit",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_config",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitConfig",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "create_user_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.CreateUserBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "crypto",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitConfig",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_user_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetUserBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "new_pubnub",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitConfig",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_users_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetUsersBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "get_user_id",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.GetUserId",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "set_user_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.SetUserBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "change_user_id",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.ChangeUserId",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "update_user_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.UpdateUserBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "filter_expression",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.FilterExpression",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "remove_user_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.RemoveUserBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "get_filter_expression",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.FilterExpression",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "create_channel_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.CreateChannelBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_non_secure",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitNonSecure",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_channel_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetChannelBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_secure",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitSecure",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_channels_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetChannelsBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_secret_key",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitSecretKey",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "set_channel_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.SetChannelBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_read_only",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitReadOnly",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "update_channel_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.UpdateChannelBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "remove_channel_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.RemoveChannelBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "create_membership_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.CreateMembershipBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_membership_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetMembershipBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_memberships_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetMembershipsBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "set_membership_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.SetMembershipBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "update_membership_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.UpdateMembershipBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "remove_membership_basic_usage",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.RemoveMembershipBasicUsage",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_users_filter_fast",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetUsersFilterFast",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_users_filter",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetUsersFilter",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_users_pagination",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetUsersPagination",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_channels_filter_fast",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetChannelsFilterFast",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_channels_filter",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetChannelsFilter",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_channels_pagination",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetChannelsPagination",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_memberships_by_channel_id",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetMembershipsByChannelId",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_memberships_filter_fast",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetMembershipsFilterFast",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_memberships_filter",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetMembershipsFilter",
-      "group": "datasync-objects",
-      "role": "datasync",
-      "mode": "live"
-    },
-    {
-      "path": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
-      "id": "get_memberships_pagination",
-      "class": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests",
-      "test": "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests.GetMembershipsPagination",
-      "group": "datasync-objects",
-      "role": "datasync",
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "http2_yahh",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.Http2Yahh",
+      "group": "getting-started-config",
+      "role": "open",
       "mode": "live"
     },
     {
@@ -528,6 +375,51 @@
       "class": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
       "test": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests.PublishFileMessageBasicUsage",
       "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "init_code",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests.InitCode",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "add_listeners",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests.AddListeners",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "create_subscription",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests.CreateSubscription",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "publish_messages",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests.PublishMessages",
+      "group": "getting-started-config",
       "role": "open",
       "mode": "live"
     },
@@ -1297,6 +1189,15 @@
       "mode": "exception"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
+      "id": "configuration_basic_usage",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/Entities/GetAllUuidMetadataExample.cs",
       "id": "get_all_uuid_metadata_basic_usage",
       "class": "",
@@ -1308,6 +1209,15 @@
     {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/Files/SendFileExample.cs",
       "id": "send_file_basic_usage",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/GettingStarted/GettingStartedExample.cs",
+      "id": "getting_started_full",
       "class": "",
       "test": "",
       "group": "",
@@ -1369,6 +1279,13 @@
       "mode": "live"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
+      "class": "PubnubConfigurationExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.PubnubConfigurationExampleDocsTests.ConfigurationBasicUsage",
+      "group": "getting-started-config",
+      "mode": "live"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/Entities/GetAllUuidMetadataExample.cs",
       "class": "GetAllUuidMetadataExample",
       "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.GetAllUuidMetadataExampleDocsTests.GetAllUuidMetadataBasicUsage",
@@ -1380,6 +1297,13 @@
       "class": "SendFileExample",
       "test": "PubnubApi.Unity.DocsSnippets.Live.Files.SendFileExampleDocsTests.SendFileBasicUsage",
       "group": "history-files",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/GettingStarted/GettingStartedExample.cs",
+      "class": "PNManager",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedExampleDocsTests.GettingStartedFull",
+      "group": "getting-started-config",
       "mode": "live"
     },
     {

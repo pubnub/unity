@@ -249,5 +249,13 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         /// <summary>The DataSync memberships the janitor removes.</summary>
         public static readonly IReadOnlyList<string> DataSyncMembershipIds = new[] { AliceMembership };
+
+        // Getting started and configuration docs tests (getting-started-config group).
+
+        /// <summary>The channel the getting started samples publish to and subscribe to.</summary>
+        public const string GettingStartedChannel = "TestChannel";
+
+        /// <summary>The channels whose history the janitor deletes for the getting started docs tests.</summary>
+        public static readonly IReadOnlyList<string> GettingStartedChannels = new[] { GettingStartedChannel };
     }
 }

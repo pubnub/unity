@@ -45,6 +45,8 @@ on:
           - datasync-entities
 
           - datasync-objects
+
+          - getting-started-config
       strict:
         description: 'Fail the offline job on each golden that has no new location yet. Off until every id is ported.'
         required: false
