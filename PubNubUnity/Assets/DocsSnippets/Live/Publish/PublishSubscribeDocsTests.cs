@@ -24,6 +24,9 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
     public class PublishSubscribeDocsTests : DocsSnippetTest {
         private static Pubnub pubnub;
 
+        // Covers the SDK's whole handshake retry schedule for the placeholder keys, which takes about 70 seconds.
+        private static readonly TimeSpan GiveUpTimeout = TimeSpan.FromSeconds(120);
+
         [SetUp]
         public void SetUp() {
             pubnub = DocsClients.Recording(Role.Open);
@@ -501,16 +504,31 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
 
                 // The sample's client writes its SDK debug output through System.Diagnostics.Debug, which the Release build of
                 // the SDK does not emit (PubnubDefaultLogger.cs), so the Unity console never shows it. The test reads the
-                // rejection from the client's status events instead. The watch is attached right after the sample returns,
+                // outcome from the client's status events instead. The watch is attached right after the sample returns,
                 // before any network response can arrive.
                 var watch = MessagingWatch.Listen(pubnub);
+                var waited = System.Diagnostics.Stopwatch.StartNew();
+
+                // The placeholder keys are rejected with HTTP 400 on every handshake attempt. The SDK retries with the
+                // exponential policy of PNConfiguration.cs:312, Exponential(2, 150, 6): the waits before the attempts are
+                // 2, 2, 4, 8, 16 and 32 seconds, 64 to 70 seconds in all (RetryConfiguration.cs:57-86 and
+                // HandshakeEffectHandler.cs:120-145). The SDK emits no status while it retries (HandshakeReconnectingState.cs:49-54),
+                // so the first status is the give-up, and the wait covers the whole schedule.
                 var rejected = await watch.NextStatus(
                     status => status.Error && status.StatusCode == 400,
-                    MessagingSupport.ReceiveTimeout);
-                Assert.That(rejected.Operation, Is.EqualTo(PNOperationType.PNSubscribeOperation),
-                    "the rejected request was not the subscribe handshake");
-                Assert.That(rejected.AffectedChannels, Does.Contain(Resources.MyChannel),
-                    "the rejected subscribe did not name my_channel");
+                    GiveUpTimeout);
+                Assert.That(waited.Elapsed, Is.GreaterThanOrEqualTo(TimeSpan.FromSeconds(60)),
+                    "the client gave up before the SDK's retry schedule had run");
+
+                // The give-up status is a copy made by PNStatus(object) (PNStatus.cs:32-41), used at
+                // HandshakeReconnectingState.cs:46. The copy keeps the category, the error and the status code, but not the
+                // operation or the channels. These assertions pin that behavior, so they fail once the SDK copies the rest.
+                Assert.That(rejected.Category, Is.EqualTo(PNStatusCategory.PNConnectionErrorCategory),
+                    "the give-up status has another category");
+                Assert.That(rejected.Operation, Is.EqualTo(PNOperationType.None),
+                    "the give-up status now carries an operation");
+                Assert.That(rejected.AffectedChannels, Is.Null,
+                    "the give-up status now carries the affected channels");
 
                 // The client with placeholder keys never connects. A connected status would arrive within the window.
                 var connectedWithPlaceholderKeys = true;
