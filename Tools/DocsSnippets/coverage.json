@@ -46,6 +46,123 @@
       "mode": "live"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_config",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitConfig",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "crypto",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitConfig",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "new_pubnub",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitConfig",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "get_user_id",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.GetUserId",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "change_user_id",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.ChangeUserId",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "filter_expression",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.FilterExpression",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "get_filter_expression",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.FilterExpression",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_non_secure",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitNonSecure",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_secure",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitSecure",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_secret_key",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitSecretKey",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "init_read_only",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.InitReadOnly",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "id": "http2_yahh",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.Http2Yahh",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
       "id": "using",
       "class": "",
@@ -258,6 +375,51 @@
       "class": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
       "test": "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests.PublishFileMessageBasicUsage",
       "group": "history-files",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "init_code",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests.InitCode",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "add_listeners",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests.AddListeners",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "create_subscription",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests.CreateSubscription",
+      "group": "getting-started-config",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "id": "publish_messages",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests.PublishMessages",
+      "group": "getting-started-config",
       "role": "open",
       "mode": "live"
     },
@@ -1027,6 +1189,15 @@
       "mode": "exception"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
+      "id": "configuration_basic_usage",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/Entities/GetAllUuidMetadataExample.cs",
       "id": "get_all_uuid_metadata_basic_usage",
       "class": "",
@@ -1038,6 +1209,15 @@
     {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/Files/SendFileExample.cs",
       "id": "send_file_basic_usage",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/GettingStarted/GettingStartedExample.cs",
+      "id": "getting_started_full",
       "class": "",
       "test": "",
       "group": "",
@@ -1099,6 +1279,13 @@
       "mode": "live"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
+      "class": "PubnubConfigurationExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.PubnubConfigurationExampleDocsTests.ConfigurationBasicUsage",
+      "group": "getting-started-config",
+      "mode": "live"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/Entities/GetAllUuidMetadataExample.cs",
       "class": "GetAllUuidMetadataExample",
       "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.GetAllUuidMetadataExampleDocsTests.GetAllUuidMetadataBasicUsage",
@@ -1110,6 +1297,13 @@
       "class": "SendFileExample",
       "test": "PubnubApi.Unity.DocsSnippets.Live.Files.SendFileExampleDocsTests.SendFileBasicUsage",
       "group": "history-files",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/GettingStarted/GettingStartedExample.cs",
+      "class": "PNManager",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedExampleDocsTests.GettingStartedFull",
+      "group": "getting-started-config",
       "mode": "live"
     },
     {

@@ -214,5 +214,13 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         /// <summary>The user metadata the messaging tests set, which the janitor removes.</summary>
         public static readonly IReadOnlyList<string> MessagingUuidMetadata = new[] { UserMetadataId };
+
+        // Getting started and configuration docs tests (getting-started-config group).
+
+        /// <summary>The channel the getting started samples publish to and subscribe to.</summary>
+        public const string GettingStartedChannel = "TestChannel";
+
+        /// <summary>The channels whose history the janitor deletes for the getting started docs tests.</summary>
+        public static readonly IReadOnlyList<string> GettingStartedChannels = new[] { GettingStartedChannel };
     }
 }

@@ -89,6 +89,15 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                             () => client.RemoveUuidMetadata().Uuid(uuid).ExecuteAsync());
                     }
                 }
+
+                // Getting started docs tests: the history of the channel the getting started samples publish to.
+                if (role == Role.Open) {
+                    foreach (var channel in Support.Resources.GettingStartedChannels) {
+                        await report.CallAsync(
+                            "delete history of " + channel,
+                            () => client.DeleteMessages().Channel(channel).ExecuteAsync());
+                    }
+                }
             } finally {
                 client.Destroy();
             }

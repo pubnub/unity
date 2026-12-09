@@ -55,6 +55,20 @@
         "here_now_basic_usage"
       ],
       "reason": "Whole-file copy of the published sample. Its region is the whole file, which the HereNowExampleDocsTests class runs through a PNManagerBehaviour."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/GettingStarted/GettingStartedExample.cs",
+      "ids": [
+        "getting_started_full"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the whole file, which the GettingStartedExampleDocsTests class runs on a GameObject with a config asset that holds the keys."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
+      "ids": [
+        "configuration_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the whole file, which the PubnubConfigurationExampleDocsTests class runs on a GameObject with a config asset that holds the keys."
     }
   ]
 }

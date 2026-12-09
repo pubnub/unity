@@ -67,6 +67,18 @@
       "classes": [
         "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDataSyncDocsTests"
       ]
+    },
+    {
+      "name": "getting-started-config",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Configuration.PubnubConfigurationExampleDocsTests"
+      ]
     }
   ]
 }

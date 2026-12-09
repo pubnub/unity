@@ -846,6 +846,146 @@
       "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Publish/PublishSubscribeDocsTests.cs",
       "newId": "wildcard_subscribe",
       "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/GettingStarted/GettingStartedSample.cs",
+      "oldId": "using",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "newId": "using",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/GettingStarted/GettingStartedSample.cs",
+      "oldId": "init_code",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "newId": "init_code",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/GettingStarted/GettingStartedSample.cs",
+      "oldId": "add_listeners",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "newId": "add_listeners",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/GettingStarted/GettingStartedSample.cs",
+      "oldId": "create_subscription",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "newId": "create_subscription",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/GettingStarted/GettingStartedSample.cs",
+      "oldId": "publish_messages",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/GettingStarted/GettingStartedDocsTests.cs",
+      "newId": "publish_messages",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/GettingStarted/GettingStartedExample.cs",
+      "oldId": "getting_started_full",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/GettingStarted/GettingStartedExample.cs",
+      "newId": "getting_started_full",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "using",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "using",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "init_config",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "init_config",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "crypto",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "crypto",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "new_pubnub",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "new_pubnub",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "get_user_id",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "get_user_id",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "change_user_id",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "change_user_id",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "filter_expression",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "filter_expression",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "get_filter_expression",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "get_filter_expression",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "init_non_secure",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "init_non_secure",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "init_secure",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "init_secure",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "init_secret_key",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "init_secret_key",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "init_read_only",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "init_read_only",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/ConfigurationSample.cs",
+      "oldId": "http2_yahh",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
+      "newId": "http2_yahh",
+      "approved": null
+    },
+    {
+      "oldPath": "PubNubUnity/Assets/Snippets/Configuration/PubnubConfigurationExample.cs",
+      "oldId": "configuration_basic_usage",
+      "newPath": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
+      "newId": "configuration_basic_usage",
+      "approved": null
     }
   ],
   "wholeFiles": [],
