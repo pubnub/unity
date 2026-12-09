@@ -69,5 +69,28 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         /// <summary>The channels whose memberships of a listed user the janitor removes.</summary>
         public static readonly IReadOnlyList<string> AppContextMembershipChannels = new[] { SampleMyChannel, SampleYourChannel, Ch1, Ch2, Ch3, SampleCh4 };
+
+        // Storage, MessageActions and Files: the channels and user id of the history, message action and file docs samples.
+
+        /// <summary>The channel of the message actions, file and publish docs samples.</summary>
+        public const string MyChannel = "my_channel";
+
+        /// <summary>The channel the history and delete docs samples read and delete from.</summary>
+        public const string HistoryChannel = "history_channel";
+
+        /// <summary>The first channel of the message count docs samples.</summary>
+        public const string MessageCountChannel = "message_count_channel";
+
+        /// <summary>The second channel of the multiple channel message count docs sample.</summary>
+        public const string MessageCountChannel2 = "message_count_channel2";
+
+        /// <summary>The user id the docs samples put in their own configuration.</summary>
+        public const string SampleUser = "myUniqueUserId";
+
+        /// <summary>The action owner the remove message action sample passes.</summary>
+        public const string MyTestUuid = "mytestuuid";
+
+        /// <summary>The channels whose history the janitor deletes: the channels the storage, message action and file tests store messages on.</summary>
+        public static readonly IReadOnlyList<string> HistoryChannels = new[] { MyChannel, HistoryChannel, MessageCountChannel, MessageCountChannel2 };
     }
 }

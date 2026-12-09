@@ -2,7 +2,9 @@
   "groups": [
     {
       "name": "channel-groups",
-      "roles": ["open"],
+      "roles": [
+        "open"
+      ],
       "classes": [
         "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
         "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests"
@@ -10,10 +12,26 @@
     },
     {
       "name": "app-context",
-      "roles": ["open"],
+      "roles": [
+        "open"
+      ],
       "classes": [
         "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
         "PubnubApi.Unity.DocsSnippets.Live.Entities.GetAllUuidMetadataExampleDocsTests"
+      ]
+    },
+    {
+      "name": "history-files",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Storage.FetchLastMessageExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.MessageActions.MessageActionsDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.MessageActions.AddMessageActionExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Files.SendFileExampleDocsTests"
       ]
     }
   ]
