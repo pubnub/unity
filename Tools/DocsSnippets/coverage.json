@@ -46,8 +46,170 @@
       "mode": "live"
     },
     {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "using",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "compile-only"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "pubnub_init",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.PubnubInit",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "get_uuid_metadata_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.GetUuidMetadataBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "set_uuid_metadata_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.SetUuidMetadataBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "remove_uuid_metadata_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.RemoveUuidMetadataBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "get_all_channel_metadata_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.GetAllChannelMetadataBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "get_channel_metadata_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.GetChannelMetadataBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "set_channel_metadata_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.SetChannelMetadataBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "set_channel_metadata_iterative_update",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.SetChannelMetadataIterativeUpdate",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "remove_channel_metadata_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.RemoveChannelMetadataBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "get_memberships_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.GetMembershipsBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "set_memberships_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.SetMembershipsBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "remove_memberships_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.RemoveMembershipsBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "manage_memberships_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.ManageMembershipsBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "get_channel_members_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.GetChannelMembersBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "set_channel_members_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.SetChannelMembersBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Live/Entities/EntitiesDocsTests.cs",
+      "id": "remove_channel_members_basic_usage",
+      "class": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests.RemoveChannelMembersBasicUsage",
+      "group": "app-context",
+      "role": "open",
+      "mode": "live"
+    },
+    {
       "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
       "id": "add_to_group",
+      "class": "",
+      "test": "",
+      "group": "",
+      "role": "open",
+      "mode": "exception"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Entities/GetAllUuidMetadataExample.cs",
+      "id": "get_all_uuid_metadata_basic_usage",
       "class": "",
       "test": "",
       "group": "",
@@ -61,6 +223,13 @@
       "class": "AddChannelsToGroupExample",
       "test": "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests.AddToGroup",
       "group": "channel-groups",
+      "mode": "live"
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Entities/GetAllUuidMetadataExample.cs",
+      "class": "GetAllUuidMetadataExample",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Entities.GetAllUuidMetadataExampleDocsTests.GetAllUuidMetadataBasicUsage",
+      "group": "app-context",
       "mode": "live"
     }
   ]

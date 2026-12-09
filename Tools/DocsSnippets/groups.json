@@ -7,6 +7,14 @@
         "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
         "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests"
       ]
+    },
+    {
+      "name": "app-context",
+      "roles": ["open"],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Entities.GetAllUuidMetadataExampleDocsTests"
+      ]
     }
   ]
 }

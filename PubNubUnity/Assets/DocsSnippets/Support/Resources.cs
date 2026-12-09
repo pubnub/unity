@@ -31,5 +31,43 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
         /// <summary>The channel groups the janitor deletes on the open keyset.</summary>
         public static readonly IReadOnlyList<string> ChannelGroups = new[] { Cg1, Family };
+
+        // App Context (Entities) samples.
+
+        /// <summary>The user id of the recording and observer clients. The App Context tests seed and remove its metadata.</summary>
+        public const string DefaultUser = "docs-snippets-user";
+
+        /// <summary>The user the App Context samples write and read, with its memberships and channel members.</summary>
+        public const string SampleMyUuid = "my-uuid";
+
+        /// <summary>The user the remove channel members sample removes from a channel.</summary>
+        public const string SampleYourUuid = "your-uuid";
+
+        /// <summary>The user the remove memberships sample removes channels from.</summary>
+        public const string SamplePlainUuid = "uuid";
+
+        /// <summary>The channel the App Context samples write, read and remove members from.</summary>
+        public const string SampleMyChannel = "my-channel";
+
+        /// <summary>The channel the remove channel metadata sample removes. It is not the channel the other samples write.</summary>
+        public const string SampleMyChannelNoDash = "mychannel";
+
+        /// <summary>The channel the remove memberships sample removes from a user's memberships.</summary>
+        public const string SampleYourChannel = "your-channel";
+
+        /// <summary>The channel the iterative update sample writes. The test reads it back from the open keyset.</summary>
+        public const string SampleTeamChannel = "team.red";
+
+        /// <summary>The fourth channel of the manage memberships sample, which the sample removes.</summary>
+        public const string SampleCh4 = "ch4";
+
+        /// <summary>The channels whose metadata the janitor removes.</summary>
+        public static readonly IReadOnlyList<string> AppContextChannels = new[] { SampleMyChannel, SampleMyChannelNoDash, SampleTeamChannel };
+
+        /// <summary>The users whose metadata and memberships the janitor removes.</summary>
+        public static readonly IReadOnlyList<string> AppContextUsers = new[] { DefaultUser, SampleMyUuid, SampleYourUuid, SamplePlainUuid };
+
+        /// <summary>The channels whose memberships of a listed user the janitor removes.</summary>
+        public static readonly IReadOnlyList<string> AppContextMembershipChannels = new[] { SampleMyChannel, SampleYourChannel, Ch1, Ch2, Ch3, SampleCh4 };
     }
 }

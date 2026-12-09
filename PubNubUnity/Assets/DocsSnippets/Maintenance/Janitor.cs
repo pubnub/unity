@@ -48,8 +48,36 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                         "delete channel group " + group,
                         () => client.DeleteChannelGroup().ChannelGroup(group).ExecuteAsync());
                 }
+
+                await CleanAppContextAsync(client, report);
             } finally {
                 client.Destroy();
+            }
+        }
+
+        // App Context (Entities) samples: the memberships, channel members and metadata the samples write.
+        private static async Task CleanAppContextAsync(Pubnub client, Report report) {
+            foreach (var user in Support.Resources.AppContextUsers) {
+                await report.CallAsync(
+                    "remove the memberships of " + user,
+                    () => client.RemoveMemberships().Uuid(user)
+                        .Channels(new List<string>(Support.Resources.AppContextMembershipChannels))
+                        .ExecuteAsync());
+                await report.CallAsync(
+                    "remove the metadata of " + user,
+                    () => client.RemoveUuidMetadata().Uuid(user).ExecuteAsync());
+            }
+
+            await report.CallAsync(
+                "remove the members of " + Support.Resources.SampleMyChannel,
+                () => client.RemoveChannelMembers().Channel(Support.Resources.SampleMyChannel)
+                    .Uuids(new List<string> { Support.Resources.SampleMyUuid, Support.Resources.SampleYourUuid })
+                    .ExecuteAsync());
+
+            foreach (var channel in Support.Resources.AppContextChannels) {
+                await report.CallAsync(
+                    "remove the metadata of " + channel,
+                    () => client.RemoveChannelMetadata().Channel(channel).ExecuteAsync());
             }
         }
 
