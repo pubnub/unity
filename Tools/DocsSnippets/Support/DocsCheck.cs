@@ -441,12 +441,13 @@ public static class DocsCheck
     private static int MatchingBrace(string text, int open)
     {
         var depth = 0;
-        for (var i = open; i < text.Length; i++)
+        var i = open;
+        while (i < text.Length)
         {
             var c = text[i];
             if (c == '\'' || c == '"' || c == '`')
             {
-                i = SkipString(text, i);
+                i = SkipString(text, i) + 1;
                 continue;
             }
 
@@ -462,6 +463,8 @@ public static class DocsCheck
                     return i;
                 }
             }
+
+            i++;
         }
 
         throw new FormatException("an EmbeddedCode expression is not closed");
@@ -542,7 +545,8 @@ public static class DocsCheck
     {
         var quote = text[open];
         var builder = new StringBuilder();
-        for (var i = open + 1; i < text.Length; i++)
+        var i = open + 1;
+        while (i < text.Length)
         {
             var c = text[i];
             if (c == quote)
@@ -558,6 +562,7 @@ public static class DocsCheck
             if (c != '\\')
             {
                 builder.Append(c);
+                i++;
                 continue;
             }
 
@@ -582,6 +587,8 @@ public static class DocsCheck
                     builder.Append(escaped);
                     break;
             }
+
+            i++;
         }
 
         throw new FormatException("a string literal in an EmbeddedCode tag is not closed");

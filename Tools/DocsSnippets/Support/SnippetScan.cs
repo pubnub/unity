@@ -452,6 +452,8 @@ public static class SnippetScan
                     regions.Add(open);
                     open = null;
                     break;
+                default:
+                    break;
             }
         }
 
@@ -496,6 +498,8 @@ public static class SnippetScan
                 return MarkerKind.Hide;
             case "show":
                 return MarkerKind.Show;
+            default:
+                break;
         }
 
         if (id.Length == 0)
@@ -838,7 +842,7 @@ public static class SnippetScan
 
     /// <summary>The pascal case form of a snippet id: publish_basic_usage becomes PublishBasicUsage.</summary>
     internal static string PascalCase(string id) =>
-        string.Concat(id.Split('_', '-')
+        string.Concat(id.Split(new[] { '_', '-' })
             .Where(part => part.Length > 0)
             .Select(part => char.ToUpperInvariant(part[0]) + part.Substring(1)));
 

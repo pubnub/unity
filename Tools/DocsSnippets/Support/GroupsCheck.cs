@@ -15,7 +15,7 @@ public sealed record GroupDef(string Name, IReadOnlyList<string> Roles, IReadOnl
 /// Every test class is in exactly one group, every listed class exists, every role a class uses is listed by its
 /// group, and the workflow choices are the group names plus all.
 /// </summary>
-public static class GroupsCheck
+internal static class GroupsCheck
 {
     /// <summary>The file name of the live workflow, relative to the repository root.</summary>
     public const string WorkflowPath = ".github/workflows/docs-snippets-live.yml";
