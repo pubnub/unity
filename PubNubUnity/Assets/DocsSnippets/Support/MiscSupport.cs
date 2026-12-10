@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace PubnubApi.Unity.DocsSnippets.Support {
     /// <summary>
     /// Subscription and status waits of the Misc docs tests. The waits are scoped to the Misc tests, so they stay separate from
-    /// the waits of the other areas. Events are not replayed, so every expectation is registered before the action that
+    /// the waits of the other test classes. Events are not replayed, so every expectation is registered before the action that
     /// produces the status.
     /// </summary>
     public static class MiscSubscriptions {

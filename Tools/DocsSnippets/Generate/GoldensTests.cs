@@ -11,8 +11,9 @@ using PubNub.Unity.DocsSnippets.Support;
 namespace PubNub.Unity.DocsSnippets.Generate;
 
 /// <summary>
-/// Writes Fixtures/goldens.json: the text the docs show for each (path, id) embed, extracted with the port from the
-/// files at one git ref, and the whole-file goldens of the repoint wholeFiles entries. It runs only through docs-snippets.sh goldens, which sets LIVE_GOLDENS_WRITE=1,
+/// Writes Fixtures/goldens.json: the text the docs show for each (path, id) embed, extracted with SnippetExtractor from the
+/// files at one git ref, and the whole-file goldens of the repoint wholeFiles entries. It runs only through
+/// docs-snippets.sh goldens, which sets LIVE_GOLDENS_WRITE=1,
 /// GOLDENS_PAIRS (a TSV with repo_file and id columns), GOLDENS_SOURCE_ROOT (a folder with the files at the ref),
 /// GOLDENS_REF and GOLDENS_COMMIT. Without LIVE_GOLDENS_WRITE the test passes without writing anything.
 /// </summary>
@@ -100,7 +101,7 @@ public sealed class GoldensTests
         return value;
     }
 
-    /// <summary>The unique (repo_file, id) pairs of the inventory, sorted by path and then id.</summary>
+    /// <summary>The unique (repo_file, id) pairs of the pairs file, sorted by path and then id.</summary>
     private static IReadOnlyList<(string Path, string Id)> ReadPairs(string tsvPath)
     {
         var lines = File.ReadAllText(tsvPath, new UTF8Encoding(false)).Replace("\r\n", "\n").Split('\n');

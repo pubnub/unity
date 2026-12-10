@@ -1,7 +1,7 @@
 # Unity docs snippet tooling
 
-The docs embed the code samples of this repository by URL, so a sample that breaks or drifts from its published text
-breaks the docs. The live tests that run the samples against real keysets are in `PubNubUnity/Assets/DocsSnippets/`.
+The published docs embed code samples from this repository by URL, so a sample that breaks or drifts from its published
+text breaks the docs. The live tests that run the samples against real keysets are in `PubNubUnity/Assets/DocsSnippets/`.
 This folder holds the offline checks, which need no keys and no Unity Editor, and the commands that start the live
 tests in the editor.
 
@@ -16,9 +16,9 @@ PubNub assembly. It sits outside `PubNubUnity/`, so Unity never compiles it.
 - For the live commands: Unity 2021.3.8f1 (the version committed in `PubNubUnity/ProjectSettings/ProjectVersion.txt`), a Unity
   license that activates in batch mode, and the keys (see Live tests). By default the script runs the editor from
   `/Applications/Unity/Hub/Editor/2021.3.8f1/Unity.app`. Set `UNITY_EDITOR` to run another install. The script reads the
-  version of that app and stops unless it is 2021.3.8f1, because another version upgrades the project files. In CI,
-  `UNITY_EDITOR_VERSION_OVERRIDE` names one more exact version to accept, the runner's 2021.2.2f1. The script then prints a
-  line that says it accepted that version.
+  version of that app and stops unless it is 2021.3.8f1, because another version upgrades the project files. The CI
+  workflow sets `UNITY_EDITOR_VERSION_OVERRIDE` to 2021.2.2f1, the version of its runner's editor. The script then prints
+  a line that says it accepted that version.
 
 ## Commands
 
@@ -29,7 +29,7 @@ Run everything from the repository root or from this folder.
 | `docs-snippets.sh build` | Builds the project | No |
 | `docs-snippets.sh offline` | Runs the offline tests (`PubNub.Unity.DocsSnippets.Offline`) | No |
 | `docs-snippets.sh manifest` | Regenerates `coverage.json` from the scan | No |
-| `docs-snippets.sh goldens <pairs.tsv> [--ref <git ref>]` | Regenerates `Fixtures/goldens.json` from the files at a git ref (default `origin/master`, which no longer holds the old samples, so pass `--ref 91c46612`) | No |
+| `docs-snippets.sh goldens <pairs.tsv> [--ref <git ref>]` | Regenerates `Fixtures/goldens.json` from the old sample files at a git ref (default `91c46612`, the commit the goldens were read from). See [Goldens](#goldens) | No |
 | `docs-snippets.sh docs-check <docs repo> [--ref <git ref>] [--report-only]` | Checks the Unity embeds of a docs checkout | No |
 | `docs-snippets.sh run <group>` | Runs the live tests of a group from `groups.json` in the editor | Open role |
 | `docs-snippets.sh run --filter <names>` | Runs the named tests (a `;`-separated list of class or test names, or a regular expression) | Per test |
@@ -40,8 +40,6 @@ Run everything from the repository root or from this folder.
 
 `offline` builds first and runs every test in the `PubNub.Unity.DocsSnippets.Offline` namespace. The generator test
 in `Generate/` runs only through `goldens`, and the docs check only through `docs-check`.
-
-The `preflight` command of the C# tooling is not written for Unity yet.
 
 ## Live tests
 
@@ -125,12 +123,11 @@ the published text and the file stay the same. A whole-file sample has no test m
 inputs are `group` (one group of `groups.json`, or `all`) and `strict` (off by default).
 
 - `offline` runs on Ubuntu. It builds the project and runs the offline tests (with `LIVE_EQUIVALENCE_STRICT=1` when
-  `strict` is set). It does not run the docs check, because `pubnub/documentation` is private. Run
-  `docs-snippets.sh docs-check <docs repo> --ref origin/master` locally against a docs checkout.
+  `strict` is set). It does not run the docs check, because that needs a checkout of the docs repository. Run
+  `docs-snippets.sh docs-check <docs repo> --ref origin/master` locally against one.
 - One `live` job per group runs on the `organization/macos-gh` runner group, one group at a time. Each job runs `warm-up`
-  first, which imports the project as the runner's own step does, then the janitor, then `run <group>`, then the janitor
-  and `return-license` again, also after a failure. A failed `warm-up` or `return-license` prints a warning and does not
-  fail the job, because the runner's steps tolerate those failures too. It redacts `out/` and uploads it as the
+  first, then the janitor, then `run <group>`, then the janitor and `return-license` again, also after a failure. A failed
+  `warm-up` or `return-license` prints a warning and does not fail the job. It redacts `out/` and uploads it as the
   `docs-snippets-out-<group>` artifact.
 - Draft pull requests run nothing. Pull requests from forks run the offline job only, because fork code must not see the
   keys.
@@ -228,25 +225,31 @@ and that every Unity embed in the docs is covered by a test.
 ### Goldens
 
 `Fixtures/goldens.json` holds `source` (the git ref and commit it was read from), `snippets` and `wholeFiles`. Each
-snippet entry is `{ "path", "id", "found", "text" }`. The goldens come from the embeds inventory, a TSV with
-`repo_file` and `id` columns. Each unique pair becomes one entry. The pairs must also cover every `entries` pair of
-`repoint.json`, because the generator fails when one is missing, so its golden would otherwise be dropped. The generator
-reads the files from a git archive of the ref, so uncommitted changes in the working tree do not affect it, and it refuses
-CRLF line endings, because the docs fetch LF bytes. The old sample files live at `PubNubUnity/Assets/Snippets` in the
-history before the samples moved to `PubNubUnity/Assets/DocsSnippets`. Regenerate from a ref that still holds that folder,
-such as `91c46612`, the commit the goldens were read from. The default `origin/master` no longer has it once the move is
-merged.
+snippet entry is `{ "path", "id", "found", "text" }`.
+
+The goldens come from a pairs TSV with `repo_file` and `id` columns, one row per id of each docs embed that points at this
+repository. An embed is an `<EmbeddedCode>` tag whose `url` is a `raw.githubusercontent.com/pubnub/unity/` url. Its
+`repo_file` is the path after the ref in that url, and its `id` is each value of the `snippets` prop. `docs-check` reads
+the same tags. The `repo_file` must exist at the goldens ref, so take the rows from a docs checkout whose tags still name
+the old `PubNubUnity/Assets/Snippets` files. Each unique pair becomes one entry. The pairs must also cover every `entries` pair of `repoint.json`,
+because the generator fails when one is missing, so its golden would otherwise be dropped. The generator reads the files
+from a git archive of the ref, so uncommitted changes in the working tree do not affect it, and it refuses CRLF line
+endings, because the docs fetch LF bytes.
+
+The old sample files live at `PubNubUnity/Assets/Snippets` in the history, before the samples moved to
+`PubNubUnity/Assets/DocsSnippets`. Regenerate from a ref that still holds that folder. The default is `91c46612`, the
+commit that the goldens were read from:
 
 ```bash
-Tools/DocsSnippets/docs-snippets.sh goldens <pairs.tsv> --ref 91c46612
+Tools/DocsSnippets/docs-snippets.sh goldens <pairs.tsv>
 ```
 
-The `wholeFiles` goldens come from the `wholeFiles` entries of `repoint.json`, read at the same ref. Each golden holds the
-file with the entry's `remove` patterns applied, and it records those patterns in its `remove` list. The whole-file samples have no remove patterns, so
-their goldens are the complete original files.
+The `wholeFiles` goldens come from the `wholeFiles` entries of `repoint.json`, read at the same ref. Each golden holds
+the file with the entry's `remove` patterns applied, and it records those patterns in its `remove` list. The whole-file
+samples have no remove patterns, so their goldens are the complete original files.
 
-`repoint.json` holds `entries`, `wholeFiles` and `newSamples`. An id entry is below. The entries for ids that moved out of
-the old `PubNubUnity/Assets/Snippets` folder keep that folder as their `oldPath`, which records where the text came from:
+`repoint.json` holds `entries` and `wholeFiles`. An id entry is below. The entries for ids that moved out of the old
+`PubNubUnity/Assets/Snippets` folder keep that folder as their `oldPath`, which records where the text came from:
 
 ```json
 { "oldPath": "PubNubUnity/Assets/Snippets/<Area>/<File>.cs", "oldId": "<id>",
@@ -257,7 +260,7 @@ the old `PubNubUnity/Assets/Snippets` folder keep that folder as their `oldPath`
 A whole-file entry is `{ "oldPath", "newPath", "remove": [...], "approved": null }` in `wholeFiles`. Its `oldPath` is the
 `Assets/Snippets` file, and its `newPath` is the copy in `Samples/`. When a docs text
 changes on purpose, set `approved` to `{ "date": "YYYY-MM-DD", "note": "...", "text": "<the approved new text>" }`. The
-approved text then replaces the golden for that entry. `newSamples` is empty, and no check reads it yet.
+approved text then replaces the golden for that entry.
 
 `LIVE_EQUIVALENCE_STRICT=1` makes `offline` fail on each golden that has no new location. Without it, those goldens
 are only counted (`not yet ported: <n> ids`).

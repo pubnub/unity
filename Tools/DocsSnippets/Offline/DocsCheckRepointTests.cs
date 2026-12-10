@@ -56,7 +56,7 @@ public sealed class DocsCheckRepointTests
         var report = fixture.Run();
 
         Assert.That(report.Counts["NOT COVERED"], Is.EqualTo(1), DocsChecker.Format(report));
-        Assert.That(report.Problems[0].Reason, Does.StartWith("id is not found by the port"));
+        Assert.That(report.Problems[0].Reason, Does.StartWith("id is not found by the extractor"));
     }
 
     /// <summary>An embed without a repoint entry is checked at its own path, as before.</summary>

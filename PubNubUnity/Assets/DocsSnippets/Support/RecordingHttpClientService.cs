@@ -14,7 +14,7 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         private readonly IHttpClientService inner;
         private readonly List<RecordedCall> calls = new List<RecordedCall>();
 
-        /// <summary>Builds the inner service exactly as Pubnub does by default (PubnubApi/Pubnub.cs, the transport argument).</summary>
+        /// <summary>Builds the inner service the same way Pubnub does by default.</summary>
         public RecordingHttpClientService(PNConfiguration config) {
             inner = new HttpClientService(proxy: config.Proxy, enableHttp2: config.EnableHttp2);
         }

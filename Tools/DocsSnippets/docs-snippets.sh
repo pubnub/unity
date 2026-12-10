@@ -21,8 +21,8 @@ Usage: docs-snippets.sh <command>
   offline                        Run the offline tests (no keys needed)
   manifest                       Regenerate coverage.json from the scan (offline, writes the file)
   goldens <pairs.tsv> [--ref <git ref>]
-                                 Regenerate Fixtures/goldens.json from the files at a git ref (default origin/master).
-                                 The TSV needs repo_file and id columns, such as the embeds inventory.
+                                 Regenerate Fixtures/goldens.json from the files at a git ref (default 91c46612, the commit
+                                 the goldens were read from). The TSV needs repo_file and id columns. See the README.
   docs-check <docs repo> [--ref <git ref>] [--report-only]
                                  Check the Unity embeds of a docs checkout (no keys needed)
   run <group> | run --filter <names>
@@ -144,7 +144,7 @@ with open(sys.argv[1], "rb") as handle:
 '
 
 # Exits unless the editor app at UNITY_EDITOR_PATH is the version that the project pins. CI sets UNITY_EDITOR to an
-# editor on the runner, so the check guards that path too. A newer editor would upgrade the project files.
+# editor on the CI runner, so the check guards that path too. A newer editor would upgrade the project files.
 # UNITY_EDITOR_VERSION_OVERRIDE accepts one more exact version, for the runner's editor. It does not change the pin.
 check_editor_version() {
     local app version
@@ -287,9 +287,9 @@ cmd_run() {
     exit "$TEST_EXIT"
 }
 
-# Starts the editor once in batch mode without tests, as the shared runner action does before the tests. The import lets
-# Unity's API updater rewrite package code, so the first test run starts from an imported project. A failure is only a
-# warning, because the runner's own step tolerates it too. The log goes to out/.
+# Starts the editor once in batch mode without tests, before the tests. The import lets Unity's API updater rewrite
+# package code, so the first test run starts from an imported project. A failure is only a warning, and the workflow
+# continues. The log goes to out/.
 cmd_warm_up() {
     local stamp log unity_status
     local -a args
@@ -436,11 +436,11 @@ cmd_manifest() {
     exit "$TEST_EXIT"
 }
 
-# Regenerates goldens.json from the embeds inventory. The files are read from a git archive of the ref, so the
-# working tree and its uncommitted changes do not affect the goldens.
+# Regenerates goldens.json from a pairs TSV (repo_file and id columns, one row per id of each docs embed). The files are
+# read from a git archive of the ref, so the working tree and its uncommitted changes do not affect the goldens.
 GOLDENS_TMP=""
 cmd_goldens() {
-    local pairs="" ref="origin/master" commit
+    local pairs="" ref="91c46612" commit
     while [ "$#" -gt 0 ]; do
         case "$1" in
             --ref)
@@ -544,8 +544,8 @@ cmd_docs_check() {
 }
 
 # Returns the Unity license seat that the live runs activate. It takes the lock, so it never returns a seat that a run
-# is using. Without the license variables it does nothing. A failed return is a warning that exits 0, because the
-# runner's deactivate step tolerates it too.
+# is using. Without the license variables it does nothing. A failed return is a warning that exits 0, so the workflow
+# still runs its clean up steps.
 cmd_return_license() {
     check_license_vars
     if ! license_set; then

@@ -34,17 +34,17 @@ public sealed class SnippetOptions
 public sealed record ResolvedSnippet(string Content, IReadOnlyList<string> MissingIds);
 
 /// <summary>
-/// A line-by-line C# translation of the docs' snippet extractor (<c>src/helper/codeSnippetFetcher.ts</c> on docs
-/// <c>origin/master</c>, blob unchanged since <c>3c69203dc</c>). Method names follow the TypeScript functions.
-/// Every block cites the TypeScript lines it translates.
+/// Extracts the text between snippet markers, the way the docs site's TypeScript snippet extractor does. The method
+/// names follow the TypeScript functions, so the two can be compared, and the fixtures in Fixtures/ hold that
+/// extractor's outputs for many inputs.
 /// The regex patterns go through <see cref="TranslatePattern"/>, which gives them JavaScript semantics
 /// (ASCII <c>\d</c> and <c>\w</c>, the JavaScript whitespace set for <c>\s</c>, <c>.</c> not matching CR, and
 /// <c>$</c> matching only at the end of the input), so that .NET matches exactly what the docs match.
-/// The <c>debug</c> option of the TypeScript code is not supported, because it only writes to the console.
+/// The <c>debug</c> option of the TypeScript extractor is not supported, because it only writes to the console.
 /// </summary>
 public static class SnippetExtractor
 {
-    /// <summary>Default comment prefixes of the markers (codeSnippetFetcher.ts line 142).</summary>
+    /// <summary>The comment prefixes that a marker may start with, when the embed names none.</summary>
     public static readonly IReadOnlyList<string> DefaultPrefixes = Array.AsReadOnly(new[] { "// ", "# ", "/* ", "<!-- ", "<%-- " });
 
     // JavaScript WhiteSpace and LineTerminator, the set of \s and String.prototype.trim.
@@ -92,25 +92,25 @@ public static class SnippetExtractor
     }
 
     /// <summary>
-    /// Resolves the content to show from already-fetched source text. Translation of <c>resolveSnippet</c>
-    /// (codeSnippetFetcher.ts lines 168-235). The docs' remove patterns run first (lines 178-189).
+    /// Resolves the content to show from already-fetched source text. The remove patterns run first, then the markers
+    /// are read.
     /// </summary>
     public static ResolvedSnippet ResolveSnippet(string source, SnippetOptions options)
     {
-        // Lines 176-177: start and end default to 0. Prefixes default to the list above.
+        // Start and end default to 0. Prefixes default to the list above.
         var start = options.Start;
         var end = options.End;
         var prefixes = options.Prefixes ?? DefaultPrefixes;
 
-        // Lines 178-189: the regex removals, in order, on the whole source.
+        // The regex removals, in order, on the whole source.
         var data = ApplyRemove(source, options.Remove ?? Array.Empty<string>());
 
-        // Line 200: blank ids request nothing.
+        // Blank ids request nothing.
         var requested = (options.Snippets ?? Array.Empty<string>())
             .Where(id => JsTrim(id) != string.Empty)
             .ToList();
 
-        // Lines 201-226: extraction, then the missing check, which wins over any content.
+        // Extraction, then the missing check, which wins over any content.
         if (requested.Count > 0)
         {
             var extracted = ExtractSnippets(data, requested, prefixes);
@@ -123,15 +123,14 @@ public static class SnippetExtractor
             return new ResolvedSnippet(string.Join("\n", extracted), Array.Empty<string>());
         }
 
-        // Lines 228-234: line-based fallback, the whole source when start and end are 0.
+        // Line-based fallback, the whole source when start and end are 0.
         var lines = Slice(data.Split('\n'), start, end);
         return new ResolvedSnippet(string.Join("\n", lines), Array.Empty<string>());
     }
 
     /// <summary>
-    /// Removes every match of each pattern, in order, with the empty string. Translation of the loop at
-    /// codeSnippetFetcher.ts lines 186-189 (<c>data.replace(new RegExp(pattern, 'g'), "")</c>), which is what the
-    /// EmbeddedCode component and the remark plugin both run for a <c>remove</c> prop (through resolveSnippet).
+    /// Removes every match of each pattern, in order, with the empty string. Each pattern is applied to the whole text,
+    /// as the docs run a <c>remove</c> prop of an embed.
     /// </summary>
     public static string ApplyRemove(string content, IReadOnlyList<string> patterns)
     {
@@ -145,8 +144,7 @@ public static class SnippetExtractor
     }
 
     /// <summary>
-    /// Returns the source lines from <paramref name="start"/> (1-based) to <paramref name="end"/>. Translation of
-    /// <c>slice</c> (codeSnippetFetcher.ts lines 288-298). Zero means no bound.
+    /// Returns the source lines from <paramref name="start"/> (1-based) to <paramref name="end"/>. Zero means no bound.
     /// </summary>
     public static IReadOnlyList<string> Slice(IReadOnlyList<string> lines, int start, int end)
     {
@@ -165,54 +163,54 @@ public static class SnippetExtractor
     }
 
     /// <summary>
-    /// Extracts the lines of each requested id. Translation of <c>extractSnippets</c> (codeSnippetFetcher.ts lines 360-573).
+    /// Extracts the lines of each requested id, one block per id.
     /// The result is the lines of all ids in request order, with no separator. An id with no lines is skipped.
     /// </summary>
     public static IReadOnlyList<string> ExtractSnippets(string content, IReadOnlyList<string> snippetIds, IReadOnlyList<string> prefixInput)
     {
-        // Lines 367-369: no ids means the whole content.
+        // No ids means the whole content.
         if (snippetIds.Count == 0)
         {
             return new[] { content };
         }
 
-        // Lines 372-375. The TypeScript pushes '// ' onto the caller's array. This translation copies the list instead,
-        // which gives the same results because every call that needs the list adds the same default.
+        // The default prefix list is copied instead of pushing '// ' onto the caller's array. The results are the same,
+        // because every call that needs the list adds the same default.
         var prefixes = prefixInput.ToList();
         if (prefixes.Count == 0)
         {
             prefixes.Add("// ");
         }
 
-        // Line 381: split on LF only, as String.prototype.split('\n') does.
+        // Split on LF only, as String.prototype.split('\n') does.
         var lines = content.Split('\n');
         var result = new List<string>();
 
-        // Lines 391-394: createAnySnippetPattern.
+        // CreateAnySnippetPattern.
         var anySnippetWithAnyPrefix = CreateRegex(
             "^\\s*(" + CreatePrefixPattern(prefixes) + ")\\s*snippet\\.([a-zA-Z0-9_-]+)\\s*$");
 
-        // Lines 400-408: createHideShowPatterns.
+        // CreateHideShowPatterns.
         var combined = CreatePrefixPattern(prefixes);
         var hidePattern = CreateRegex("^\\s*(" + combined + ")\\s*snippet\\.hide\\s*$");
         var showPattern = CreateRegex("^\\s*(" + combined + ")\\s*snippet\\.show\\s*$");
 
-        // Line 415: createBlueprintPattern (lines 345-348).
+        // The blueprint pattern, which marks a line that the output drops.
         var blueprintPattern = CreateRegex(
             "^\\s*(" + combined + ")\\s*blueprint\\.[a-zA-Z0-9_-]+\\s*$");
 
-        // Line 418: each requested id.
+        // Each requested id.
         foreach (var snippetId in snippetIds)
         {
-            // Line 422: each prefix, tried in order.
+            // Each prefix, tried in order.
             foreach (var prefix in prefixes)
             {
-                // Lines 428-432: the id is not escaped, as in the TypeScript code.
+                // The id goes into the pattern without escaping, as in the docs extractor.
                 var escapedPrefix = EscapeRegex(prefix);
                 var startPattern = CreateRegex("^\\s*" + escapedPrefix + "\\s*snippet\\." + snippetId + "\\s*$");
                 var endPattern = CreateRegex("^\\s*" + escapedPrefix + "\\s*snippet\\.end\\s*$");
 
-                // Lines 437-446: the first start marker with this prefix.
+                // The first start marker with this prefix.
                 var startIndex = -1;
                 for (var i = 0; i < lines.Length; i++)
                 {
@@ -223,13 +221,13 @@ public static class SnippetExtractor
                     }
                 }
 
-                // Lines 449-454: try the next prefix.
+                // Try the next prefix.
                 if (startIndex == -1)
                 {
                     continue;
                 }
 
-                // Lines 460-497: the end is the explicit end with the same prefix, or the next marker of
+                // The end is the explicit end with the same prefix, or the next marker of
                 // another id under any prefix. Hide and show markers and same-id markers are skipped.
                 var endIndex = -1;
                 for (var i = startIndex; i < lines.Length; i++)
@@ -260,16 +258,16 @@ public static class SnippetExtractor
                     }
                 }
 
-                // Lines 500-505: no end marker means the end of the content.
+                // No end marker means the end of the content.
                 if (endIndex == -1)
                 {
                     endIndex = lines.Length;
                 }
 
-                // Line 508: lines.slice(startIndex, endIndex).
+                // Lines.slice(startIndex, endIndex).
                 var snippetLines = lines.Skip(startIndex).Take(endIndex - startIndex).ToList();
 
-                // Lines 513-548: hide and show sections, and blueprint markers are dropped.
+                // Hide and show sections, and blueprint markers are dropped.
                 var processedLines = new List<string>();
                 var isHidden = false;
                 foreach (var line in snippetLines)
@@ -297,10 +295,10 @@ public static class SnippetExtractor
                     }
                 }
 
-                // Line 551: common indentation.
+                // Common indentation.
                 var unindentedLines = UnindentCode(processedLines);
 
-                // Lines 553-559: a non-empty block ends the search over prefixes for this id.
+                // A non-empty block ends the search over prefixes for this id.
                 if (unindentedLines.Count > 0)
                 {
                     result.AddRange(unindentedLines);
@@ -313,8 +311,7 @@ public static class SnippetExtractor
     }
 
     /// <summary>
-    /// The requested ids that yield no code. Translation of <c>findMissingSnippetIds</c> (codeSnippetFetcher.ts lines 582-590),
-    /// which asks <see cref="ExtractSnippets"/> one id at a time.
+    /// The requested ids that yield no code. It asks <see cref="ExtractSnippets"/> one id at a time.
     /// </summary>
     public static IReadOnlyList<string> FindMissingSnippetIds(string content, IReadOnlyList<string> snippetIds, IReadOnlyList<string> prefixInput)
     {
@@ -324,8 +321,8 @@ public static class SnippetExtractor
     }
 
     /// <summary>
-    /// Removes the common indentation of the non-blank lines. Translation of <c>unindentCode</c> (codeSnippetFetcher.ts
-    /// lines 304-328). Indentation is counted in UTF-16 characters. Blank lines are returned as they are.
+    /// Removes the common indentation of the non-blank lines. Indentation is counted in UTF-16 characters. Blank lines
+    /// are returned as they are.
     /// </summary>
     internal static IReadOnlyList<string> UnindentCode(IReadOnlyList<string> lines)
     {
@@ -334,7 +331,7 @@ public static class SnippetExtractor
             return lines;
         }
 
-        // Lines 308-316: the smallest indent of a non-blank line.
+        // The smallest indent of a non-blank line.
         var minIndent = int.MaxValue;
         foreach (var line in lines)
         {
@@ -348,25 +345,25 @@ public static class SnippetExtractor
             }
         }
 
-        // Lines 319-321.
+        // A block with no indent to remove is returned as it is.
         if (minIndent == int.MaxValue || minIndent == 0)
         {
             return lines;
         }
 
-        // Lines 324-327.
+        // Removes the common indent from each non-blank line.
         return lines
             .Select(line => IsBlank(line) ? line : line.Substring(minIndent))
             .ToList();
     }
 
-    /// <summary>Line 336 (createPrefixPattern): the escaped prefixes joined with |.</summary>
+    /// <summary>The escaped prefixes joined with |, for one alternation pattern.</summary>
     internal static string CreatePrefixPattern(IReadOnlyList<string> prefixes)
     {
         return string.Join("|", prefixes.Select(EscapeRegex));
     }
 
-    /// <summary>Lines 428 and 336: escapes the characters <c>[.*+?^${}()|[\]\\]</c>, as the TypeScript regex does.</summary>
+    /// <summary>Escapes the characters <c>[.*+?^${}()|[\]\\]</c> so that a prefix or id matches itself.</summary>
     internal static string EscapeRegex(string text)
     {
         const string special = ".*+?^${}()|[]\\";
@@ -544,7 +541,7 @@ public static class SnippetExtractor
     {
         if (inClass)
         {
-            throw new NotSupportedException($"\\{escaped} inside a character class is not ported");
+            throw new NotSupportedException($"\\{escaped} inside a character class is not supported");
         }
 
         return outsideClass;

@@ -9,8 +9,8 @@ using PubNub.Unity.DocsSnippets.Support;
 namespace PubNub.Unity.DocsSnippets.Offline;
 
 /// <summary>
-/// Runs the extractor's remove step on the fixtures made by the docs' own resolveSnippet (origin/master, lines 180-189).
-/// The first case is the whole-file sample with the remove list of the tag at docs/sdks/unity.md.
+/// Runs the extractor's remove step on the fixtures that the docs site's TypeScript resolveSnippet produced.
+/// The first case is the whole-file sample with the remove list of a docs embed.
 /// </summary>
 [TestFixture]
 public sealed class RemoveFixtureTests

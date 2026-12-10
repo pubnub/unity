@@ -262,7 +262,7 @@ public static class DocsCheck
         if (resolved.MissingIds.Count > 0)
         {
             var prefixes = tag.Prefixes == null ? "default" : string.Join(", ", tag.Prefixes.Select(p => "\"" + p + "\""));
-            return ("NOT COVERED", $"id is not found by the port with prefixes {prefixes}");
+            return ("NOT COVERED", $"id is not found by the extractor with prefixes {prefixes}");
         }
 
         var excepted = exceptions.Any(e => e.Path == filePath && (e.Ids.Count == 0 || e.Ids.Contains(fileId)));
@@ -273,7 +273,7 @@ public static class DocsCheck
     /// <summary>
     /// The file and id that the check reads for an embed. An embed that has a repoint.json entry is resolved to the
     /// entry's new path and id, and its old file is not looked at. Without an entry the embed is its own, and the old
-    /// path is checked as before. After the docs repoint, the embeds name the new paths and have no entry.
+    /// path is checked as before. Once a docs page names the new paths, its embeds have no entry.
     /// </summary>
     private static (string Path, string Id) IdLocation(Repoint repoint, string repoPath, string id)
     {

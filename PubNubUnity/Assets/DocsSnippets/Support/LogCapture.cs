@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace PubnubApi.Unity.DocsSnippets.Support {
     /// <summary>
-    /// Captures the Unity console while a sample runs, the Unity counterpart of the C# ConsoleCapture. Only one capture
+    /// Captures the Unity console while a sample runs. Only one capture
     /// can be active. Dispose removes it. It listens on Application.logMessageReceivedThreaded, so it sees every entry.
     /// </summary>
     public sealed class LogCapture : IDisposable {

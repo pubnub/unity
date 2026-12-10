@@ -8,7 +8,7 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
     /// Add a name here in the same change that adds the test that uses it.
     /// </summary>
     internal static class Resources {
-        // Shared by several areas, so each name has one definition here.
+        // Shared by several test classes, so each name has one definition here.
 
         /// <summary>The user id of the recording and observer clients. The App Context, Presence, Publish and DataSync tests use it.</summary>
         internal const string DefaultUser = "docs-snippets-user";
@@ -95,7 +95,7 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         /// <summary>The channels whose history the janitor deletes: the channels the storage, message action and file tests store messages on.</summary>
         public static readonly IReadOnlyList<string> HistoryChannels = new[] { MyChannel, HistoryChannel, MessageCountChannel, MessageCountChannel2 };
 
-        // Push and Misc area (push-misc group).
+        // Push and Misc docs tests (push-misc group).
 
         /// <summary>The FCM device the push docs samples register, list and remove.</summary>
         internal const string GoogleDevice = "googleDevice";

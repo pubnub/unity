@@ -2,8 +2,7 @@
 exclude_paths:
   - '**/Examples/**'
   - '**/Editor/**'
-  - '**/PlayModeTests/**' 
+  - '**/PlayModeTests/**'
   - '**/ThirdParty/**'
   - '**/Crypto/MD5.*'
   - 'PubNubUnity/Assets/DocsSnippets/**'
-  

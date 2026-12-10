@@ -7,7 +7,7 @@ using System.Text.Json;
 
 namespace PubNub.Unity.DocsSnippets.Support;
 
-/// <summary>One golden: the text the docs show for an id of a file, as extracted from the origin/master blob.</summary>
+/// <summary>One golden: the text the docs show for an id of a file, as extracted from the sample file at the goldens ref.</summary>
 /// <param name="Path">Repository path of the sample file.</param>
 /// <param name="Id">Snippet id.</param>
 /// <param name="Text">The text the docs show.</param>
@@ -39,8 +39,8 @@ public sealed record Repoint(IReadOnlyList<RepointEntry> Entries, IReadOnlyList<
 
 /// <summary>
 /// The equivalence check: every golden that has a repoint entry must equal the text the extractor extracts from the
-/// new file, byte for byte (or the approved text). The check runs on the repository working tree, which the docs
-/// fetch from the branch's blobs, so it refuses CRLF. The pure functions take in-memory text, and the file
+/// new file, byte for byte (or the approved text). The check runs on the repository working tree. The docs fetch the
+/// committed LF bytes of each file, so the check refuses CRLF. The pure functions take in-memory text, and the file
 /// functions wrap them.
 /// </summary>
 public static class Equivalence

@@ -72,7 +72,7 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                         () => client.DeleteMessages().Channel(channel).ExecuteAsync());
                 }
 
-                // Push area: the FCM registrations of the push docs tests. The APNs device id of the samples is not a device
+                // Push docs tests: the FCM registrations of the push docs tests. The APNs device id of the samples is not a device
                 // token, so the tests remove its registrations in their own teardown and the janitor does not list it.
                 foreach (var device in Support.Resources.PushFcmDevices) {
                     await report.CallAsync(

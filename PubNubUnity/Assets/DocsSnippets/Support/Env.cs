@@ -78,7 +78,7 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
                 .ToList();
         }
 
-        /// <summary>Reads a switch. off, 0, false and no mean false; on, 1, true and yes mean true; unset or unknown means the default.</summary>
+        /// <summary>Reads a switch. off, 0, false and no mean false. on, 1, true and yes mean true. Unset or unknown means the default.</summary>
         public static bool Switch(string name, bool defaultValue) {
             var value = Get(name);
             if (string.IsNullOrEmpty(value)) {

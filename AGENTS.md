@@ -99,7 +99,7 @@ The C# library rule "every await uses `.ConfigureAwait(false)`" only partly appl
 
 ## Docs snippets
 
-The PubNub Unity docs embed the samples in `PubNubUnity/Assets/DocsSnippets/` by URL, so a sample that drifts from its published text breaks the docs. Each embedded sample runs as a live play-mode test against the real service, exactly as published.
+The PubNub docs embed code samples from this repository by URL, so a sample that drifts from its published text breaks the docs. Each embedded sample runs as a live play-mode test against the real service, exactly as published. The tests are in `PubNubUnity/Assets/DocsSnippets/`. `Tools/DocsSnippets/repoint.json` maps each region of the old `PubNubUnity/Assets/Snippets` files to its new location.
 
 - **Layout:**
   - `Live/<Area>/`: the test classes. A marked region (`// snippet.<id>` to `// snippet.end`) is the text the docs embed, byte for byte. Its assertions sit after the end marker.
