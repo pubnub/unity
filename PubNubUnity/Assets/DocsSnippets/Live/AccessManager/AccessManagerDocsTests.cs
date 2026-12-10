@@ -17,7 +17,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.AccessManager {
     /// <summary>
     /// Live tests of the Access Manager token docs samples (AccessManager/AccessManagerSample.cs). The text
     /// between a start marker and its end marker is the published sample. The arrangement is above it and the assertions
-    /// below it. The static pubnub field is the server client of the Access Manager keyset, which holds the secret key that
+    /// below it. The pubnub field is the server client of the Access Manager keyset, which holds the secret key that
     /// grants and revokes need. Every token a test grants is revoked, by the sample's own call or by the test's cleanup.
     /// </summary>
     public class AccessManagerDocsTests : DocsSnippetTest {
@@ -26,7 +26,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.AccessManager {
         /// <summary>The channel that the tests grant for themselves. The samples name their own channels.</summary>
         private const string GrantedChannel = "docs-snippets-granted";
 
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
         [SetUp]
         public void SetUp() {

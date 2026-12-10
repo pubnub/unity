@@ -95,21 +95,27 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
             }
 
             public override void Message<T>(Pubnub pubnub, PNMessageResult<T> message) {
+                // The expectation waits for a status only, so the other events of the listener are ignored.
             }
 
             public override void Presence(Pubnub pubnub, PNPresenceEventResult presence) {
+                // The expectation waits for a status only, so the other events of the listener are ignored.
             }
 
             public override void Signal<T>(Pubnub pubnub, PNSignalResult<T> signal) {
+                // The expectation waits for a status only, so the other events of the listener are ignored.
             }
 
             public override void ObjectEvent(Pubnub pubnub, PNObjectEventResult objectEvent) {
+                // The expectation waits for a status only, so the other events of the listener are ignored.
             }
 
             public override void MessageAction(Pubnub pubnub, PNMessageActionEventResult messageAction) {
+                // The expectation waits for a status only, so the other events of the listener are ignored.
             }
 
             public override void File(Pubnub pubnub, PNFileEventResult fileEvent) {
+                // The expectation waits for a status only, so the other events of the listener are ignored.
             }
 
             /// <summary>

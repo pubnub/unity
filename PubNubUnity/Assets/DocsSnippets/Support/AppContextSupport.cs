@@ -61,7 +61,7 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         public static async Task SeedMembershipAsync(Pubnub client, string uuid, string channel) {
             var write = await Retry.Transient(
                 () => client.SetMemberships().Uuid(uuid)
-                    .Channels(new List<PNMembership> { new PNMembership() { Channel = channel } })
+                    .Channels(new List<PNMembership> { new PNMembership { Channel = channel } })
                     .ExecuteAsync(),
                 "seed memberships");
             Assertions.NoError(write.Status, "seed the memberships");

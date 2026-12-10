@@ -55,9 +55,14 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
                     UnityEngine.Application.logMessageReceivedThreaded -= OnLog;
                 }
 
-                if (ReferenceEquals(active, this)) {
-                    active = null;
-                }
+                ReleaseActive(this);
+            }
+        }
+
+        /// <summary>Clears the active capture when it is the given one. The caller holds <c>activeGate</c>.</summary>
+        private static void ReleaseActive(LogCapture capture) {
+            if (ReferenceEquals(active, capture)) {
+                active = null;
             }
         }
 

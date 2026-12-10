@@ -22,16 +22,16 @@ public sealed record FileEntry(string Path, string Class, string Test, string Gr
 /// Builds coverage.json from the scan, the group of each class from groups.json, and the exceptions from
 /// snippet-exceptions.json (mode exception wins). The output is 2-space indented with LF line breaks.
 /// </summary>
-public static class Manifest
+internal static class Manifest
 {
     /// <summary>The generated file, in the project folder.</summary>
-    public const string CoverageFile = "coverage.json";
+    internal const string CoverageFile = "coverage.json";
 
     /// <summary>The hand maintained exceptions file, in the project folder.</summary>
-    public const string ExceptionsFile = "snippet-exceptions.json";
+    internal const string ExceptionsFile = "snippet-exceptions.json";
 
     /// <summary>The groups file, in the project folder.</summary>
-    public const string GroupsFile = "groups.json";
+    internal const string GroupsFile = "groups.json";
 
     /// <summary>Builds the coverage.json text, ending with one LF.</summary>
     public static string Build(string repoRoot)

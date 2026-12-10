@@ -18,11 +18,11 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Configuration {
     /// Live tests of the configuration docs samples (Configuration/ConfigurationSample.cs). The text between a
     /// start marker and its end marker is the published sample. The arrangement is above it and the assertions below it.
     /// The samples here build configurations and clients without a request, so the tests pin the values the configuration
-    /// holds afterwards. The static pubnub field is the recording client of the open keyset, assigned in SetUp, for the sample
+    /// holds afterwards. The pubnub field is the recording client of the open keyset, assigned in SetUp, for the sample
     /// that reads its user id from a shared client.
     /// </summary>
     public class ConfigurationDocsTests : DocsSnippetTest {
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
         [SetUp]
         public void SetUp() {

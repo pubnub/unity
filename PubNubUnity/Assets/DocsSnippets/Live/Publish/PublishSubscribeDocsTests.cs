@@ -18,8 +18,9 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
     /// <summary>
     /// Live tests of the publish and subscribe docs samples (Publish/PublishSubscribeSample.cs). The text
     /// between a start marker and its end marker is the published sample. The arrangement is above it and the assertions
-    /// below it. The static pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples that
-    /// use the shared client send their requests with the live keys.
+    /// below it. The static pubnub field is the recording client of the open keyset, assigned in SetUp through
+    /// <see cref="InstallRecordingClient"/>, so the samples that use the shared client send their requests with the live keys.
+    /// The samples that are static methods read the field, so it is static as well.
     /// </summary>
     public class PublishSubscribeDocsTests : DocsSnippetTest {
         private static Pubnub pubnub;
@@ -29,7 +30,11 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
 
         [SetUp]
         public void SetUp() {
-            pubnub = DocsClients.Recording(Role.Open);
+            InstallRecordingClient(DocsClients.Recording(Role.Open));
+        }
+
+        private static void InstallRecordingClient(Pubnub client) {
+            pubnub = client;
         }
 
         [UnityTest]

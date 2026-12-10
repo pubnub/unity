@@ -17,20 +17,20 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
     /// <summary>
     /// Live tests of the App Context docs samples in Entities/EntitiesSample.cs: user and channel metadata,
     /// memberships and channel members. The text between a start marker and its end marker is the published sample. The
-    /// arrangement is above it and the assertions below it. The static pubnub field is the recording client of the open
+    /// arrangement is above it and the assertions below it. The pubnub field is the recording client of the open
     /// keyset, assigned in SetUp, so the samples that use the shared client send their requests with the live keys. The
     /// admin field is an observer of the same keyset. It arranges data and reads it back, and no sample uses it.
     /// </summary>
     public class EntitiesDocsTests : DocsSnippetTest {
         private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
 
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
-        private static Pubnub admin;
+        private Pubnub admin;
 
         // The published sample declares its config field and never assigns it, so its region reads config.Uuid from null.
         // The test keeps the field null, so the region fails the same way.
-        private static PNConfiguration config;
+        private PNConfiguration config;
 
         [SetUp]
         public void SetUp() {

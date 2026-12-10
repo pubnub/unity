@@ -26,7 +26,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Presence {
                 // The manager holds the live keys. The sample reads its client from the manager in Start.
                 var host = SampleHost.Create("here_now_basic_usage test").WithKeys(Role.Open, "docs-snippets-here-now");
 
-                var sample = host.AddSample<HereNowExample>();
+                host.AddSample<HereNowExample>();
 
                 // The sample walks a dictionary, so the order of the channel lines is not fixed. The test checks for the line only.
                 await Wait.Eventually(

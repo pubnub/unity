@@ -23,8 +23,8 @@ namespace PubnubApi.Unity.DocsSnippets.Live.DataSync {
         private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
         private static readonly TimeSpan ReceiveTimeout = TimeSpan.FromSeconds(30);
 
-        private static Pubnub pubnub;
-        private static Pubnub server;
+        private Pubnub pubnub;
+        private Pubnub server;
 
         [SetUp]
         public void SetUp() {
@@ -1104,7 +1104,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.DataSync {
         }
 
         /// <summary>Clears the fixed objects, registers their removal for the teardown, and gives the sample client its token.</summary>
-        private static async Task ArrangeAsync() {
+        private async Task ArrangeAsync() {
             var token = await DataSyncEntitiesSupport.ArrangeAsync(server);
             pubnub.SetAuthToken(token);
         }

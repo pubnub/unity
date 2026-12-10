@@ -15,13 +15,13 @@ namespace PubnubApi.Unity.DocsSnippets.Live.ChannelGroup {
     /// <summary>
     /// Live tests of the channel group docs samples (ChannelGroup/ChannelGroupsSample.cs). The text between
     /// a start marker and its end marker is the published sample. The arrangement is above it and the assertions below it.
-    /// The static pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples that use the
+    /// The pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples that use the
     /// shared client send their requests with the live keys.
     /// </summary>
     public class ChannelGroupsDocsTests : DocsSnippetTest {
         private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
 
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
         [SetUp]
         public void SetUp() {

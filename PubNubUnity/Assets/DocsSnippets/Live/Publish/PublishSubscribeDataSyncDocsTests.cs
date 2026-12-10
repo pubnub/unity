@@ -15,7 +15,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
     /// class and group, messaging-datasync. The arrangement creates the product entity and the teardown removes it.
     /// </summary>
     public class PublishSubscribeDataSyncDocsTests : DocsSnippetTest {
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
         [SetUp]
         public void SetUp() {

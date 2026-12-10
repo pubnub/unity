@@ -25,7 +25,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.ChannelGroup {
                 var host = SampleHost.Create("add_to_group test").WithKeys(Role.Open, "docs-snippets-add-to-group");
 
                 // The sample's Start runs on the next frame, so the manager is set before the first frame.
-                var sample = host.AddSample<AddChannelsToGroupExample>();
+                host.AddSample<AddChannelsToGroupExample>();
 
                 await Wait.Eventually(
                     () => Task.FromResult(Log.Contains("Successfully added channels to group " + Resources.Cg1)),

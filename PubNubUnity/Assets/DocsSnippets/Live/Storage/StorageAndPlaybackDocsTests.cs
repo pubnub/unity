@@ -17,7 +17,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Storage {
     /// <summary>
     /// Live tests of the message persistence docs samples (Storage/StorageAndPlaybackSample.cs). The text
     /// between a start marker and its end marker is the published sample. The arrangement is above it and the assertions
-    /// below it. The static pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples
+    /// below it. The pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples
     /// that use the shared client send their requests with the live keys.
     /// The samples read fixed channels and fixed timetokens from 2017 to 2019. The tests store their own messages on the
     /// channels the samples read, and the delete samples remove only the messages a test stored, because the sample
@@ -26,7 +26,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Storage {
     public class StorageAndPlaybackDocsTests : DocsSnippetTest {
         private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
 
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
         [SetUp]
         public void SetUp() {

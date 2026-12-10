@@ -10,14 +10,14 @@ using Debug = UnityEngine.Debug;
 namespace PubnubApi.Unity.DocsSnippets.Live.Push {
     /// <summary>
     /// Live tests of the push docs samples (Push/PushSample.cs). The text between a start marker and its end
-    /// marker is the published sample. The arrangement is above it and the assertions below it. The static pubnub field is the
+    /// marker is the published sample. The arrangement is above it and the assertions below it. The pubnub field is the
     /// recording client of the open keyset, assigned in SetUp, so the samples that use the shared client send their requests
     /// with the live keys. The samples print each result with Debug.Log, so the tests read the console for the results.
     /// </summary>
     public class PushDocsTests : DocsSnippetTest {
         private static readonly TimeSpan EntryTimeout = TimeSpan.FromSeconds(30);
 
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
         [SetUp]
         public void SetUp() {

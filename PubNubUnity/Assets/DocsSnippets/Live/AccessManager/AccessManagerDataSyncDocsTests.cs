@@ -22,7 +22,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.AccessManager {
     public class AccessManagerDataSyncDocsTests : DocsSnippetTest {
         private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
 
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
         [SetUp]
         public void SetUp() {

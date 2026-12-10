@@ -34,7 +34,7 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
             var limit = timeout ?? DefaultTimeout;
             var pause = interval ?? DefaultInterval;
             var clock = Stopwatch.StartNew();
-            string lastDetail = "no try completed";
+            string lastDetail;
 
             while (true) {
                 try {

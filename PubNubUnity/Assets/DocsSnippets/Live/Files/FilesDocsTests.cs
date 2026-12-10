@@ -17,7 +17,7 @@ using UnityEngine.TestTools;
 namespace PubnubApi.Unity.DocsSnippets.Live.Files {
     /// <summary>
     /// Live tests of the files docs samples (Files/FilesSample.cs). The text between a start marker and its
-    /// end marker is the published sample. The arrangement is above it and the assertions below it. The static pubnub
+    /// end marker is the published sample. The arrangement is above it and the assertions below it. The pubnub
     /// field is the recording client of the open keyset, assigned in SetUp, so the samples send their requests with the
     /// live keys.
     /// The samples use a file id that the server never issues, so each of them is pinned to the answer its reader gets,
@@ -29,7 +29,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Files {
         /// <summary>The file id the samples use. The server issues random ids, so no upload of the tests gets this one.</summary>
         private const string SampleFileId = "d9515cb7-48a7-41a4-9284-f4bf331bc770";
 
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
         [SetUp]
         public void SetUp() {

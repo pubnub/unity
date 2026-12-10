@@ -471,11 +471,12 @@ public static class DocsCheck
     private static int SkipString(string text, int open)
     {
         var quote = text[open];
-        for (var i = open + 1; i < text.Length; i++)
+        var i = open + 1;
+        while (i < text.Length)
         {
             if (text[i] == '\\')
             {
-                i++;
+                i += 2;
                 continue;
             }
 
@@ -483,6 +484,8 @@ public static class DocsCheck
             {
                 return i;
             }
+
+            i++;
         }
 
         throw new FormatException("a string literal in an EmbeddedCode tag is not closed");

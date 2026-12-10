@@ -426,107 +426,118 @@ public static class SnippetExtractor
     {
         var builder = new StringBuilder(js.Length + 16);
         var inClass = false;
-        for (var i = 0; i < js.Length; i++)
+        var i = 0;
+        while (i < js.Length)
         {
-            var c = js[i];
-            if (c == '\\')
-            {
-                if (i + 1 >= js.Length)
-                {
-                    throw new ArgumentException("pattern ends with a backslash: " + js);
-                }
-
-                var escaped = js[++i];
-                switch (escaped)
-                {
-                    case 's':
-                        builder.Append(inClass ? JsWhitespaceBody : "[" + JsWhitespaceBody + "]");
-                        break;
-                    case 'S':
-                        builder.Append(NegatedClass('S', inClass, "[^" + JsWhitespaceBody + "]"));
-                        break;
-                    case 'd':
-                        builder.Append(inClass ? "0-9" : "[0-9]");
-                        break;
-                    case 'D':
-                        builder.Append(NegatedClass('D', inClass, "[^0-9]"));
-                        break;
-                    case 'w':
-                        builder.Append(inClass ? WordClassBody : "[" + WordClassBody + "]");
-                        break;
-                    case 'W':
-                        builder.Append(NegatedClass('W', inClass, "[^" + WordClassBody + "]"));
-                        break;
-                    case 'b':
-                        builder.Append(inClass ? "\\b" : WordBoundary);
-                        break;
-                    case 'B':
-                        builder.Append(NegatedClass('B', inClass, NotWordBoundary));
-                        break;
-                    case 'p':
-                    case 'P':
-                        // Without the u flag JavaScript reads \p as the letter p.
-                        builder.Append(escaped);
-                        break;
-                    default:
-                        builder.Append('\\').Append(escaped);
-                        break;
-                }
-
-                continue;
-            }
-
-            if (inClass)
-            {
-                if (c == ']')
-                {
-                    inClass = false;
-                }
-                else if (c == '[')
-                {
-                    builder.Append("\\[");
-                    continue;
-                }
-
-                builder.Append(c);
-                continue;
-            }
-
-            switch (c)
-            {
-                case '[':
-                    if (i + 1 < js.Length && js[i + 1] == ']')
-                    {
-                        // [] matches nothing in JavaScript.
-                        builder.Append("(?!)");
-                        i++;
-                    }
-                    else if (i + 2 < js.Length && js[i + 1] == '^' && js[i + 2] == ']')
-                    {
-                        // [^] matches any character in JavaScript.
-                        builder.Append("[\\s\\S]");
-                        i += 2;
-                    }
-                    else
-                    {
-                        inClass = true;
-                        builder.Append('[');
-                    }
-
-                    break;
-                case '.':
-                    builder.Append("[^\\n\\r\\u2028\\u2029]");
-                    break;
-                case '$':
-                    builder.Append("\\z");
-                    break;
-                default:
-                    builder.Append(c);
-                    break;
-            }
+            TranslateAt(js, ref i, builder, ref inClass);
+            i++;
         }
 
         return builder.ToString();
+    }
+
+    /// <summary>
+    /// Translates the one character of the pattern at <paramref name="i"/>. An escape or a bracket expression that spans
+    /// more than one character moves <paramref name="i"/> to its last character, and the caller steps past it.
+    /// </summary>
+    private static void TranslateAt(string js, ref int i, StringBuilder builder, ref bool inClass)
+    {
+        var c = js[i];
+        if (c == '\\')
+        {
+            if (i + 1 >= js.Length)
+            {
+                throw new ArgumentException("pattern ends with a backslash: " + js);
+            }
+
+            var escaped = js[++i];
+            switch (escaped)
+            {
+                case 's':
+                    builder.Append(inClass ? JsWhitespaceBody : "[" + JsWhitespaceBody + "]");
+                    break;
+                case 'S':
+                    builder.Append(NegatedClass('S', inClass, "[^" + JsWhitespaceBody + "]"));
+                    break;
+                case 'd':
+                    builder.Append(inClass ? "0-9" : "[0-9]");
+                    break;
+                case 'D':
+                    builder.Append(NegatedClass('D', inClass, "[^0-9]"));
+                    break;
+                case 'w':
+                    builder.Append(inClass ? WordClassBody : "[" + WordClassBody + "]");
+                    break;
+                case 'W':
+                    builder.Append(NegatedClass('W', inClass, "[^" + WordClassBody + "]"));
+                    break;
+                case 'b':
+                    builder.Append(inClass ? "\\b" : WordBoundary);
+                    break;
+                case 'B':
+                    builder.Append(NegatedClass('B', inClass, NotWordBoundary));
+                    break;
+                case 'p':
+                case 'P':
+                    // Without the u flag JavaScript reads \p as the letter p.
+                    builder.Append(escaped);
+                    break;
+                default:
+                    builder.Append('\\').Append(escaped);
+                    break;
+            }
+
+                return;
+        }
+
+        if (inClass)
+        {
+            if (c == ']')
+            {
+                inClass = false;
+            }
+            else if (c == '[')
+            {
+                builder.Append("\\[");
+                    return;
+            }
+
+            builder.Append(c);
+                return;
+        }
+
+        switch (c)
+        {
+            case '[':
+                if (i + 1 < js.Length && js[i + 1] == ']')
+                {
+                    // [] matches nothing in JavaScript.
+                    builder.Append("(?!)");
+                    i++;
+                }
+                else if (i + 2 < js.Length && js[i + 1] == '^' && js[i + 2] == ']')
+                {
+                    // [^] matches any character in JavaScript.
+                    builder.Append("[\\s\\S]");
+                    i += 2;
+                }
+                else
+                {
+                    inClass = true;
+                    builder.Append('[');
+                }
+
+                break;
+            case '.':
+                builder.Append("[^\\n\\r\\u2028\\u2029]");
+                break;
+            case '$':
+                builder.Append("\\z");
+                break;
+            default:
+                builder.Append(c);
+                break;
+        }
     }
 
     private static string NegatedClass(char escaped, bool inClass, string outsideClass)

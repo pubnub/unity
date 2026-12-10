@@ -25,8 +25,8 @@ namespace PubnubApi.Unity.DocsSnippets.Live.DataSync {
     public class DataSyncObjectsDocsTests : DocsSnippetTest {
         private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
 
-        private static Pubnub pubnub;
-        private static Pubnub server;
+        private Pubnub pubnub;
+        private Pubnub server;
 
         [SetUp]
         public void SetUp() {

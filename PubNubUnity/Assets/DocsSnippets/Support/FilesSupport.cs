@@ -10,9 +10,9 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
     /// Uploads, listings, deletes and file watches shared by the files docs tests. The samples use a file id the server
     /// never issues, so each test that reads a file uploads its own fixture and works with that id as well.
     /// </summary>
-    public static class FilesSupport {
+    internal static class FilesSupport {
         /// <summary>The name of the files the tests upload, the name the samples use.</summary>
-        public const string SampleFileName = "cat_picture.jpg";
+        internal const string SampleFileName = "cat_picture.jpg";
 
         /// <summary>The bytes of every file the tests upload or place.</summary>
         public static readonly byte[] FixtureBytes = System.Text.Encoding.UTF8.GetBytes("docs snippets file fixture\n");

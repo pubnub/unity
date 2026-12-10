@@ -15,7 +15,7 @@ using UnityEngine.TestTools;
 namespace PubnubApi.Unity.DocsSnippets.Live.Misc {
     /// <summary>
     /// Live tests of the miscellaneous docs samples (Misc/MiscSample.cs). The text between a start marker and
-    /// its end marker is the published sample. The arrangement is above it and the assertions below it. The static pubnub field
+    /// its end marker is the published sample. The arrangement is above it and the assertions below it. The pubnub field
     /// is the recording client of the open keyset, assigned in SetUp. The file samples read and write files in the working
     /// folder, so the tests create the files they read and delete every file they create.
     /// </summary>
@@ -28,7 +28,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Misc {
         private const string CatPicOriginal = "cat_pic_original.jpg";
         private const string RoundTripCatPicture = "round_trip_cat_pic.jpg";
 
-        private static Pubnub pubnub;
+        private Pubnub pubnub;
 
         [SetUp]
         public void SetUp() {
