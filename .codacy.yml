@@ -5,5 +5,5 @@ exclude_paths:
   - '**/PlayModeTests/**' 
   - '**/ThirdParty/**'
   - '**/Crypto/MD5.*'
-  - '**/DocsSnippets/Samples/**'
+  - 'PubNubUnity/Assets/DocsSnippets/**'
   
