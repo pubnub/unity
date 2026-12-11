@@ -128,7 +128,9 @@ the play mode test run of `run-tests.yml`, which does not define it. Only `run`,
 The docs samples compile only with `PUBNUB_DOCS_SNIPPETS`, so a plain Unity run leaves them out. `compile` restores their
 compile check without running any test and without keys. It writes the same `csc.rsp` as the live commands, starts the
 editor in batch mode with `-batchmode -nographics -quit`, and writes the log to `out/compile-<time>.log`. It fails when the
-log has a compile error (`error CS` lines) or when the editor exits with an error. It removes `csc.rsp` on exit.
+log has a compile error (`error CS` lines) or when the editor exits with an error. It also checks that the editor rebuilt
+`Library/ScriptAssemblies/PubNub.DocsSnippets.Tests.dll` in this run, and fails when that file is missing or was written
+before the command started. It prints the size and the time of the file on success. It removes `csc.rsp` on exit.
 
 The required `Tests` workflow (`run-tests.yml`) runs `compile` after its integration tests. The live workflow runs the docs
 tests themselves, in its own jobs.

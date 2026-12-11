@@ -343,12 +343,53 @@ cmd_warm_up() {
     exit 0
 }
 
+# The docs snippet assembly that compile must rebuild. The name is the asmdef name in Assets/DocsSnippets.
+DOCS_SNIPPETS_DLL="$UNITY_PROJECT/Library/ScriptAssemblies/PubNub.DocsSnippets.Tests.dll"
+
+# Prints the modification time of a path as seconds since the epoch. Tries GNU stat (Linux), then BSD stat (macOS).
+path_mtime() {
+    local mtime
+    mtime="$(stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null || true)"
+    case "$mtime" in
+        ''|*[!0-9]*) return 1 ;;
+    esac
+    echo "$mtime"
+}
+
+# Prints the size of a path in bytes. Tries GNU stat (Linux), then BSD stat (macOS).
+path_size() {
+    stat -c %s "$1" 2>/dev/null || stat -f %z "$1" 2>/dev/null
+}
+
+# Prints an epoch time as a local date and time. Tries BSD date (macOS), then GNU date (Linux).
+format_time() {
+    date -r "$1" "+%Y-%m-%d %H:%M:%S" 2>/dev/null || date -d "@$1" "+%Y-%m-%d %H:%M:%S"
+}
+
+# Fails unless the docs snippet assembly exists and was written at or after the start of this run. The start is an epoch
+# time taken before the editor launches. A compile that rebuilds nothing leaves an older file, or no file at all.
+check_assembly_rebuilt() {
+    local started="$1" mtime
+    if [ ! -f "$DOCS_SNIPPETS_DLL" ]; then
+        echo "the docs snippet assembly was not compiled in this run" >&2
+        echo "compile: Library/ScriptAssemblies/PubNub.DocsSnippets.Tests.dll does not exist" >&2
+        return 1
+    fi
+    mtime="$(path_mtime "$DOCS_SNIPPETS_DLL" || true)"
+    if [ -z "$mtime" ] || [ "$mtime" -lt "$started" ]; then
+        echo "the docs snippet assembly was not compiled in this run" >&2
+        echo "compile: Library/ScriptAssemblies/PubNub.DocsSnippets.Tests.dll was not written by this run" >&2
+        return 1
+    fi
+    echo "compile: docs snippet assembly $(path_size "$DOCS_SNIPPETS_DLL") bytes, written $(format_time "$mtime")"
+}
+
 # Compiles the project in the editor, with the docs sample define, and runs no tests. It needs no keys. The samples
 # compile only with PUBNUB_DOCS_SNIPPETS, which only the live commands define, so the required Tests workflow runs this
-# to keep the samples compiling. It fails on a compile error in the log, or when the editor exits with an error. The log
-# goes to out/.
+# to keep the samples compiling. It fails on a compile error in the log, or when the editor exits with an error. It also
+# fails unless the docs snippet assembly was rebuilt in this run. The log goes to out/.
 cmd_compile() {
-    local stamp log unity_status
+    local stamp log unity_status compile_started
     local -a args
     [ -x "$UNITY_EDITOR_PATH" ] || { echo "no Unity editor at $UNITY_EDITOR_PATH" >&2; exit 1; }
     check_editor_version
@@ -368,6 +409,7 @@ cmd_compile() {
         args+=(-username "$UNITY_LICENSE_USERNAME" -password "$UNITY_LICENSE_PASSWORD" -serial "$UNITY_LICENSE_SERIAL")
     fi
 
+    compile_started="$(date +%s)"
     echo "compile: starting the editor in batch mode"
     set +e
     "$UNITY_EDITOR_PATH" "${args[@]}"
@@ -385,6 +427,9 @@ cmd_compile() {
     fi
     if [ "$unity_status" -ne 0 ]; then
         echo "compile: the editor exited with code $unity_status, see $log" >&2
+        exit 1
+    fi
+    if ! check_assembly_rebuilt "$compile_started"; then
         exit 1
     fi
     echo "compile: no compile errors"
