@@ -1,0 +1,115 @@
+{
+  "groups": [
+    {
+      "name": "channel-groups",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.ChannelGroupsDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.ChannelGroup.AddChannelsToGroupExampleDocsTests"
+      ]
+    },
+    {
+      "name": "app-context",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Entities.EntitiesDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Entities.GetAllUuidMetadataExampleDocsTests"
+      ]
+    },
+    {
+      "name": "history-files",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Storage.StorageAndPlaybackDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Storage.FetchLastMessageExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.MessageActions.MessageActionsDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.MessageActions.AddMessageActionExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Files.FilesDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Files.SendFileExampleDocsTests"
+      ]
+    },
+    {
+      "name": "push-misc",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Push.PushDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Push.AddPushNotificationsExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Misc.PubnubCleanupExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests"
+      ]
+    },
+    {
+      "name": "messaging",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Presence.PresenceDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Presence.HereNowExampleDocsTests"
+      ]
+    },
+    {
+      "name": "messaging-datasync",
+      "roles": [
+        "open",
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.Publish.PublishSubscribeDataSyncDocsTests"
+      ]
+    },
+    {
+      "name": "access-manager",
+      "roles": [
+        "open",
+        "pam",
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDataSyncDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.AccessManager.GrantTokenExampleDocsTests"
+      ]
+    },
+    {
+      "name": "datasync-objects",
+      "roles": [
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncObjectsDocsTests"
+      ]
+    },
+    {
+      "name": "datasync-entities",
+      "roles": [
+        "datasync"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.DataSync.DataSyncEntitiesDocsTests"
+      ]
+    },
+    {
+      "name": "getting-started-config",
+      "roles": [
+        "open"
+      ],
+      "classes": [
+        "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.GettingStarted.GettingStartedExampleDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
+        "PubnubApi.Unity.DocsSnippets.Live.Configuration.PubnubConfigurationExampleDocsTests"
+      ]
+    }
+  ]
+}

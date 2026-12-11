@@ -23,9 +23,10 @@ PubNubUnity/                    Unity project; open this folder in the Unity Edi
     Tests/                      Unity Test Framework play-mode tests (live keys)
     Samples/, Samples~/         Demo config asset; the UPM sample (PubNubManagerSample)
   Assets/Example/, Scenes/      Demo scene and scripts
-  Assets/Snippets/              Documentation snippets (`// snippet.<name>` ... `// snippet.end`)
+  Assets/DocsSnippets/          Live tests of the docs samples, their whole-file samples and support code
   Assets/Tooling/Editor/        "Assets > Export PubNub Package" (.unitypackage export)
-.github/workflows/              CI: play-mode tests on a macOS runner, release automation
+.github/workflows/              CI: play-mode tests on a macOS runner, docs snippet live runs, release automation
+Tools/DocsSnippets/             Offline docs snippet checks and the script that runs the live tests (see its README)
 ```
 
 ## How the Unity layer differs from the C# SDK
@@ -70,7 +71,7 @@ The C# library rule "every await uses `.ConfigureAwait(false)`" only partly appl
 - **`UnityWebGLHttpClientService.cs`** implements `IHttpClientService` over `UnityWebRequest` for WebGL, so it must implement any new interface members.
 - **`ExecAsyncOperations.cs` and `SubscribeOperation.cs`** hold `Execute(Action<T, PNStatus>)` and `List<string>` overload extensions. Add matching ones for new C# operations where they fit.
 - **`PubnubUnityUtils.NewUnityPubnub()`** creates instances with the Unity transport (the Unity 6.5+ HTTP/2 handler, or WebGL), the Unity JSON adapter and logger. Unity code should use it, or `PNManagerBehaviour`, instead of `new Pubnub(...)`.
-- **`Assets/Snippets/`** mirrors the C# SDK's `src/PubnubApi.Snippets/` for the Unity docs.
+- **`Assets/DocsSnippets/`** holds the docs samples as live tests. See "Docs snippets" below.
 
 ## Working rules
 
@@ -86,6 +87,7 @@ The C# library rule "every await uses `.ConfigureAwait(false)`" only partly appl
   - runtime: `PubNubAPI.asmdef`
   - editor only: `PubNubAPIEditor.asmdef`
   - tests: `Tests.asmdef`, which references the DLL by file name; never rename `PubnubApiUnity.dll`
+  - docs snippet live tests: `DocsSnippets/PubNub.DocsSnippets.Tests.asmdef`, compiled only with the `PUBNUB_DOCS_SNIPPETS` define
 - **C# language and Unity APIs:**
   - Package code uses C# 9 syntax (target-typed `new()`, `is not null`); don't use anything newer.
   - Guard newer Unity APIs with version defines, as `PubnubUnityUtils` does with `#if UNITY_6000_5_OR_NEWER`.
@@ -94,6 +96,24 @@ The C# library rule "every await uses `.ConfigureAwait(false)`" only partly appl
 - **Leave versions and changelogs to the release bot:** `package.json`, `VERSION`, `.pubnub.yml`, the `README.md` download link and `UnityPNSDKSource.cs`. Suggest the changelog line for the PR instead; for DLL updates it is usually "Updated the base C# SDK to latest version - X.Y.Z."
 - **Protect secrets:** no real keys in assets, scenes, snippets or tests.
 - **Don't modify** `Library/`, `Temp/`, `Logs/`, `UserSettings/` or `ProjectSettings/` unless asked. Unity rewrites them, and local changes there are usually noise.
+
+## Docs snippets
+
+The PubNub docs embed code samples from this repository by URL, so a sample that drifts from its published text breaks the docs. Each embedded sample runs as a live play-mode test against the real service, exactly as published. The tests are in `PubNubUnity/Assets/DocsSnippets/`. `Tools/DocsSnippets/repoint.json` maps each region of the old `PubNubUnity/Assets/Snippets` files to its new location.
+
+- **Layout:**
+  - `Live/<Area>/`: the test classes. A marked region (`// snippet.<id>` to `// snippet.end`) is the text the docs embed, byte for byte. Its assertions sit after the end marker.
+  - `Samples/<Area>/`: whole-file copies of published samples. Each stays byte-identical to the file the docs embed, so never edit one to fit a test.
+  - `Support/`: helpers shared by the tests. `Support/Resources.cs` lists every fixed channel, group and user name, and `Maintenance/Janitor.cs` cleans exactly those names.
+  - `Maintenance/`: the janitor, which runs before and after each live run.
+- **Markers:** `// snippet.hide` to `// snippet.show` hides at most three lines. Use it only when a client or `SampleHost` can't pass the keys. Never change the visible text of a region to make a test pass.
+- **Tooling:** `Tools/DocsSnippets/` holds the offline checks (`build`, `offline`, `manifest`, `docs-check`) and the live commands (`run`, `janitor`). Its README describes each one and the lint rules.
+- **CI:** `.github/workflows/docs-snippets-live.yml` runs the offline job, then one live job per group. The required Tests workflow (`.github/workflows/run-tests.yml`) compiles the docs snippet assembly with `docs-snippets.sh compile`, and the live workflow runs it.
+- **Adding a docs sample:**
+  1. Write the region in a live test class under `Live/<Area>/`, with its assertions after `// snippet.end`. A whole-file sample goes in `Samples/<Area>/` as a plain copy.
+  2. If the region replaces an old id, add its entry to `Tools/DocsSnippets/repoint.json`.
+  3. Run `Tools/DocsSnippets/docs-snippets.sh manifest` to regenerate `coverage.json`.
+  4. Run `Tools/DocsSnippets/docs-snippets.sh offline`. It must pass with no lint warnings.
 
 ## Known quirks
 
@@ -106,7 +126,7 @@ The C# library rule "every await uses `.ConfigureAwait(false)`" only partly appl
 ## Where to find more
 
 - **Area rules** (Cursor attaches them by glob; other agents should read them before editing the matching files):
-  - `.cursor/rules/unity-threading.mdc`: listener, Dispatcher and async code in `Runtime/`, snippets and samples
+  - `.cursor/rules/unity-threading.mdc`: listener, Dispatcher and async code in `Runtime/`, `DocsSnippets/` and samples
   - `.cursor/rules/pnconfig-asset.mdc`: `PNConfigAsset`, its inspector, and `PubnubUnityUtils`
 - **Skill:** `.claude/skills/update-csharp-sdk/` (loaded by both Claude Code and Cursor) imports a new C# SDK build and ports the matching Unity-layer changes.
 - **PubNub MCP server** (`https://mcp.pubnub.com`): configured in `.cursor/mcp.json` and `.mcp.json`.

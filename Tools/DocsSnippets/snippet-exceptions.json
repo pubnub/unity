@@ -1,0 +1,81 @@
+{
+  "exceptions": [
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/ChannelGroup/AddChannelsToGroupExample.cs",
+      "ids": [
+        "add_to_group"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region sits in the sample's Start method, which the AddChannelsToGroupExampleDocsTests class runs."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Entities/GetAllUuidMetadataExample.cs",
+      "ids": [
+        "get_all_uuid_metadata_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region covers the file, and the GetAllUuidMetadataExampleDocsTests class runs the sample on a GameObject."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Storage/FetchLastMessageExample.cs",
+      "ids": [
+        "fetch_history_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the MonoBehaviour's Start method, which the FetchLastMessageExampleDocsTests class runs."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/MessageActions/AddMessageActionExample.cs",
+      "ids": [
+        "add_message_action_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the MonoBehaviour's Start method, which the AddMessageActionExampleDocsTests class runs."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Files/SendFileExample.cs",
+      "ids": [
+        "send_file_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the MonoBehaviour's Start method, which the SendFileExampleDocsTests class runs."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Push/AddPushNotificationsExample.cs",
+      "ids": [
+        "add_device_to_channel_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the sample's Start method, which the AddPushNotificationsExampleDocsTests class runs."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Misc/PubnubCleanupExample.cs",
+      "ids": [
+        "cleanup_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the sample's OnApplicationQuit method, which the PubnubCleanupExampleDocsTests class calls through reflection."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Presence/HereNowExample.cs",
+      "ids": [
+        "here_now_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the whole file, which the HereNowExampleDocsTests class runs through a PNManagerBehaviour."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/AccessManager/GrantTokenExample.cs",
+      "ids": [
+        "grant_token_example"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region covers the file, and the GrantTokenExampleDocsTests class runs the sample on a GameObject with a PNManagerBehaviour that holds the Access Manager keyset and its secret key."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/GettingStarted/GettingStartedExample.cs",
+      "ids": [
+        "getting_started_full"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the whole file, which the GettingStartedExampleDocsTests class runs on a GameObject with a config asset that holds the keys."
+    },
+    {
+      "path": "PubNubUnity/Assets/DocsSnippets/Samples/Configuration/PubnubConfigurationExample.cs",
+      "ids": [
+        "configuration_basic_usage"
+      ],
+      "reason": "Whole-file copy of the published sample. Its region is the whole file, which the PubnubConfigurationExampleDocsTests class runs on a GameObject with a config asset that holds the keys."
+    }
+  ]
+}
