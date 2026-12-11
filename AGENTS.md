@@ -108,7 +108,7 @@ The PubNub docs embed code samples from this repository by URL, so a sample that
   - `Maintenance/`: the janitor, which runs before and after each live run.
 - **Markers:** `// snippet.hide` to `// snippet.show` hides at most three lines. Use it only when a client or `SampleHost` can't pass the keys. Never change the visible text of a region to make a test pass.
 - **Tooling:** `Tools/DocsSnippets/` holds the offline checks (`build`, `offline`, `manifest`, `docs-check`) and the live commands (`run`, `janitor`). Its README describes each one and the lint rules.
-- **CI:** `.github/workflows/docs-snippets-live.yml` runs the offline job, then one live job per group.
+- **CI:** `.github/workflows/docs-snippets-live.yml` runs the offline job, then one live job per group. The required Tests workflow (`.github/workflows/run-tests.yml`) compiles the docs snippet assembly with `docs-snippets.sh compile`, and the live workflow runs it.
 - **Adding a docs sample:**
   1. Write the region in a live test class under `Live/<Area>/`, with its assertions after `// snippet.end`. A whole-file sample goes in `Samples/<Area>/` as a plain copy.
   2. If the region replaces an old id, add its entry to `Tools/DocsSnippets/repoint.json`.

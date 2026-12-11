@@ -10,8 +10,12 @@ PubNub assembly. It sits outside `PubNubUnity/`, so Unity never compiles it.
 
 ## Prerequisites
 
-- The .NET SDK 10.0. `docs-snippets.sh` uses `$DOTNET` when it is set, then `$HOME/.dotnet/dotnet` when that file exists,
-  then `dotnet` from `PATH`.
+- The .NET SDK 10.0. `docs-snippets.sh` runs `dotnet` from `PATH`. Set `DOTNET` to the path of another install to use that
+  one instead. Only when no `dotnet` is on `PATH` does the script fall back to `$HOME/.dotnet/dotnet`. A `dotnet` that has no
+  10.0 runtime fails the test run, so point `DOTNET` at a 10.0 install in that case.
+- Platforms: the commands run on macOS and Linux. The live commands need macOS, because they read the editor version from the
+  `Info.plist` of the editor app. Windows is not verified. Git Bash or WSL may run the offline commands, started with `bash`,
+  since the script file is not executable on a Windows checkout. No run has been made there.
 - A git checkout of the docs repository for `docs-check`, and of this repository for `goldens`.
 - For the live commands: Unity 2021.3.8f1 (the version committed in `PubNubUnity/ProjectSettings/ProjectVersion.txt`), a Unity
   license that activates in batch mode, and the keys (see Live tests). By default the script runs the editor from
@@ -34,6 +38,7 @@ Run everything from the repository root or from this folder.
 | `docs-snippets.sh run <group>` | Runs the live tests of a group from `groups.json` in the editor | Open role |
 | `docs-snippets.sh run --filter <names>` | Runs the named tests (a `;`-separated list of class or test names, or a regular expression) | Per test |
 | `docs-snippets.sh warm-up` | Starts the editor once in batch mode without tests, to import the project before the tests. A failure is a warning | License |
+| `docs-snippets.sh compile` | Compiles the project with `PUBNUB_DOCS_SNIPPETS`, runs no tests, and fails on a compile error. See [Compile check](#compile-check) | License |
 | `docs-snippets.sh janitor` | Runs the janitor (the tests in the `Janitor` category) | Open role |
 | `docs-snippets.sh return-license` | Returns the license seat, when the license variables are set. A failure is a warning | License |
 | `docs-snippets.sh redact` | Replaces the keys and license values in the files of `out/` | No |
@@ -103,7 +108,12 @@ The live tests share these helpers in `PubNubUnity/Assets/DocsSnippets/Support/`
   `goldens.json`. The build copies all three to the output folder.
 - `groups.json`, `coverage.json`, `repoint.json`, `snippet-exceptions.json`: data files. `coverage.json` is generated
   by `manifest`. The others are written by hand.
-- `docs-snippets.sh`: the offline commands, and the `run` and `janitor` commands that start the editor.
+- `docs-snippets.sh`: the offline commands, and the `run`, `janitor`, `warm-up`, `compile` and `return-license` commands
+  that start the editor.
+
+The root `.gitattributes` checks out both this folder and `PubNubUnity/Assets/DocsSnippets/` with LF line endings. The docs
+fetch these files raw from GitHub, and the offline checks compare their bytes with the goldens, so a CRLF copy fails them.
+Keep the rule for any new text file in these trees.
 
 The tests read the Unity folders as text. `PubNubUnity/Assets/DocsSnippets/Live` and `.../Samples` hold the marked
 tests and whole-file samples, and `.../Support/Resources.cs` holds the fixed names. A missing folder counts as empty, so
@@ -111,7 +121,17 @@ the offline tests pass before those folders exist.
 
 The live tests are compiled by Unity, not by this project. They are in the assembly `PubNub.DocsSnippets.Tests`, which
 has the define constraints `UNITY_INCLUDE_TESTS` and `PUBNUB_DOCS_SNIPPETS`. The second one keeps the live tests out of
-the test run of `run-tests.yml`, because only `run` and `janitor` define it.
+the play mode test run of `run-tests.yml`, which does not define it. Only `run`, `janitor` and `compile` define it.
+
+## Compile check
+
+The docs samples compile only with `PUBNUB_DOCS_SNIPPETS`, so a plain Unity run leaves them out. `compile` restores their
+compile check without running any test and without keys. It writes the same `csc.rsp` as the live commands, starts the
+editor in batch mode with `-batchmode -nographics -quit`, and writes the log to `out/compile-<time>.log`. It fails when the
+log has a compile error (`error CS` lines) or when the editor exits with an error. It removes `csc.rsp` on exit.
+
+The required `Tests` workflow (`run-tests.yml`) runs `compile` after its integration tests. The live workflow runs the docs
+tests themselves, in its own jobs.
 
 Each whole-file sample in `Samples/` is a byte-identical copy of the file that the docs embed. Copy it without edits, so
 the published text and the file stay the same. A whole-file sample has no test method of its own, so
@@ -122,8 +142,8 @@ the published text and the file stay the same. A whole-file sample has no test m
 `.github/workflows/docs-snippets-live.yml` runs on each pull request into `master`, and on demand. Its `workflow_dispatch`
 inputs are `group` (one group of `groups.json`, or `all`) and `strict` (off by default).
 
-- `offline` runs on Ubuntu. It builds the project and runs the offline tests (with `LIVE_EQUIVALENCE_STRICT=1` when
-  `strict` is set). It does not run the docs check, because that needs a checkout of the docs repository. Run
+- `offline` runs on the `organization/Default` runner group, with .NET 10 installed by `actions/setup-dotnet`. It builds the
+  project and runs the offline tests (with `LIVE_EQUIVALENCE_STRICT=1` when `strict` is set). It does not run the docs check, because that needs a checkout of the docs repository. Run
   `docs-snippets.sh docs-check <docs repo> --ref origin/master` locally against one.
 - One `live` job per group runs on the `organization/macos-gh` runner group, one group at a time. Each job runs `warm-up`
   first, then the janitor, then `run <group>`, then the janitor and `return-license` again, also after a failure. A failed
@@ -131,6 +151,10 @@ inputs are `group` (one group of `groups.json`, or `all`) and `strict` (off by d
   `docs-snippets-out-<group>` artifact.
 - Draft pull requests run nothing. Pull requests from forks run the offline job only, because fork code must not see the
   keys.
+
+`.github/workflows/run-tests.yml` (the required `Tests` workflow) compiles the docs sample assembly with `compile`, after
+its integration tests. It runs no docs test and uses no keys. The live workflow runs those tests, so the required workflow
+catches a sample that stops compiling, and the docs tests stay optional.
 
 The live job holds the concurrency group `unity_run`, which `run-tests.yml` also uses. Both jobs use the same runner
 group and the same Unity license seat, and the docs tests use fixed resource names on shared keysets, so no two live jobs
@@ -140,7 +164,7 @@ The live steps read these repository secrets: the keys `SDK_DOCS_UNITY_OPEN_PUBL
 `SDK_DOCS_UNITY_PAM_{PUBLISH,SUBSCRIBE,SECRET}_KEY` and `SDK_DOCS_UNITY_DS_{PUBLISH,SUBSCRIBE,SECRET}_KEY`, and the license
 secrets `UNITYCI_NEW_USER`, `UNITYCI_NEW_PASS` and `UNITYCI_NEW_SERIAL`. Each step gets only the variables it uses.
 
-`PubNubUnity/Assets/csc.rsp` and its `.meta` exist only while `run` or `janitor` works, and `.gitignore` lists both.
+`PubNubUnity/Assets/csc.rsp` and its `.meta` exist only while `run`, `janitor` or `compile` works, and `.gitignore` lists both.
 
 ## Marker rules
 

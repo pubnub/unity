@@ -38,6 +38,27 @@ jobs:
           license-username: ${{ secrets.UNITYCI_NEW_USER }}
           license-password: ${{ secrets.UNITYCI_NEW_PASS }}
           license-serial: ${{ secrets.UNITYCI_NEW_SERIAL }}
+      # Compiles the docs samples, which compile only with the PUBNUB_DOCS_SNIPPETS define. No tests run here, and the
+      # live docs workflow runs them. The editor path and version match the runner, as in the live docs workflow.
+      - name: Compile the docs samples
+        env:
+          UNITY_EDITOR: /Applications/Unity/Unity.app/Contents/MacOS/Unity
+          UNITY_EDITOR_VERSION_OVERRIDE: 2021.2.2f1
+          UNITY_LICENSE_USERNAME: ${{ secrets.UNITYCI_NEW_USER }}
+          UNITY_LICENSE_PASSWORD: ${{ secrets.UNITYCI_NEW_PASS }}
+          UNITY_LICENSE_SERIAL: ${{ secrets.UNITYCI_NEW_SERIAL }}
+        run: Tools/DocsSnippets/docs-snippets.sh compile
+      # Gives the license seat back after the compile, also after a failed compile. A failure only warns.
+      - name: Return the license after the compile
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          UNITY_EDITOR: /Applications/Unity/Unity.app/Contents/MacOS/Unity
+          UNITY_EDITOR_VERSION_OVERRIDE: 2021.2.2f1
+          UNITY_LICENSE_USERNAME: ${{ secrets.UNITYCI_NEW_USER }}
+          UNITY_LICENSE_PASSWORD: ${{ secrets.UNITYCI_NEW_PASS }}
+          UNITY_LICENSE_SERIAL: ${{ secrets.UNITYCI_NEW_SERIAL }}
+        run: Tools/DocsSnippets/docs-snippets.sh return-license
       - name: Cancel workflow runs for commit on error
         if: failure()
         uses: ./.github/.release/actions/actions/utils/fast-jobs-failure

@@ -61,7 +61,8 @@ jobs:
   offline:
     name: Offline checks (build, lint, plan)
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
-    runs-on: ubuntu-latest
+    runs-on:
+      group: organization/Default
     timeout-minutes: 30
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}

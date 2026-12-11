@@ -1,0 +1,7 @@
+# The docs fetch the snippet files raw from GitHub, and the offline checks compare their bytes with the golden
+# copies. A CRLF checkout (for example on Windows with core.autocrlf) would change those bytes and fail the checks,
+# so these two trees always check out with LF line endings.
+#
+# No binary files are in these trees. Add a `binary` line here for any that appear later.
+Tools/DocsSnippets/** text eol=lf
+PubNubUnity/Assets/DocsSnippets/** text eol=lf

@@ -7,9 +7,16 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 PROJECT="$SCRIPT_DIR/PubNub.Unity.DocsSnippets.Offline.csproj"
 LOCK_DIR="/tmp/pubnub-unity-docs-snippets-live.lock"
 
-DOTNET="${DOTNET:-$HOME/.dotnet/dotnet}"
-if [ ! -f "$DOTNET" ]; then
-    DOTNET="dotnet"
+# The dotnet that runs the tooling: the DOTNET variable when it is set, else dotnet from PATH, else the default
+# install location of the .NET install script.
+if [ -z "${DOTNET:-}" ]; then
+    if command -v dotnet > /dev/null 2>&1; then
+        DOTNET=dotnet
+    elif [ -x "$HOME/.dotnet/dotnet" ]; then
+        DOTNET="$HOME/.dotnet/dotnet"
+    else
+        DOTNET=dotnet
+    fi
 fi
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 
@@ -29,6 +36,7 @@ Usage: docs-snippets.sh <command>
                                  Run the live tests of a group from groups.json, or the named tests, in the Unity
                                  editor (batch mode, live keys). One live run at a time on this machine.
   warm-up                        Start the editor once in batch mode to import the project, before the tests (live)
+  compile                        Compile the project with the docs sample define, without running tests or needing keys
   janitor                        Run the janitor tests (live, Janitor category)
   return-license                 Return the Unity license seat (needs the license variables, otherwise does nothing)
   redact                         Replace the keys and license values in the files of out/, for upload
@@ -68,6 +76,17 @@ if not classes:
     sys.exit("group has no test classes: " + group)
 print(";".join(classes))
 '
+
+# Prints a path that the .NET tests can open from an environment variable. Git Bash prints paths such as /c/Users/...,
+# which .NET reads as relative to the current drive, so the path goes through cygpath when that tool exists. Other
+# systems print the path unchanged.
+native_path() {
+    if command -v cygpath > /dev/null 2>&1; then
+        cygpath -m "$1"
+    else
+        printf '%s\n' "$1"
+    fi
+}
 
 # Redacts the values that must never reach a log or an artifact: the keys and the license values from the environment
 # (never printed), and any pub-c-, sub-c- or sec-c- string. Every Python snippet that prints or writes text starts with it.
@@ -324,6 +343,54 @@ cmd_warm_up() {
     exit 0
 }
 
+# Compiles the project in the editor, with the docs sample define, and runs no tests. It needs no keys. The samples
+# compile only with PUBNUB_DOCS_SNIPPETS, which only the live commands define, so the required Tests workflow runs this
+# to keep the samples compiling. It fails on a compile error in the log, or when the editor exits with an error. The log
+# goes to out/.
+cmd_compile() {
+    local stamp log unity_status
+    local -a args
+    [ -x "$UNITY_EDITOR_PATH" ] || { echo "no Unity editor at $UNITY_EDITOR_PATH" >&2; exit 1; }
+    check_editor_version
+    check_license_vars
+    acquire_lock
+    if pgrep -x Unity > /dev/null; then
+        echo "a Unity editor is running, close it before a compile" >&2
+        exit 1
+    fi
+    write_csc_rsp
+
+    mkdir -p "$OUT_DIR"
+    stamp="$(date +%Y%m%d-%H%M%S)"
+    log="$OUT_DIR/compile-$stamp.log"
+    args=(-batchmode -nographics -quit -projectPath "$UNITY_PROJECT" -logFile "$log")
+    if license_set; then
+        args+=(-username "$UNITY_LICENSE_USERNAME" -password "$UNITY_LICENSE_PASSWORD" -serial "$UNITY_LICENSE_SERIAL")
+    fi
+
+    echo "compile: starting the editor in batch mode"
+    set +e
+    "$UNITY_EDITOR_PATH" "${args[@]}"
+    unity_status=$?
+    set -e
+    echo "compile: unity exit code $unity_status, log: $log"
+    if [ ! -f "$log" ]; then
+        echo "compile: no log was written, the compile did not run" >&2
+        exit 1
+    fi
+    if grep -E "error CS[0-9]{4}|Scripts have compiler errors|Compilation failed" "$log" > /dev/null; then
+        grep -E "error CS[0-9]{4}|Scripts have compiler errors|Compilation failed" "$log" | head -n 50 >&2
+        echo "compile: the project has compile errors, see $log" >&2
+        exit 1
+    fi
+    if [ "$unity_status" -ne 0 ]; then
+        echo "compile: the editor exited with code $unity_status, see $log" >&2
+        exit 1
+    fi
+    echo "compile: no compile errors"
+    exit 0
+}
+
 cmd_janitor() {
     acquire_lock
     run_unity janitor "" "Janitor"
@@ -474,7 +541,7 @@ cmd_goldens() {
     git -C "$REPO_ROOT" archive "$ref" PubNubUnity/Assets/Snippets | tar -x -C "$GOLDENS_TMP"
 
     cmd_build
-    export LIVE_GOLDENS_WRITE=1 GOLDENS_PAIRS="$pairs" GOLDENS_SOURCE_ROOT="$GOLDENS_TMP"
+    export LIVE_GOLDENS_WRITE=1 GOLDENS_PAIRS="$(native_path "$pairs")" GOLDENS_SOURCE_ROOT="$(native_path "$GOLDENS_TMP")"
     export GOLDENS_REF="$ref" GOLDENS_COMMIT="$commit"
     run_tests "FullyQualifiedName~PubNub.Unity.DocsSnippets.Generate"
     unset LIVE_GOLDENS_WRITE GOLDENS_PAIRS GOLDENS_SOURCE_ROOT GOLDENS_REF GOLDENS_COMMIT
@@ -529,7 +596,7 @@ cmd_docs_check() {
     fi
 
     cmd_build
-    export DOCS_CHECK_ROOT="$root"
+    export DOCS_CHECK_ROOT="$(native_path "$root")"
     if [ "$report_only" = 1 ]; then
         export DOCS_CHECK_REPORT_ONLY=1
     else
@@ -599,6 +666,9 @@ case "${1:-}" in
         ;;
     warm-up)
         cmd_warm_up
+        ;;
+    compile)
+        cmd_compile
         ;;
     janitor)
         cmd_janitor

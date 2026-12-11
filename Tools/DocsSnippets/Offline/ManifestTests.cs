@@ -32,6 +32,9 @@ public class ManifestTests
         }
 
         var committed = File.Exists(path) ? File.ReadAllText(path) : "";
+        // A CRLF copy differs from the generated LF text in every line, so name the cause instead of "stale".
+        Assert.That(committed.Contains('\r'), Is.False,
+            "coverage.json has CRLF line endings. The docs fetch LF, so check out Tools/DocsSnippets again with the .gitattributes of this repository.");
         Assert.That(StripOneNewline(committed), Is.EqualTo(StripOneNewline(generated)),
             "coverage.json is stale. Run: docs-snippets.sh manifest");
     }
