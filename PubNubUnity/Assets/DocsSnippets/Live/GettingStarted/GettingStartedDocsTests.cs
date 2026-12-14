@@ -16,10 +16,10 @@ using Resources = PubnubApi.Unity.DocsSnippets.Support.Resources;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.GettingStarted {
     /// <summary>
-    /// Live tests of the getting started docs samples (GettingStarted/GettingStartedSample.cs). The text between
-    /// a start marker and its end marker is the published sample. The arrangement is above it and the assertions below it.
-    /// The pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples that use the
-    /// shared client send their requests with the live keys.
+    /// Live tests of the getting started docs samples (GettingStarted/GettingStartedSample.cs). The live tests keep the samples
+    /// that use the Unity layer: the client setup, the listeners and the publish with a callback. The subscription sample is
+    /// compiled only, because the C# SDK docs tests run it against the live service. The pubnub field is the recording client
+    /// of the open keyset, assigned in SetUp, so the samples that use the shared client send their requests with the live keys.
     /// </summary>
     public class GettingStartedDocsTests : DocsSnippetTest {
         private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
@@ -121,14 +121,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.GettingStarted {
             }
         }
 
-        [UnityTest]
-        public IEnumerator CreateSubscription() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private void CreateSubscription() {
                 // snippet.create_subscription
                 // Subscribe to a channel using modern API
                 Channel channel = pubnub.Channel("TestChannel");
@@ -138,14 +131,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.GettingStarted {
                 // Or using the legacy API
                 pubnub.Subscribe<string>().Channels(new[] { "TestChannel" }).Execute();
                 // snippet.end
-
-                var subscribe = await recorder.WaitFor(
-                    PNOperationType.PNSubscribeOperation,
-                    RecordTimeout,
-                    mark,
-                    call => call.Path.Contains("/" + Resources.GettingStartedChannel + "/"));
-                Assertions.RecordedOk(subscribe, "create_subscription subscribe to TestChannel");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         [UnityTest]

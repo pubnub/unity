@@ -3,9 +3,7 @@ using PubnubApi;
 using PubnubApi.Unity;
 
 // snippet.end
-using System;
 using System.Collections;
-using System.Linq;
 using System.Threading.Tasks;
 using NUnit.Framework;
 using PubnubApi.Unity.DocsSnippets.Support;
@@ -13,21 +11,11 @@ using UnityEngine.TestTools;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.ChannelGroup {
     /// <summary>
-    /// Live tests of the channel group docs samples (ChannelGroup/ChannelGroupsSample.cs). The text between
-    /// a start marker and its end marker is the published sample. The arrangement is above it and the assertions below it.
-    /// The pubnub field is the recording client of the open keyset, assigned in SetUp, so the samples that use the
-    /// shared client send their requests with the live keys.
+    /// Live tests of the channel group docs samples (ChannelGroup/ChannelGroupsSample.cs). The live test keeps the Unity client
+    /// setup of the samples. The list, remove and delete samples are compiled only, because the C# SDK docs tests run them
+    /// against the live service.
     /// </summary>
     public class ChannelGroupsDocsTests : DocsSnippetTest {
-        private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
-
-        private Pubnub pubnub;
-
-        [SetUp]
-        public void SetUp() {
-            pubnub = DocsClients.Recording(Role.Open);
-        }
-
         [UnityTest]
         public IEnumerator PubnubInit() {
             yield return RunAsync().AsCoroutine();
@@ -65,39 +53,16 @@ namespace PubnubApi.Unity.DocsSnippets.Live.ChannelGroup {
             }
         }
 
-        [UnityTest]
-        public IEnumerator List() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var reader = DocsClients.Observer(Role.Open);
-                await ChannelGroupSupport.CreateGroupAsync(Resources.Cg1, Resources.Ch1, Resources.Ch2);
-
+        private async Task List(Pubnub pubnub) {
                 // snippet.list
                 PNResult<PNChannelGroupsAllChannelsResult> cgListChResponse = await pubnub.ListChannelsForChannelGroup()
                     .ChannelGroup("cg1")
                     .ExecuteAsync();
                 // snippet.end
-
-                Assertions.NoError(cgListChResponse.Status, "list channel group cg1");
-                Assert.That(cgListChResponse.Result.Channels, Is.EquivalentTo(new[] { Resources.Ch1, Resources.Ch2 }),
-                    "list did not return the channels that were added to cg1");
-                Assert.That(await ChannelGroupSupport.ChannelsOfGroupAsync(reader, Resources.Cg1),
-                    Is.EquivalentTo(new[] { Resources.Ch1, Resources.Ch2 }),
-                    "the channel group cg1 changed while the sample listed it");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator Remove() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var reader = DocsClients.Observer(Role.Open);
-                await ChannelGroupSupport.CreateGroupAsync(Resources.Family, Resources.Son, Resources.Daughter);
-                var mark = recorder.Mark();
-
+        private async Task Remove(Pubnub pubnub) {
                 // snippet.remove
                 PNResult<PNChannelGroupsRemoveChannelResult> rmChFromCgResponse = await pubnub.RemoveChannelsFromChannelGroup()
                     .ChannelGroup("family")
@@ -106,44 +71,16 @@ namespace PubnubApi.Unity.DocsSnippets.Live.ChannelGroup {
                     })
                     .ExecuteAsync();
                 // snippet.end
-
-                var removeCall = await recorder.WaitFor(PNOperationType.PNRemoveChannelsFromGroupOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(removeCall, "remove channel son from family");
-                Assertions.NoError(rmChFromCgResponse.Status, "remove channel son from family");
-                var channels = await Wait.Eventually(
-                    () => ChannelGroupSupport.ChannelsOfGroupAsync(reader, Resources.Family),
-                    listed => !listed.Contains(Resources.Son),
-                    "remove the channel son from family");
-                Assert.That(channels, Is.EquivalentTo(new[] { Resources.Daughter }),
-                    "remove left a channel in family that the sample did not remove, or removed the wrong channel");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator Delete() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var reader = DocsClients.Observer(Role.Open);
-                await ChannelGroupSupport.CreateGroupAsync(Resources.Family, Resources.Son);
-                var mark = recorder.Mark();
-
+        private async Task Delete(Pubnub pubnub) {
                 // snippet.delete
                 PNResult<PNChannelGroupsDeleteGroupResult> delCgResponse = await pubnub.DeleteChannelGroup()
                     .ChannelGroup("family")
                     .ExecuteAsync();
                 // snippet.end
-
-                var deleteCall = await recorder.WaitFor(PNOperationType.PNRemoveGroupOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(deleteCall, "delete channel group family");
-                Assertions.NoError(delCgResponse.Status, "delete channel group family");
-                var channels = await Wait.Eventually(
-                    () => ChannelGroupSupport.ChannelsOfGroupAsync(reader, Resources.Family),
-                    listed => listed.Length == 0,
-                    "delete channel group family");
-                Assert.That(channels, Is.Empty, "the channel group family still lists channels after the delete");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
     }
 }

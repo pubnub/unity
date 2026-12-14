@@ -6,7 +6,6 @@ using PubnubApi.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using NUnit.Framework;
 using PubnubApi.Unity.DocsSnippets.Support;
@@ -15,30 +14,11 @@ using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
     /// <summary>
-    /// Live tests of the App Context docs samples in Entities/EntitiesSample.cs: user and channel metadata,
-    /// memberships and channel members. The text between a start marker and its end marker is the published sample. The
-    /// arrangement is above it and the assertions below it. The pubnub field is the recording client of the open
-    /// keyset, assigned in SetUp, so the samples that use the shared client send their requests with the live keys. The
-    /// admin field is an observer of the same keyset. It arranges data and reads it back, and no sample uses it.
+    /// Live tests of the App Context docs samples in Entities/EntitiesSample.cs. The live test keeps the Unity client setup
+    /// of the samples. The other samples, which read and write user and channel metadata, memberships and channel members, are
+    /// compiled only, because the C# SDK docs tests run them against the live service.
     /// </summary>
     public class EntitiesDocsTests : DocsSnippetTest {
-        private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
-
-        private Pubnub pubnub;
-
-        private Pubnub admin;
-
-        // The published sample declares its config field and never assigns it, so its region reads config.Uuid from null.
-        // The test keeps the field null, so the region fails the same way.
-        private PNConfiguration config;
-
-        [SetUp]
-        public void SetUp() {
-            pubnub = DocsClients.Recording(Role.Open);
-            admin = DocsClients.Observer(Role.Open);
-            config = null;
-        }
-
         [UnityTest]
         public IEnumerator PubnubInit() {
             yield return RunAsync().AsCoroutine();
@@ -79,16 +59,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
             }
         }
 
-        [UnityTest]
-        public IEnumerator GetUuidMetadataBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                await AppContextSupport.SeedUuidAsync(admin, Resources.DefaultUser, "Default user");
-                await AppContextSupport.SeedUuidAsync(admin, Resources.SampleMyUuid, "Sample user");
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task GetUuidMetadataBasicUsage(Pubnub pubnub) {
                 // snippet.get_uuid_metadata_basic_usage
                 // Get Metadata for UUID set in the pubnub instance
                 PNResult<PNGetUuidMetadataResult> getUuidSetMetadataResponse = await pubnub.GetUuidMetadata()
@@ -103,35 +74,11 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNGetUuidMetadataResult getSpecificUuidMetadataResult = getSpecificUuidMetadataResponse.Result;
                 PNStatus specificUuidStatus = getSpecificUuidMetadataResponse.Status;
                 // snippet.end
-
-                var reads = AppContextSupport.CallsSince(recorder, mark, PNOperationType.PNGetUuidMetadataOperation);
-                Assert.That(reads.Count, Is.EqualTo(2), "get_uuid_metadata_basic_usage did not make two reads");
-                Assertions.RecordedOk(reads[0], "get_uuid_metadata_basic_usage read of the client user");
-                Assertions.RecordedOk(reads[1], "get_uuid_metadata_basic_usage read of my-uuid");
-                Assertions.NoError(getUuidSetMetadataResponse.Status, "get_uuid_metadata_basic_usage client user");
-                Assert.That(getUuidSetMetadataResult.Uuid, Is.EqualTo(Resources.DefaultUser),
-                    "the client user read is not the client user");
-                Assert.That(getUuidSetMetadataResult.Name, Is.EqualTo("Default user"),
-                    "the client user read has no seeded name");
-                Assertions.NoError(getSpecificUuidMetadataResponse.Status, "get_uuid_metadata_basic_usage my-uuid");
-                Assert.That(getSpecificUuidMetadataResult.Uuid, Is.EqualTo(Resources.SampleMyUuid),
-                    "the my-uuid read is not my-uuid");
-                Assert.That(getSpecificUuidMetadataResult.Name, Is.EqualTo("Sample user"),
-                    "the my-uuid read has no seeded name");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
 #pragma warning disable CS0618
-        [UnityTest]
-        public IEnumerator SetUuidMetadataBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-                NullReferenceException thrown = null;
-
-                try {
+        private async Task SetUuidMetadataBasicUsage(Pubnub pubnub, PNConfiguration config) {
                     // snippet.set_uuid_metadata_basic_usage
                     // Set Metadata for UUID set in the pubnub instance
                     PNResult<PNSetUuidMetadataResult> setUuidMetadataResponse = await pubnub.SetUuidMetadata()
@@ -142,29 +89,12 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                     PNSetUuidMetadataResult setUuidMetadataResult = setUuidMetadataResponse.Result;
                     PNStatus status = setUuidMetadataResponse.Status;
                     // snippet.end
-                } catch (NullReferenceException ex) {
-                    thrown = ex;
-                }
-
-                // The published sample reads config.Uuid, and its config field is never assigned. The call throws before a
-                // request is sent, so the test pins that behavior until the sample is corrected.
-                Assert.That(thrown, Is.Not.Null,
-                    "set_uuid_metadata_basic_usage did not throw on the unassigned config field");
-                Assert.That(AppContextSupport.CallsSince(recorder, mark, PNOperationType.PNSetUuidMetadataOperation).Count,
-                    Is.EqualTo(0), "set_uuid_metadata_basic_usage sent a request");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
+
 #pragma warning restore CS0618
 
-        [UnityTest]
-        public IEnumerator RemoveUuidMetadataBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                await AppContextSupport.SeedUuidAsync(admin, Resources.DefaultUser, "Default user");
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task RemoveUuidMetadataBasicUsage(Pubnub pubnub) {
                 // snippet.remove_uuid_metadata_basic_usage
                 // Remove Metadata for UUID set in the pubnub instance
                 PNResult<PNRemoveUuidMetadataResult> removeUuidMetadataResponse = await pubnub.RemoveUuidMetadata()
@@ -172,33 +102,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNRemoveUuidMetadataResult removeUuidMetadataResult = removeUuidMetadataResponse.Result;
                 PNStatus status = removeUuidMetadataResponse.Status;
                 // snippet.end
-
-                // The SDK tags this DELETE /uuids/<user> request PNRemoveMembershipsOperation, not
-                // PNDeleteUuidMetadataOperation (EndPoint/Objects/RemoveUuidMetadataOperation.cs:152 in the C# SDK). The test
-                // matches the recorded request by that tag and checks the method and the path.
-                var call = await recorder.WaitFor(PNOperationType.PNRemoveMembershipsOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "remove_uuid_metadata_basic_usage");
-                Assert.That(call.Method, Is.EqualTo("DELETE"), "the removal was not a DELETE request");
-                Assert.That(call.Path.EndsWith("/uuids/" + Resources.DefaultUser, StringComparison.Ordinal), Is.True,
-                    "the removal did not target the client user metadata");
-                Assertions.NoError(removeUuidMetadataResponse.Status, "remove_uuid_metadata_basic_usage");
-                var gone = await Wait.Eventually(
-                    () => AppContextSupport.ReadUuidAsync(admin, Resources.DefaultUser),
-                    read => read.Status.Error && read.Status.StatusCode == 404,
-                    "removed uuid metadata");
-                Assert.That(gone.Status.StatusCode, Is.EqualTo(404), "the removed uuid metadata is still readable");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator GetAllChannelMetadataBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                await AppContextSupport.SeedChannelAsync(admin, Resources.SampleMyChannel, "Sample channel");
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task GetAllChannelMetadataBasicUsage(Pubnub pubnub) {
                 // snippet.get_all_channel_metadata_basic_usage
                 PNResult<PNGetAllChannelMetadataResult> getAllChannelMetadataResponse = await pubnub.GetAllChannelMetadata()
                     .IncludeCount(true)
@@ -208,27 +115,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNGetAllChannelMetadataResult getAllChannelMetadataResult = getAllChannelMetadataResponse.Result;
                 PNStatus status2 = getAllChannelMetadataResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNGetAllChannelMetadataOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "get_all_channel_metadata_basic_usage");
-                Assertions.NoError(getAllChannelMetadataResponse.Status, "get_all_channel_metadata_basic_usage");
-                Assert.That(getAllChannelMetadataResult.Channels.Any(item => item.Channel == Resources.SampleMyChannel),
-                    Is.True, "the channel list does not hold the seeded channel");
-                Assert.That(getAllChannelMetadataResult.TotalCount,
-                    Is.GreaterThanOrEqualTo(getAllChannelMetadataResult.Channels.Count),
-                    "the total count is smaller than the listed channels");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator GetChannelMetadataBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                await AppContextSupport.SeedChannelAsync(admin, Resources.SampleMyChannel, "Sample channel");
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task GetChannelMetadataBasicUsage(Pubnub pubnub) {
                 // snippet.get_channel_metadata_basic_usage
                 // Get Metadata for a specific channel
                 PNResult<PNGetChannelMetadataResult> getChannelMetadataResponse = await pubnub.GetChannelMetadata()
@@ -239,26 +129,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNGetChannelMetadataResult getChannelMetadataResult = getChannelMetadataResponse.Result;
                 PNStatus status = getChannelMetadataResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNGetChannelMetadataOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "get_channel_metadata_basic_usage");
-                Assertions.NoError(getChannelMetadataResponse.Status, "get_channel_metadata_basic_usage");
-                Assert.That(getChannelMetadataResult.Channel, Is.EqualTo(Resources.SampleMyChannel),
-                    "the channel read is not my-channel");
-                Assert.That(getChannelMetadataResult.Name, Is.EqualTo("Sample channel"),
-                    "the channel read has no seeded name");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator SetChannelMetadataBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                AppContextSupport.RemoveChannelAfterTest(admin, Resources.SampleMyChannel);
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task SetChannelMetadataBasicUsage(Pubnub pubnub) {
                 // snippet.set_channel_metadata_basic_usage
                 // Set Metadata for a specific channel
                 PNResult<PNSetChannelMetadataResult> setChannelMetadataResponse = await pubnub.SetChannelMetadata()
@@ -272,29 +146,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNSetChannelMetadataResult setChannelMetadataResult = setChannelMetadataResponse.Result;
                 PNStatus status = setChannelMetadataResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNSetChannelMetadataOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "set_channel_metadata_basic_usage");
-                Assertions.NoError(setChannelMetadataResponse.Status, "set_channel_metadata_basic_usage");
-                var stored = await Wait.Eventually(
-                    () => AppContextSupport.ReadChannelAsync(admin, Resources.SampleMyChannel),
-                    read => !read.Status.Error && read.Result?.Name == "John Doe",
-                    "set channel metadata read back");
-                Assert.That(stored.Result.Description, Is.EqualTo("sample description"),
-                    "the stored channel has another description");
-                Assert.That(stored.Result.Custom?["color"]?.ToString(), Is.EqualTo("blue"),
-                    "the stored channel has another custom color");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator SetChannelMetadataIterativeUpdate() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                AppContextSupport.RemoveChannelAfterTest(admin, Resources.SampleTeamChannel);
-
-                // The sample builds its own client from its config, so its keys are set in hidden lines.
+        private async Task SetChannelMetadataIterativeUpdate() {
                 // snippet.set_channel_metadata_iterative_update
                 PNConfiguration config = new PNConfiguration(new UserId("example"))
                 {
@@ -352,57 +207,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                     Debug.Log(ex.Message);
                 }
                 // snippet.end
-
-                // The sample's client is built from its own config, so its requests are not recorded. The test holds the client
-                // for the teardown.
-                DocsClients.Track(pubnub);
-
-                Assert.That(Log.Contains("The channel has been created with name and description."), Is.True,
-                    "the sample did not log the create line");
-                Assert.That(Log.Contains("Object has been updated."), Is.True,
-                    "the sample did not log the update line");
-                Assertions.NoErrorLogged(Log);
-                // The last set result is the update, and it holds the name the sample sent.
-                Assertions.NoError(setChannelMetadataResponse.Status, "the sample's update of team.red");
-                Assert.That(setChannelMetadataResponse.Result?.Name, Is.EqualTo("Red Team"),
-                    "the sample's update result does not hold the team name");
-
-                // The sample's requests are not recorded, so the same update goes through the recorded observer. The recorded
-                // request shows that the live keyset accepts the update the sample sends.
-                var recorder = DocsClients.RecorderOf(admin);
-                var mark = recorder.Mark();
-                var repeated = await admin.SetChannelMetadata()
-                    .Channel(Resources.SampleTeamChannel)
-                    .Name("Red Team")
-                    .Description("The channel for Red team.")
-                    .Custom(new Dictionary<string, object>() { { "visible", "team" }, { "edit", "admin" } })
-                    .ExecuteAsync();
-                var call = await recorder.WaitFor(PNOperationType.PNSetChannelMetadataOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "the update of team.red through the observer");
-                Assertions.NoError(repeated.Status, "the update of team.red through the observer");
-
-                var merged = await Wait.Eventually(
-                    () => AppContextSupport.ReadChannelAsync(admin, Resources.SampleTeamChannel),
-                    read => !read.Status.Error && read.Result?.Custom?.ContainsKey("edit") == true,
-                    "the iterative update read back");
-                Assert.That(merged.Result.Custom?["visible"]?.ToString(), Is.EqualTo("team"),
-                    "the iterative update dropped the visible field");
-                Assert.That(merged.Result.Custom?["edit"]?.ToString(), Is.EqualTo("admin"),
-                    "the iterative update did not write the edit field");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator RemoveChannelMetadataBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                // The sample removes mychannel. The test seeds it, and seeds my-channel as a channel the sample must leave alone.
-                await AppContextSupport.SeedChannelAsync(admin, Resources.SampleMyChannelNoDash, "Channel to remove");
-                await AppContextSupport.SeedChannelAsync(admin, Resources.SampleMyChannel, "Other channel");
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task RemoveChannelMetadataBasicUsage(Pubnub pubnub) {
                 // snippet.remove_channel_metadata_basic_usage
                 // Delete Metadata for a specific channel
                 PNResult<PNRemoveChannelMetadataResult> removeChannelMetadataResponse = await pubnub.RemoveChannelMetadata()
@@ -412,30 +220,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNRemoveChannelMetadataResult removeChannelMetadataResult = removeChannelMetadataResponse.Result;
                 PNStatus status = removeChannelMetadataResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNDeleteChannelMetadataOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "remove_channel_metadata_basic_usage");
-                Assertions.NoError(removeChannelMetadataResponse.Status, "remove_channel_metadata_basic_usage");
-                var removed = await Wait.Eventually(
-                    () => AppContextSupport.ReadChannelAsync(admin, Resources.SampleMyChannelNoDash),
-                    read => read.Status.Error && read.Status.StatusCode == 404,
-                    "removed channel metadata");
-                Assert.That(removed.Status.StatusCode, Is.EqualTo(404), "the removed channel metadata is still readable");
-                var kept = await AppContextSupport.ReadChannelAsync(admin, Resources.SampleMyChannel);
-                Assertions.NoError(kept.Status, "read my-channel after the remove sample");
-                Assert.That(kept.Result.Name, Is.EqualTo("Other channel"), "the remove sample changed my-channel");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator GetMembershipsBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                await AppContextSupport.SeedMembershipAsync(admin, Resources.SampleMyUuid, Resources.Ch1);
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task GetMembershipsBasicUsage(Pubnub pubnub) {
                 // snippet.get_memberships_basic_usage
                 PNResult<PNMembershipsResult> getMembershipsResponse = await pubnub.GetMemberships()
                     .Uuid("my-uuid")
@@ -447,24 +235,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNMembershipsResult getMembeshipsResult = getMembershipsResponse.Result;
                 PNStatus status = getMembershipsResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNGetMembershipsOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "get_memberships_basic_usage");
-                Assertions.NoError(getMembershipsResponse.Status, "get_memberships_basic_usage");
-                Assert.That(AppContextSupport.MembershipChannels(getMembeshipsResult).Contains(Resources.Ch1), Is.True,
-                    "the memberships of my-uuid do not hold the seeded channel");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator SetMembershipsBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                AppContextSupport.RemoveMembershipAfterTest(admin, Resources.SampleMyUuid, Resources.SampleMyChannel);
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task SetMembershipsBasicUsage(Pubnub pubnub) {
                 // snippet.set_memberships_basic_usage
                 List<PNMembership> setMembershipChannelMetadataIdList =
         	        new() {
@@ -482,30 +256,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNMembershipsResult setMembershipsResult = setMembershipsResponse.Result;
                 PNStatus status = setMembershipsResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNSetMembershipsOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "set_memberships_basic_usage");
-                Assertions.NoError(setMembershipsResponse.Status, "set_memberships_basic_usage");
-                Assert.That(AppContextSupport.MembershipChannels(setMembershipsResult).Contains(Resources.SampleMyChannel),
-                    Is.True, "the set result does not hold my-channel");
-                var stored = await Wait.Eventually(
-                    () => AppContextSupport.ReadMembershipsAsync(admin, Resources.SampleMyUuid),
-                    read => AppContextSupport.MembershipChannels(read.Result).Contains(Resources.SampleMyChannel),
-                    "set memberships read back");
-                Assertions.NoError(stored.Status, "read the memberships after the set sample");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator RemoveMembershipsBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                await AppContextSupport.SeedMembershipAsync(admin, Resources.SamplePlainUuid, Resources.SampleMyChannel);
-                await AppContextSupport.SeedMembershipAsync(admin, Resources.SamplePlainUuid, Resources.SampleYourChannel);
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task RemoveMembershipsBasicUsage(Pubnub pubnub) {
                 // snippet.remove_memberships_basic_usage
                 List<string> removeMembershipList =
         	        new() {
@@ -523,36 +277,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNMembershipsResult removeMembershipsResult = removeMembershipsResponse.Result;
                 PNStatus status2 = removeMembershipsResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNRemoveMembershipsOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "remove_memberships_basic_usage");
-                Assertions.NoError(removeMembershipsResponse.Status, "remove_memberships_basic_usage");
-                Assert.That(AppContextSupport.MembershipChannels(removeMembershipsResult).Contains(Resources.SampleMyChannel),
-                    Is.False, "the remove result still holds my-channel");
-                Assert.That(AppContextSupport.MembershipChannels(removeMembershipsResult).Contains(Resources.SampleYourChannel),
-                    Is.False, "the remove result still holds your-channel");
-                var stored = await Wait.Eventually(
-                    () => AppContextSupport.ReadMembershipsAsync(admin, Resources.SamplePlainUuid),
-                    read => !AppContextSupport.MembershipChannels(read.Result).Contains(Resources.SampleMyChannel)
-                        && !AppContextSupport.MembershipChannels(read.Result).Contains(Resources.SampleYourChannel),
-                    "removed memberships read back");
-                Assertions.NoError(stored.Status, "read the memberships after the remove sample");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator ManageMembershipsBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                // The sample sets ch1, ch2 and ch3 and removes ch4. The test seeds ch4 and registers the removal of the others.
-                await AppContextSupport.SeedMembershipAsync(admin, Resources.SampleMyUuid, Resources.SampleCh4);
-                AppContextSupport.RemoveMembershipAfterTest(admin, Resources.SampleMyUuid, Resources.Ch1);
-                AppContextSupport.RemoveMembershipAfterTest(admin, Resources.SampleMyUuid, Resources.Ch2);
-                AppContextSupport.RemoveMembershipAfterTest(admin, Resources.SampleMyUuid, Resources.Ch3);
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task ManageMembershipsBasicUsage(Pubnub pubnub) {
                 // snippet.manage_memberships_basic_usage
                 List<PNMembership> setMembrshipList =
         	        new() {
@@ -578,26 +306,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNMembershipsResult manageMmbrshipsResult = manageMmbrshipsResponse.Result;
                 PNStatus status = manageMmbrshipsResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNManageMembershipsOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "manage_memberships_basic_usage");
-                Assertions.NoError(manageMmbrshipsResponse.Status, "manage_memberships_basic_usage");
-                var listed = AppContextSupport.MembershipChannels(manageMmbrshipsResult);
-                Assert.That(listed.Contains(Resources.Ch1) && listed.Contains(Resources.Ch2) && listed.Contains(Resources.Ch3),
-                    Is.True, "the manage result does not hold the three set channels");
-                Assert.That(listed.Contains(Resources.SampleCh4), Is.False, "the manage result still holds the removed channel");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator GetChannelMembersBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                await AppContextSupport.SeedChannelMemberAsync(admin, Resources.SampleMyChannel, Resources.SampleMyUuid);
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task GetChannelMembersBasicUsage(Pubnub pubnub) {
                 // snippet.get_channel_members_basic_usage
                 // Get Members (uuids) for a specific channel
                 PNResult<PNChannelMembersResult> getChannelMembersResponse = await pubnub.GetChannelMembers()
@@ -609,24 +321,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNChannelMembersResult getChannelMembersResult = getChannelMembersResponse.Result;
                 PNStatus status2 = getChannelMembersResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNGetChannelMembersOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "get_channel_members_basic_usage");
-                Assertions.NoError(getChannelMembersResponse.Status, "get_channel_members_basic_usage");
-                Assert.That(AppContextSupport.MemberUuids(getChannelMembersResult).Contains(Resources.SampleMyUuid), Is.True,
-                    "the members of my-channel do not hold the seeded user");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator SetChannelMembersBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                AppContextSupport.RemoveChannelMemberAfterTest(admin, Resources.SampleMyChannel, Resources.SampleMyUuid);
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task SetChannelMembersBasicUsage(Pubnub pubnub) {
                 // snippet.set_channel_members_basic_usage
                 // Add Members (UUID) for a specific channel
                 List<PNChannelMember> setMemberChannelList =
@@ -645,30 +343,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNChannelMembersResult setChannelMembersResult = setChannelMembersResponse.Result;
                 PNStatus status2 = setChannelMembersResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNSetChannelMembersOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "set_channel_members_basic_usage");
-                Assertions.NoError(setChannelMembersResponse.Status, "set_channel_members_basic_usage");
-                Assert.That(AppContextSupport.MemberUuids(setChannelMembersResult).Contains(Resources.SampleMyUuid), Is.True,
-                    "the set result does not hold my-uuid");
-                var stored = await Wait.Eventually(
-                    () => AppContextSupport.ReadChannelMembersAsync(admin, Resources.SampleMyChannel),
-                    read => AppContextSupport.MemberUuids(read.Result).Contains(Resources.SampleMyUuid),
-                    "set channel members read back");
-                Assertions.NoError(stored.Status, "read the channel members after the set sample");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator RemoveChannelMembersBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                await AppContextSupport.SeedChannelMemberAsync(admin, Resources.SampleMyChannel, Resources.SampleMyUuid);
-                await AppContextSupport.SeedChannelMemberAsync(admin, Resources.SampleMyChannel, Resources.SampleYourUuid);
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task RemoveChannelMembersBasicUsage(Pubnub pubnub) {
                 // snippet.remove_channel_members_basic_usage
                 // Remove Members (UUID) for a specific channel
                 List<string> removeChannelMemberList =
@@ -687,21 +365,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Entities {
                 PNChannelMembersResult removeChannelMembersResult = removeChannelMembersResponse.Result;
                 PNStatus status = removeChannelMembersResponse.Status;
                 // snippet.end
-
-                var call = await recorder.WaitFor(PNOperationType.PNRemoveChannelMembersOperation, RecordTimeout, mark);
-                Assertions.RecordedOk(call, "remove_channel_members_basic_usage");
-                Assertions.NoError(removeChannelMembersResponse.Status, "remove_channel_members_basic_usage");
-                Assert.That(AppContextSupport.MemberUuids(removeChannelMembersResult).Contains(Resources.SampleMyUuid), Is.False,
-                    "the remove result still holds my-uuid");
-                Assert.That(AppContextSupport.MemberUuids(removeChannelMembersResult).Contains(Resources.SampleYourUuid), Is.False,
-                    "the remove result still holds your-uuid");
-                var stored = await Wait.Eventually(
-                    () => AppContextSupport.ReadChannelMembersAsync(admin, Resources.SampleMyChannel),
-                    read => !AppContextSupport.MemberUuids(read.Result).Contains(Resources.SampleMyUuid)
-                        && !AppContextSupport.MemberUuids(read.Result).Contains(Resources.SampleYourUuid),
-                    "removed channel members read back");
-                Assertions.NoError(stored.Status, "read the channel members after the remove sample");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
     }
 }
