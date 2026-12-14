@@ -286,14 +286,33 @@
             :desc (ascending by default). Example: "createdAt:desc,id".
             </summary>
         </member>
+        <member name="T:PubnubApi.SetChannelParameters">
+            <summary>
+            Parameters for setting a channel with complete resource replacement (PUT) via DataSync.
+            If the channel doesn't exist and <see cref="P:PubnubApi.SetChannelParameters.IfMatch"/> isn't set, the channel is created.
+            </summary>
+        </member>
         <member name="P:PubnubApi.SetChannelParameters.Id">
             <summary>
             Channel identifier. Required.
             </summary>
         </member>
+        <member name="P:PubnubApi.SetChannelParameters.EntityClass">
+            <summary>
+            Entity class name. Optional — defaults to "Channel" on the server when the channel is created.
+            Must be "Channel" or a subclass of "Channel". Immutable after creation, so when the channel
+            already exists it must be omitted or match the existing value.
+            </summary>
+        </member>
         <member name="P:PubnubApi.SetChannelParameters.EntityClassVersion">
             <summary>
             Schema version of the entity class. Required. Must be >= 1.
+            </summary>
+        </member>
+        <member name="P:PubnubApi.SetChannelParameters.EntityClassLevel">
+            <summary>
+            Class hierarchy level ("Global" or "SubKey") used to disambiguate classes
+            with the same name defined at different levels. Optional; only used when the channel is created.
             </summary>
         </member>
         <member name="P:PubnubApi.SetChannelParameters.Status">
@@ -309,9 +328,14 @@
         </member>
         <member name="P:PubnubApi.SetChannelParameters.IfMatch">
             <summary>
-            ETag for optimistic concurrency control. If provided, the server rejects
-            the update when the current resource version does not match (HTTP 412).
+            ETag for optimistic concurrency control. If provided, the request only updates an existing
+            channel and the server rejects it when the current resource version does not match (HTTP 412).
             </summary>
+            <remarks>
+            Required Access Manager permissions: with <c>IfMatch</c>, Get and Update. Without it,
+            Get and Create when the channel doesn't exist, or Get and Update when it does; grant Get,
+            Create and Update when it isn't known whether the channel exists.
+            </remarks>
         </member>
         <member name="P:PubnubApi.UpdateChannelParameters.Id">
             <summary>
@@ -470,7 +494,8 @@
         </member>
         <member name="T:PubnubApi.SetEntityParameters">
             <summary>
-            Parameters for updating an entity with complete resource replacement (PUT) via DataSync.
+            Parameters for setting an entity with complete resource replacement (PUT) via DataSync.
+            If the entity doesn't exist and <see cref="P:PubnubApi.SetEntityParameters.IfMatch"/> isn't set, the entity is created.
             </summary>
         </member>
         <member name="P:PubnubApi.SetEntityParameters.Id">
@@ -478,10 +503,22 @@
             Entity identifier. Required.
             </summary>
         </member>
+        <member name="P:PubnubApi.SetEntityParameters.EntityClass">
+            <summary>
+            Entity class identifier (e.g., "vehicle", "order", "sensor").
+            Required when the entity is created. Immutable after creation, so when the entity
+            already exists it must be omitted or match the existing value.
+            </summary>
+        </member>
         <member name="P:PubnubApi.SetEntityParameters.EntityClassVersion">
             <summary>
             Schema version of the entity class. Required. Must be >= 1.
-            Note: entityClass is immutable and cannot be changed after creation.
+            </summary>
+        </member>
+        <member name="P:PubnubApi.SetEntityParameters.EntityClassLevel">
+            <summary>
+            Class hierarchy level ("Global" or "SubKey") used to disambiguate classes
+            with the same name defined at different levels. Optional; only used when the entity is created.
             </summary>
         </member>
         <member name="P:PubnubApi.SetEntityParameters.Status">
@@ -497,9 +534,14 @@
         </member>
         <member name="P:PubnubApi.SetEntityParameters.IfMatch">
             <summary>
-            ETag for optimistic concurrency control. If provided, the server rejects
-            the update when the current resource version does not match (HTTP 412).
+            ETag for optimistic concurrency control. If provided, the request only updates an existing
+            entity and the server rejects it when the current resource version does not match (HTTP 412).
             </summary>
+            <remarks>
+            Required Access Manager permissions: with <c>IfMatch</c>, Get and Update. Without it,
+            Get and Create when the entity doesn't exist, or Get and Update when it does; grant Get,
+            Create and Update when it isn't known whether the entity exists.
+            </remarks>
         </member>
         <member name="P:PubnubApi.UpdateEntityParameters.Id">
             <summary>
@@ -638,44 +680,67 @@
             :desc (ascending by default). Example: "createdAt:desc,id".
             </summary>
         </member>
-        <member name="P:PubnubApi.UpdateMembershipParameters.Id">
+        <member name="T:PubnubApi.SetMembershipParameters">
+            <summary>
+            Parameters for setting a membership with complete resource replacement (PUT) via DataSync.
+            If the membership doesn't exist and <see cref="P:PubnubApi.SetMembershipParameters.IfMatch"/> isn't set, the membership is created.
+            </summary>
+        </member>
+        <member name="P:PubnubApi.SetMembershipParameters.Id">
             <summary>
             Membership identifier. Required.
             </summary>
         </member>
-        <member name="P:PubnubApi.UpdateMembershipParameters.RelationshipClassVersion">
+        <member name="P:PubnubApi.SetMembershipParameters.ChannelId">
+            <summary>
+            Channel ID. Required when the membership is created. Immutable after creation, so when
+            the membership already exists it must be omitted or match the existing value.
+            </summary>
+        </member>
+        <member name="P:PubnubApi.SetMembershipParameters.UserId">
+            <summary>
+            User ID. Required when the membership is created. Immutable after creation, so when
+            the membership already exists it must be omitted or match the existing value.
+            </summary>
+        </member>
+        <member name="P:PubnubApi.SetMembershipParameters.RelationshipClassVersion">
             <summary>
             Version of the membership relationship class. Required. Must be >= 1.
             </summary>
         </member>
-        <member name="P:PubnubApi.UpdateMembershipParameters.Status">
+        <member name="P:PubnubApi.SetMembershipParameters.Status">
             <summary>
             Membership status (e.g., "active", "banned"). 1–100 characters.
             </summary>
         </member>
-        <member name="P:PubnubApi.UpdateMembershipParameters.Payload">
+        <member name="P:PubnubApi.SetMembershipParameters.Payload">
             <summary>
             User-defined custom properties. Supports arbitrarily nested objects.
             Replaces the entire payload — omitted fields are removed.
             </summary>
         </member>
-        <member name="P:PubnubApi.UpdateMembershipParameters.IfMatch">
+        <member name="P:PubnubApi.SetMembershipParameters.IfMatch">
             <summary>
-            ETag for optimistic concurrency control. If provided, the server rejects
-            the update when the current resource version does not match (HTTP 412).
+            ETag for optimistic concurrency control. If provided, the request only updates an existing
+            membership and the server rejects it when the current resource version does not match (HTTP 412).
             </summary>
+            <remarks>
+            Required Access Manager permissions: with <c>IfMatch</c>, Get and Update. Without it,
+            Get and Create when the membership doesn't exist, or Get and Update when it does; grant Get,
+            Create and Update when it isn't known whether the membership exists.
+            </remarks>
         </member>
-        <member name="P:PubnubApi.PatchMembershipParameters.Id">
+        <member name="P:PubnubApi.UpdateMembershipParameters.Id">
             <summary>
             Membership identifier. Required.
             </summary>
         </member>
-        <member name="P:PubnubApi.PatchMembershipParameters.Operations">
+        <member name="P:PubnubApi.UpdateMembershipParameters.Operations">
             <summary>
             List of JSON Patch operations (RFC 6902) to apply.
             </summary>
         </member>
-        <member name="P:PubnubApi.PatchMembershipParameters.IfMatch">
+        <member name="P:PubnubApi.UpdateMembershipParameters.IfMatch">
             <summary>
             ETag for optimistic concurrency control. If provided, the server rejects
             the patch when the current resource version does not match (HTTP 412).
@@ -823,7 +888,8 @@
         </member>
         <member name="T:PubnubApi.SetRelationshipParameters">
             <summary>
-            Parameters for updating a relationship with complete resource replacement (PUT) via DataSync.
+            Parameters for setting a relationship with complete resource replacement (PUT) via DataSync.
+            If the relationship doesn't exist and <see cref="P:PubnubApi.SetRelationshipParameters.IfMatch"/> isn't set, the relationship is created.
             </summary>
         </member>
         <member name="P:PubnubApi.SetRelationshipParameters.Id">
@@ -831,11 +897,30 @@
             Relationship identifier. Required.
             </summary>
         </member>
+        <member name="P:PubnubApi.SetRelationshipParameters.EntityAId">
+            <summary>
+            First entity ID (the "A" side of the relationship). Required when the relationship is created.
+            Immutable after creation, so when the relationship already exists it must be omitted or match
+            the existing value.
+            </summary>
+        </member>
+        <member name="P:PubnubApi.SetRelationshipParameters.EntityBId">
+            <summary>
+            Second entity ID (the "B" side of the relationship). Required when the relationship is created.
+            Immutable after creation, so when the relationship already exists it must be omitted or match
+            the existing value.
+            </summary>
+        </member>
+        <member name="P:PubnubApi.SetRelationshipParameters.RelationshipClass">
+            <summary>
+            Relationship class identifier (e.g., "ProductOwner", "FriendOf"). Required when the relationship
+            is created. Immutable after creation, so when the relationship already exists it must be omitted
+            or match the existing value.
+            </summary>
+        </member>
         <member name="P:PubnubApi.SetRelationshipParameters.RelationshipClassVersion">
             <summary>
             Version of the relationship class. Required. Must be >= 1.
-            Note: entityAId, entityBId, and relationshipClass are immutable
-            and cannot be changed after creation.
             </summary>
         </member>
         <member name="P:PubnubApi.SetRelationshipParameters.Status">
@@ -851,9 +936,14 @@
         </member>
         <member name="P:PubnubApi.SetRelationshipParameters.IfMatch">
             <summary>
-            ETag for optimistic concurrency control. If provided, the server rejects
-            the update when the current resource version does not match (HTTP 412).
+            ETag for optimistic concurrency control. If provided, the request only updates an existing
+            relationship and the server rejects it when the current resource version does not match (HTTP 412).
             </summary>
+            <remarks>
+            Required Access Manager permissions: with <c>IfMatch</c>, Get and Update. Without it,
+            Get and Create when the relationship doesn't exist, or Get and Update when it does; grant Get,
+            Create and Update when it isn't known whether the relationship exists.
+            </remarks>
         </member>
         <member name="T:PubnubApi.UpdateRelationshipParameters">
             <summary>
@@ -973,14 +1063,33 @@
             :desc (ascending by default). Example: "createdAt:desc,id".
             </summary>
         </member>
+        <member name="T:PubnubApi.SetUserParameters">
+            <summary>
+            Parameters for setting a user with complete resource replacement (PUT) via DataSync.
+            If the user doesn't exist and <see cref="P:PubnubApi.SetUserParameters.IfMatch"/> isn't set, the user is created.
+            </summary>
+        </member>
         <member name="P:PubnubApi.SetUserParameters.Id">
             <summary>
             User identifier. Required.
             </summary>
         </member>
+        <member name="P:PubnubApi.SetUserParameters.EntityClass">
+            <summary>
+            Entity class name. Optional — defaults to "User" on the server when the user is created.
+            Must be "User" or a subclass of "User". Immutable after creation, so when the user
+            already exists it must be omitted or match the existing value.
+            </summary>
+        </member>
         <member name="P:PubnubApi.SetUserParameters.EntityClassVersion">
             <summary>
             Schema version of the entity class. Required. Must be >= 1.
+            </summary>
+        </member>
+        <member name="P:PubnubApi.SetUserParameters.EntityClassLevel">
+            <summary>
+            Class hierarchy level ("Global" or "SubKey") used to disambiguate classes
+            with the same name defined at different levels. Optional; only used when the user is created.
             </summary>
         </member>
         <member name="P:PubnubApi.SetUserParameters.Status">
@@ -996,9 +1105,14 @@
         </member>
         <member name="P:PubnubApi.SetUserParameters.IfMatch">
             <summary>
-            ETag for optimistic concurrency control. If provided, the server rejects
-            the update when the current resource version does not match (HTTP 412).
+            ETag for optimistic concurrency control. If provided, the request only updates an existing
+            user and the server rejects it when the current resource version does not match (HTTP 412).
             </summary>
+            <remarks>
+            Required Access Manager permissions: with <c>IfMatch</c>, Get and Update. Without it,
+            Get and Create when the user doesn't exist, or Get and Update when it does; grant Get,
+            Create and Update when it isn't known whether the user exists.
+            </remarks>
         </member>
         <member name="P:PubnubApi.UpdateUserParameters.Id">
             <summary>
@@ -1208,6 +1322,20 @@
         <member name="P:PubnubApi.PNDataSyncTokenScopes.Memberships">
             <summary>
             Composite membership ids, e.g. "user-123:channel-X".
+            </summary>
+        </member>
+        <member name="P:PubnubApi.PNDataSyncEventResult.EntityAId">
+            <summary>
+            For relationship and membership delete events, the ID of the first entity that was part of the deleted
+            relationship. For memberships this is the channel ID, matching <see cref="P:PubnubApi.PNDataSyncRelationshipResult.EntityAId"/>
+            in create and update events. Null for other events, or when the server doesn't send it.
+            </summary>
+        </member>
+        <member name="P:PubnubApi.PNDataSyncEventResult.EntityBId">
+            <summary>
+            For relationship and membership delete events, the ID of the second entity that was part of the deleted
+            relationship. For memberships this is the user ID, matching <see cref="P:PubnubApi.PNDataSyncRelationshipResult.EntityBId"/>
+            in create and update events. Null for other events, or when the server doesn't send it.
             </summary>
         </member>
         <member name="T:PubnubApi.PNGrantCategory">
