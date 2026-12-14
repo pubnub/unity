@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -130,105 +129,67 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
             }
         }
 
-        [UnityTest]
-        public IEnumerator DataSyncLocalCopySync() {
-            yield return RunAsync().AsCoroutine();
+        // The region declares two local functions that nothing calls, because the test that called them is gone. The region
+        // is compiled, not run, so the unused-local-function warning does not apply to it.
+#pragma warning disable CS8321
+        private void DataSyncLocalCopySync() {
+            // snippet.datasync_local_copy_sync
+            PNDataSyncEntityResult localCopy = null;
 
-            async Task RunAsync() {
-                var server = MessagingDataSyncSupport.ServerClient();
-                var token = await MessagingDataSyncSupport.GrantSneakerTokenAsync(server);
-                pubnub.SetAuthToken(token);
-                await MessagingDataSyncSupport.ArrangeSneakerAsync(server);
-                var observer = DocsClients.Observer(Role.DataSync, Resources.DefaultUser);
-                observer.SetAuthToken(token);
-                var watch = await MessagingWatch.Start(observer, new[] { Resources.SneakerProduct });
-                var recorder = DocsClients.RecorderOf(pubnub);
-
-                // snippet.datasync_local_copy_sync
-                PNDataSyncEntityResult localCopy = null;
-
-                async void RefreshLocalCopy()
+            async void RefreshLocalCopy()
+            {
+                PNResult<PNDataSyncEntityResult> response = await pubnub.DataSync.GetEntity(new GetEntityParameters
                 {
-                    PNResult<PNDataSyncEntityResult> response = await pubnub.DataSync.GetEntity(new GetEntityParameters
-                    {
-                        Id = "product-sneaker-42",
-                    });
+                    Id = "product-sneaker-42",
+                });
 
-                    if (!response.Status.Error)
-                    {
-                        localCopy = response.Result;
-                    }
-                }
-
-                void ApplyEvent(PNDataSyncEventResult dataSyncEvent)
+                if (!response.Status.Error)
                 {
-                    const string objectId = "product-sneaker-42";
-
-                    // This channel can also receive relationship events and events about
-                    // connected entities. Only apply events for the fetched entity.
-                    // `Product` is a class of your own, so its events report Type "entity".
-                    // A built-in user, channel, or membership reports "user", "channel", or "membership".
-                    if (dataSyncEvent.Type != "entity")
-                    {
-                        return;
-                    }
-
-                    if (dataSyncEvent.Event == "delete")
-                    {
-                        if (dataSyncEvent.Id != objectId)
-                        {
-                            return;
-                        }
-
-                        localCopy = null;
-                        return;
-                    }
-
-                    PNDataSyncEntityResult changedEntity = dataSyncEvent.EntityData;
-                    if (changedEntity == null || changedEntity.Id != objectId)
-                    {
-                        return;
-                    }
-
-                    // Skip events that are older than what you already have.
-                    if (localCopy != null && string.CompareOrdinal(changedEntity.UpdatedAt, localCopy.UpdatedAt) <= 0)
-                    {
-                        return;
-                    }
-
-                    localCopy = changedEntity;
+                    localCopy = response.Result;
                 }
-                // snippet.end
-
-                // A refresh with a token the service did not grant is refused, so the local copy stays empty. The sample
-                // prints no refresh failure line, so the test reads the refused GetEntity call from the recorder.
-                pubnub.SetAuthToken("not-a-granted-token");
-                var refusedMark = recorder.Mark();
-                RefreshLocalCopy();
-                var refused = await recorder.WaitFor(PNOperationType.PNDataSyncGetEntity, MessagingSupport.RecordTimeout,
-                    refusedMark, call => call.StatusCode >= 400);
-                Assert.That(refused.StatusCode, Is.GreaterThanOrEqualTo(400), "the refused refresh was not refused");
-                Assert.That(localCopy, Is.Null, "the refused refresh changed the local copy");
-                pubnub.SetAuthToken(token);
-
-                RefreshLocalCopy();
-                var initial = await Wait.Eventually(
-                    () => Task.FromResult(localCopy),
-                    copy => copy != null,
-                    "the local copy after the first refresh",
-                    timeout: MessagingSupport.ReceiveTimeout);
-                Assert.That(initial.Id, Is.EqualTo(Resources.SneakerProduct), "the local copy holds another entity");
-                Assert.That(initial.Payload?["price"]?.ToString(), Is.EqualTo("100"), "the local copy has the wrong price");
-
-                await MessagingDataSyncSupport.SetSneakerPriceAsync(server, 555);
-                var change = await watch.NextDataSyncEvent(evt =>
-                    evt.Event == "update" && evt.EntityData?.Id == Resources.SneakerProduct
-                    && evt.EntityData?.Payload?["price"]?.ToString() == "555");
-                ApplyEvent(change);
-                Assert.That(localCopy?.Payload?["price"]?.ToString(), Is.EqualTo("555"),
-                    "the local copy did not apply the update event");
-                watch.Stop();
             }
+
+            void ApplyEvent(PNDataSyncEventResult dataSyncEvent)
+            {
+                const string objectId = "product-sneaker-42";
+
+                // This channel can also receive relationship events and events about
+                // connected entities. Only apply events for the fetched entity.
+                // `Product` is a class of your own, so its events report Type "entity".
+                // A built-in user, channel, or membership reports "user", "channel", or "membership".
+                if (dataSyncEvent.Type != "entity")
+                {
+                    return;
+                }
+
+                if (dataSyncEvent.Event == "delete")
+                {
+                    if (dataSyncEvent.Id != objectId)
+                    {
+                        return;
+                    }
+
+                    localCopy = null;
+                    return;
+                }
+
+                PNDataSyncEntityResult changedEntity = dataSyncEvent.EntityData;
+                if (changedEntity == null || changedEntity.Id != objectId)
+                {
+                    return;
+                }
+
+                // Skip events that are older than what you already have.
+                if (localCopy != null && string.CompareOrdinal(changedEntity.UpdatedAt, localCopy.UpdatedAt) <= 0)
+                {
+                    return;
+                }
+
+                localCopy = changedEntity;
+            }
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
+#pragma warning restore CS8321
     }
 }

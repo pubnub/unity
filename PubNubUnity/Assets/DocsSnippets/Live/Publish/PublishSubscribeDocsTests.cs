@@ -25,9 +25,6 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
     public class PublishSubscribeDocsTests : DocsSnippetTest {
         private static Pubnub pubnub;
 
-        // Covers the second handshake rejection of the placeholder keys, which follows about 65 seconds after Subscribe.
-        private static readonly TimeSpan HandshakeRetryTimeout = TimeSpan.FromSeconds(120);
-
         [SetUp]
         public void SetUp() {
             InstallRecordingClient(DocsClients.Recording(Role.Open));
@@ -78,63 +75,44 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
             }
         }
 
-        [UnityTest]
-        public IEnumerator PublishBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
-                // snippet.publish_basic_usage
-                try
+        private async Task PublishBasicUsage() {
+            // snippet.publish_basic_usage
+            try
+            {
+                // Publishing a message to a channel
+                Dictionary<string, float> position = new Dictionary<string, float>
                 {
-                    // Publishing a message to a channel
-                    Dictionary<string, float> position = new Dictionary<string, float>
-                    {
-                        { "lat", 32F },
-                        { "lng", 32F }
-                    };
+                    { "lat", 32F },
+                    { "lng", 32F }
+                };
 
-                    Debug.Log("before pub: " + pubnub.JsonPluggableLibrary.SerializeToJsonString(position));
+                Debug.Log("before pub: " + pubnub.JsonPluggableLibrary.SerializeToJsonString(position));
 
-                    PNResult<PNPublishResult> publishResponse = await pubnub.Publish()
-                        .Message(position)
-                        .Channel("my_channel")
-                        .CustomMessageType("text-message")
-                        .ExecuteAsync();
+                PNResult<PNPublishResult> publishResponse = await pubnub.Publish()
+                    .Message(position)
+                    .Channel("my_channel")
+                    .CustomMessageType("text-message")
+                    .ExecuteAsync();
 
-                    PNPublishResult publishResult = publishResponse.Result;
-                    PNStatus status = publishResponse.Status;
+                PNPublishResult publishResult = publishResponse.Result;
+                PNStatus status = publishResponse.Status;
 
-                    if (!status.Error)
-                    {
-                        Debug.Log("pub timetoken: " + publishResult.Timetoken.ToString());
-                        Debug.Log("pub status code : " + status.StatusCode.ToString());
-                    }
-                    else
-                    {
-                        Debug.LogError("Error occurred: " + pubnub.JsonPluggableLibrary.SerializeToJsonString(status));
-                    }
-                }
-                catch (Exception ex)
+                if (!status.Error)
                 {
-                    Debug.LogError($"Request cannot be executed due to error: {ex.Message}");
+                    Debug.Log("pub timetoken: " + publishResult.Timetoken.ToString());
+                    Debug.Log("pub status code : " + status.StatusCode.ToString());
                 }
-                // snippet.end
-
-                var publishCall = await recorder.WaitFor(PNOperationType.PNPublishOperation, MessagingSupport.RecordTimeout, mark);
-                Assertions.RecordedOk(publishCall, "publish_basic_usage publish");
-                Assertions.NoErrorLogged(Log);
-                await Wait.Eventually(
-                    () => Task.FromResult(Log.Contains("pub status code : 200")),
-                    found => found,
-                    "publish_basic_usage status code line",
-                    timeout: MessagingSupport.ReceiveTimeout);
-                var timetokenLine = MessagingSupport.FirstLine(Log, "pub timetoken: ");
-                Assert.That(timetokenLine != null && Regex.IsMatch(timetokenLine, @"^pub timetoken: \d{17}$"), Is.True,
-                    "publish_basic_usage printed no 17 digit timetoken line");
+                else
+                {
+                    Debug.LogError("Error occurred: " + pubnub.JsonPluggableLibrary.SerializeToJsonString(status));
+                }
             }
+            catch (Exception ex)
+            {
+                Debug.LogError($"Request cannot be executed due to error: {ex.Message}");
+            }
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         [UnityTest]
@@ -234,23 +212,16 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
             }
         }
 
-        [UnityTest]
-        public IEnumerator PublishStoreForHours() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                // snippet.publish_store_for_hours
-                var publishResult = await pubnub.Publish()
-                    .Channel("coolChannel")
-                    .Message("test")
-                    .ShouldStore(true)
-                    .Ttl(10)
-                    .ExecuteAsync();
-                // snippet.end
-
-                Assertions.NoError(publishResult.Status, "publish_store_for_hours publish");
-                Assertions.Timetoken(publishResult.Result.Timetoken, "publish_store_for_hours publish");
-            }
+        private async Task PublishStoreForHours() {
+            // snippet.publish_store_for_hours
+            var publishResult = await pubnub.Publish()
+                .Channel("coolChannel")
+                .Message("test")
+                .ShouldStore(true)
+                .Ttl(10)
+                .ExecuteAsync();
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         // snippet.publish_mobile_payload
@@ -472,124 +443,45 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
             }
         }
 
-        [UnityTest]
-        public IEnumerator SubscribeWithLogging() {
-            LogAssert.ignoreFailingMessages = true;
-            try {
-                yield return RunAsync().AsCoroutine();
-            } finally {
-                LogAssert.ignoreFailingMessages = false;
-            }
+        private void SubscribeWithLogging() {
+            // snippet.subscribe_with_logging
+            PNConfiguration pnConfiguration = new PNConfiguration(new UserId("myUniqueUserId"))
+            {
+                // subscribeKey from admin panel
+                SubscribeKey = "my_subkey", // required
+                // publishKey from admin panel (only required if publishing)
+                PublishKey = "my_pubkey",
+                // logging level declaration
+                LogLevel = PubnubLogLevel.Debug
+            };
 
-            async Task RunAsync() {
-                // snippet.subscribe_with_logging
-                PNConfiguration pnConfiguration = new PNConfiguration(new UserId("myUniqueUserId"))
+            Pubnub pubnub = PubnubUnityUtils.NewUnityPubnub(pnConfiguration);
+
+            pubnub.Subscribe<string>()
+                .Channels(new string[]
                 {
-                    // subscribeKey from admin panel
-                    SubscribeKey = "my_subkey", // required
-                    // publishKey from admin panel (only required if publishing)
-                    PublishKey = "my_pubkey",
-                    // logging level declaration
-                    LogLevel = PubnubLogLevel.Debug
-                };
-
-                Pubnub pubnub = PubnubUnityUtils.NewUnityPubnub(pnConfiguration);
-
-                pubnub.Subscribe<string>()
-                    .Channels(new string[]
-                    {
-                        // subscribe to channels
-                        "my_channel"
-                    })
-                    .Execute();
-                // snippet.end
-
-                // The sample's client is a local of the sample, so the test tracks it to destroy it in teardown.
-                DocsClients.Track(pubnub);
-
-                // The sample's client writes its SDK debug output through System.Diagnostics.Debug, which the Release build of
-                // the SDK does not emit (PubnubDefaultLogger.cs), so no SDK line reaches the Unity console before a Unity logger
-                // is attached.
-                Assert.That(Log.Contains("PubNub-" + pubnub.InstanceId), Is.False,
-                    "the sample's SDK output reached the Unity console before a Unity logger was attached");
-
-                // The transport writes each HTTP response at debug level (TransportLogger.cs:40-55). The first handshake response
-                // arrives about 30 seconds after Subscribe, so a logger attached here still receives every handshake response.
-                // The watch is attached at the same point, before any network response can arrive.
-                pubnub.SetLogger(new UnityPubNubLogger(pubnub.InstanceId));
-                var watch = MessagingWatch.Listen(pubnub);
-
-                // Measured against the public origin, a subscribe with the placeholder key gets HTTP 400 with the body
-                // "Invalid Subscribe Key" after about 30 seconds, not at once. The SDK retries with the exponential policy of
-                // PNConfiguration.cs:312, Exponential(2, 150, 6), after waits of 2, 2, 4, 8, 16 and 32 seconds
-                // (RetryConfiguration.cs:71-81 and HandshakeEffectHandler.cs:135-138). The second rejection therefore follows
-                // about 65 seconds after Subscribe. The give-up comes after the seventh rejection, about 275 seconds after
-                // Subscribe, which is past the 180 second limit of a Unity test, so this test pins the retry instead.
-                await Wait.Eventually(
-                    () => Task.FromResult(Log.Entries.Count(entry => entry.Message.Contains("operation=PNSubscribeOperation")
-                        && entry.Message.Contains("Status: 400"))),
-                    count => count >= 2,
-                    "subscribe_with_logging second handshake rejection",
-                    timeout: HandshakeRetryTimeout,
-                    interval: TimeSpan.FromSeconds(1));
-
-                // The SDK emits no status while it retries (HandshakingState.cs:36-43 and HandshakeReconnectingState.cs:49-54),
-                // so no status of any kind reaches the watch during the retries.
-                var heard = true;
-                try {
-                    await watch.NextStatus(status => true, TimeSpan.FromSeconds(1));
-                } catch (TimeoutException) {
-                    heard = false;
-                }
-
-                Assert.That(heard, Is.False, "a status reached the listener while the SDK was retrying the handshake");
-
-                // The same subscribe with the live open keyset connects.
-                var live = DocsClients.Recording(Role.Open, Resources.SampleUser);
-                var liveWatch = MessagingWatch.Listen(live);
-                var connected = liveWatch.NextConnected(new[] { Resources.MyChannel });
-                live.Subscribe<string>()
-                    .Channels(new string[] { Resources.MyChannel })
-                    .Execute();
-                var liveStatus = await connected;
-                Assert.That(liveStatus.Error, Is.False, "the live subscription reported an error status");
-            }
+                    // subscribe to channels
+                    "my_channel"
+                })
+                .Execute();
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator SubscribeBasicUsageNew() {
-            yield return RunAsync().AsCoroutine();
+        private void SubscribeBasicUsageNew() {
+            // snippet.subscribe_basic_usage_new
+            Subscription subscription1 = pubnub.Channel("channelName").Subscription();
+            subscription1.Subscribe<object>();
 
-            async Task RunAsync() {
-                var watch = MessagingWatch.Listen(pubnub);
-                var connectedChannel = watch.NextConnected(new[] { Resources.ChannelName });
-                var connectedSet = watch.NextConnected(
-                    new[] { Resources.Channel1, Resources.Channel2 },
-                    new[] { Resources.ChannelGroup1, Resources.ChannelGroup2 });
+            SubscriptionSet subscriptionSet = pubnub.SubscriptionSet(
+                new string[] { "channel1", "channel2" },
+                new string[] { "channel_group_1", "channel_group_2" },
+                SubscriptionOptions.ReceivePresenceEvents
+            );
 
-                // snippet.subscribe_basic_usage_new
-                Subscription subscription1 = pubnub.Channel("channelName").Subscription();
-                subscription1.Subscribe<object>();
-
-                SubscriptionSet subscriptionSet = pubnub.SubscriptionSet(
-                    new string[] { "channel1", "channel2" },
-                    new string[] { "channel_group_1", "channel_group_2" },
-                    SubscriptionOptions.ReceivePresenceEvents
-                );
-
-                subscriptionSet.Subscribe<object>();
-                // snippet.end
-
-                Assert.That((await connectedChannel).Error, Is.False, "the channelName subscription reported an error status");
-                Assert.That((await connectedSet).Error, Is.False, "the subscription set reported an error status");
-                var channels = pubnub.GetSubscribedChannels();
-                Assert.That(channels, Does.Contain(Resources.ChannelName), "channelName is not subscribed");
-                Assert.That(channels, Does.Contain(Resources.Channel1), "channel1 is not subscribed");
-                Assert.That(channels, Does.Contain(Resources.Channel2), "channel2 is not subscribed");
-                var groups = pubnub.GetSubscribedChannelGroups();
-                Assert.That(groups, Does.Contain(Resources.ChannelGroup1), "channel_group_1 is not subscribed");
-                Assert.That(groups, Does.Contain(Resources.ChannelGroup2), "channel_group_2 is not subscribed");
-            }
+            subscriptionSet.Subscribe<object>();
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         [UnityTest]
@@ -885,33 +777,20 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
             }
         }
 
-        [UnityTest]
-        public IEnumerator CreateSubscriptionSetFromIndividual() {
-            yield return RunAsync().AsCoroutine();
+        private void CreateSubscriptionSetFromIndividual() {
+            // snippet.create_subscription_set_from_individual
+            // Create a subscription from a channel entity
+            Subscription subscription1 = pubnub.Channel("channelName").Subscription();
 
-            async Task RunAsync() {
-                var watch = MessagingWatch.Listen(pubnub);
-                var connected = watch.NextConnected(new[] { Resources.ChannelName }, new[] { Resources.ChannelGroupName });
+            // Create a subscription from a channel group entity
+            Subscription subscription2 = pubnub.ChannelGroup("channelGroupName").Subscription();
 
-                // snippet.create_subscription_set_from_individual
-                // Create a subscription from a channel entity
-                Subscription subscription1 = pubnub.Channel("channelName").Subscription();
+            // create a subscription set from individual entities
+            SubscriptionSet subscriptionSet = subscription1.Add(subscription2);
 
-                // Create a subscription from a channel group entity
-                Subscription subscription2 = pubnub.ChannelGroup("channelGroupName").Subscription();
-
-                // create a subscription set from individual entities
-                SubscriptionSet subscriptionSet = subscription1.Add(subscription2);
-
-                subscriptionSet.Subscribe<object>();
-                // snippet.end
-
-                var status = await connected;
-                Assert.That(status.Error, Is.False, "the sample subscription reported an error status");
-                Assert.That(pubnub.GetSubscribedChannels(), Does.Contain(Resources.ChannelName), "channelName is not subscribed");
-                Assert.That(pubnub.GetSubscribedChannelGroups(), Does.Contain(Resources.ChannelGroupName),
-                    "channelGroupName is not subscribed");
-            }
+            subscriptionSet.Subscribe<object>();
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         [UnityTest]
@@ -1059,26 +938,11 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
             }
         }
 
-        [UnityTest]
-        public IEnumerator UnsubscribeAllBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var watch = MessagingWatch.Listen(pubnub);
-                var connected = watch.NextConnected(new[] { Resources.MyChannel });
-                pubnub.Subscribe<string>().Channels(new[] { Resources.MyChannel }).Execute();
-                Assert.That((await connected).Error, Is.False, "the setup subscription failed");
-
-                // snippet.unsubscribe_all_basic_usage
-                pubnub.UnsubscribeAll<string>();
-                // snippet.end
-
-                await Wait.Eventually(
-                    () => Task.FromResult(pubnub.GetSubscribedChannels()),
-                    channels => channels.Count == 0,
-                    "unsubscribe_all_basic_usage channel list",
-                    timeout: MessagingSupport.ReceiveTimeout);
-            }
+        private void UnsubscribeAllBasicUsage() {
+            // snippet.unsubscribe_all_basic_usage
+            pubnub.UnsubscribeAll<string>();
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         [UnityTest]
@@ -1468,23 +1332,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
             pubnub.AddListener(regularListener);
         }
         // snippet.end
-        // lint: used-by DevSubscribeCallbackIsRegistered
-
-        [UnityTest]
-        public IEnumerator DevSubscribeCallbackIsRegistered() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                AddListenerMethod2();
-                var watch = MessagingWatch.Listen(pubnub);
-                var connected = watch.NextConnected(new[] { Resources.MyChannel });
-                pubnub.Subscribe<string>().Channels(new[] { Resources.MyChannel }).Execute();
-                var status = await connected;
-                Assert.That(status.Error, Is.False, "the subscription with the registered callback reported an error status");
-                Assert.That(pubnub.GetSubscribedChannels(), Does.Contain(Resources.MyChannel),
-                    "my_channel is not subscribed with the registered callback");
-            }
-        }
+        // lint: compile-only covered by the C# SDK docs tests
 
         [UnityTest]
         public IEnumerator AddConnectionStatusListener() {
@@ -1511,57 +1359,23 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
             }
         }
 
-        [UnityTest]
-        public IEnumerator UnsubscribeNewBasicUsage() {
-            yield return RunAsync().AsCoroutine();
+        private void UnsubscribeNewBasicUsage() {
+            // snippet.unsubscribe_new_basic_usage
+            Subscription subscription1 = pubnub.Channel("channelName").Subscription();
 
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
+            SubscriptionSet subscriptionSet = pubnub.SubscriptionSet(
+                new string[] { "channel1", "channel2" },
+                new string[] { "channel_group_1", "channel_group_2" },
+                SubscriptionOptions.ReceivePresenceEvents
+            );
 
-                // snippet.unsubscribe_new_basic_usage
-                Subscription subscription1 = pubnub.Channel("channelName").Subscription();
+            subscription1.Subscribe<object>();
+            subscriptionSet.Subscribe<object>();
 
-                SubscriptionSet subscriptionSet = pubnub.SubscriptionSet(
-                    new string[] { "channel1", "channel2" },
-                    new string[] { "channel_group_1", "channel_group_2" },
-                    SubscriptionOptions.ReceivePresenceEvents
-                );
-
-                subscription1.Subscribe<object>();
-                subscriptionSet.Subscribe<object>();
-
-                subscription1.Unsubscribe<object>();
-                subscriptionSet.Unsubscribe<object>();
-                // snippet.end
-
-                // The recorder shows the subscribe and the leave of the sample. The handshake of the subscription set carries its
-                // channel groups in the query string, so its path shows no channel names. Its leave does name the channels.
-                var subscribed = await recorder.WaitFor(PNOperationType.PNSubscribeOperation, MessagingSupport.RecordTimeout, mark,
-                    call => call.Path.Contains(Resources.ChannelName));
-                Assert.That(subscribed.Path, Does.Contain(Resources.ChannelName), "the subscribe did not name channelName");
-                var subscribedSet = await recorder.WaitFor(PNOperationType.PNSubscribeOperation, MessagingSupport.RecordTimeout, mark,
-                    call => !call.Path.Contains(Resources.ChannelName));
-                Assert.That(subscribedSet.Method, Is.EqualTo("GET"), "the subscription set handshake was not recorded");
-                var left = await recorder.WaitFor(PNOperationType.Leave, MessagingSupport.RecordTimeout, mark,
-                    call => call.Path.Contains(Resources.ChannelName));
-                Assert.That(left.Path, Does.Contain(Resources.ChannelName), "the leave did not name channelName");
-                var leftSet = await recorder.WaitFor(PNOperationType.Leave, MessagingSupport.RecordTimeout, mark,
-                    call => call.Path.Contains(Resources.Channel1));
-                Assert.That(leftSet.Path, Does.Contain(Resources.Channel1), "the leave of the subscription set did not name channel1");
-
-                await Wait.Eventually(
-                    () => Task.FromResult(pubnub.GetSubscribedChannels()),
-                    channels => !channels.Contains(Resources.ChannelName) && !channels.Contains(Resources.Channel1)
-                        && !channels.Contains(Resources.Channel2),
-                    "unsubscribe_new_basic_usage channel list",
-                    timeout: MessagingSupport.ReceiveTimeout);
-                await Wait.Eventually(
-                    () => Task.FromResult(pubnub.GetSubscribedChannelGroups()),
-                    groups => !groups.Contains(Resources.ChannelGroup1) && !groups.Contains(Resources.ChannelGroup2),
-                    "unsubscribe_new_basic_usage group list",
-                    timeout: MessagingSupport.ReceiveTimeout);
-            }
+            subscription1.Unsubscribe<object>();
+            subscriptionSet.Unsubscribe<object>();
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         [UnityTest]

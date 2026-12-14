@@ -140,114 +140,53 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Presence {
             }
         }
 
-        [UnityTest]
-        public IEnumerator HereNowReturningState() {
-            yield return RunAsync().AsCoroutine();
+        private async Task HereNowReturningState() {
+            // snippet.here_now_returning_state
+            PNResult<PNHereNowResult> herenowResponse = await pubnub.HereNow()
+                .Channels(new string[] {
+                    // who is present on those channels?
+                    "my_channel"
+                })
+                .IncludeState(true) // include state with request (false by default)
+                .IncludeUUIDs(true) // if false, only shows occupancy count
+                .ExecuteAsync();
 
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var reader = DocsClients.Observer(Role.Open);
-                var occupantClient = DocsClients.Observer(Role.Open, Resources.PresenceOccupant);
-                var presence = await MessagingSupport.JoinAsync(occupantClient, Resources.MyChannel);
-                await occupantClient.SetPresenceState().Channels(new[] { Resources.MyChannel })
-                    .State(new Dictionary<string, object> { { "age", 20 } }).ExecuteAsync();
-                await MessagingSupport.WaitForOccupantStateAsync(reader, Resources.MyChannel, Resources.PresenceOccupant, "\"age\":20");
-                var mark = recorder.Mark();
+            PNHereNowResult herenowResult = herenowResponse.Result;
+            PNStatus status = herenowResponse.Status;
+            //handle it
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
+        }
 
-                // snippet.here_now_returning_state
-                PNResult<PNHereNowResult> herenowResponse = await pubnub.HereNow()
-                    .Channels(new string[] {
+        private async Task HereNowReturnOccupancyOnly() {
+            // snippet.here_now_return_occupancy_only
+            PNResult<PNHereNowResult> herenowResponse = await pubnub.HereNow()
+                .Channels(new string[] {
                         // who is present on those channels?
-                        "my_channel"
-                    })
-                    .IncludeState(true) // include state with request (false by default)
-                    .IncludeUUIDs(true) // if false, only shows occupancy count
-                    .ExecuteAsync();
+                    "my_channel"
+                })
+                .IncludeState(false) // include state with request (false by default)
+                .IncludeUUIDs(false) // if false, only shows occupancy count
+                .ExecuteAsync();
 
-                PNHereNowResult herenowResult = herenowResponse.Result;
-                PNStatus status = herenowResponse.Status;
-                //handle it
-                // snippet.end
-
-                var hereNowCall = await recorder.WaitFor(PNOperationType.PNHereNowOperation, MessagingSupport.RecordTimeout, mark);
-                Assertions.RecordedOk(hereNowCall, "here_now_returning_state here now");
-                Assertions.NoError(status, "here_now_returning_state here now");
-                Assert.That(herenowResult.Channels.TryGetValue(Resources.MyChannel, out var channelData), Is.True,
-                    "my_channel is missing from the here now result");
-                var occupantData = channelData.Occupants.FirstOrDefault(item => item.Uuid == Resources.PresenceOccupant);
-                Assert.That(occupantData, Is.Not.Null, "the occupant is missing from the here now result");
-                var state = pubnub.JsonPluggableLibrary.SerializeToJsonString(occupantData.State);
-                Assert.That(state.Contains("\"age\":20"), Is.True, "the occupant state was not returned");
-                presence.Stop();
-            }
+            PNHereNowResult herenowResult = herenowResponse.Result;
+            PNStatus status = herenowResponse.Status;
+            //handle it
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator HereNowReturnOccupancyOnly() {
-            yield return RunAsync().AsCoroutine();
+        private async Task WhereNowBasicUsage() {
+            // snippet.where_now_basic_usage
+            PNResult<PNWhereNowResult> wherenowResponse = await pubnub.WhereNow()
+                .ExecuteAsync();
 
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var reader = DocsClients.Observer(Role.Open);
-                var occupantClient = DocsClients.Observer(Role.Open, Resources.PresenceOccupant);
-                var presence = await MessagingSupport.JoinAsync(occupantClient, Resources.MyChannel);
-                await MessagingSupport.WaitForOccupantAsync(reader, Resources.MyChannel, Resources.PresenceOccupant);
-                var mark = recorder.Mark();
-
-                // snippet.here_now_return_occupancy_only
-                PNResult<PNHereNowResult> herenowResponse = await pubnub.HereNow()
-                    .Channels(new string[] {
-                            // who is present on those channels?
-                        "my_channel"
-                    })
-                    .IncludeState(false) // include state with request (false by default)
-                    .IncludeUUIDs(false) // if false, only shows occupancy count
-                    .ExecuteAsync();
-
-                PNHereNowResult herenowResult = herenowResponse.Result;
-                PNStatus status = herenowResponse.Status;
-                //handle it
-                // snippet.end
-
-                var hereNowCall = await recorder.WaitFor(PNOperationType.PNHereNowOperation, MessagingSupport.RecordTimeout, mark);
-                Assertions.RecordedOk(hereNowCall, "here_now_return_occupancy_only here now");
-                Assertions.NoError(status, "here_now_return_occupancy_only here now");
-                Assert.That(herenowResult.Channels.TryGetValue(Resources.MyChannel, out var channelData), Is.True,
-                    "my_channel is missing from the here now result");
-                Assert.That(channelData.Occupancy, Is.GreaterThanOrEqualTo(1), "the occupancy was not returned");
-                Assert.That(channelData.Occupants, Is.Empty, "the occupant list was returned without the flag asking for it");
-                presence.Stop();
-            }
-        }
-
-        [UnityTest]
-        public IEnumerator WhereNowBasicUsage() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var reader = DocsClients.Observer(Role.Open);
-                var presence = await MessagingSupport.JoinAsync(pubnub, Resources.WhereNowChannel);
-                await MessagingSupport.WaitForWhereNowAsync(reader, Resources.DefaultUser, Resources.WhereNowChannel);
-                var mark = recorder.Mark();
-
-                // snippet.where_now_basic_usage
-                PNResult<PNWhereNowResult> wherenowResponse = await pubnub.WhereNow()
-                    .ExecuteAsync();
-
-                PNWhereNowResult wherenowResult = wherenowResponse.Result;
-                PNStatus status = wherenowResponse.Status;
-                // returns a pojo with channels
-                // channel groups which I am part of.
-                // snippet.end
-
-                var whereNowCall = await recorder.WaitFor(PNOperationType.PNWhereNowOperation, MessagingSupport.RecordTimeout, mark);
-                Assertions.RecordedOk(whereNowCall, "where_now_basic_usage where now");
-                Assertions.NoError(status, "where_now_basic_usage where now");
-                Assert.That(wherenowResult.Channels, Does.Contain(Resources.WhereNowChannel),
-                    "the where now result does not list the channel");
-                presence.Stop();
-            }
+            PNWhereNowResult wherenowResult = wherenowResponse.Result;
+            PNStatus status = wherenowResponse.Status;
+            // returns a pojo with channels
+            // channel groups which I am part of.
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         [UnityTest]
@@ -279,123 +218,64 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Presence {
             }
         }
 
-        [UnityTest]
-        public IEnumerator WhereNowOtherUuid() {
-            yield return RunAsync().AsCoroutine();
+        private async Task WhereNowOtherUuid() {
+            // snippet.where_now_other_uuid
+            PNResult<PNWhereNowResult> wherenowResponse = await pubnub.WhereNow()
+                .Uuid("some-other-uuid") // uuid of the user we want to spy on.
+                .ExecuteAsync();
 
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var reader = DocsClients.Observer(Role.Open);
-                var otherClient = DocsClients.Observer(Role.Open, Resources.SomeOtherUuid);
-                var presence = await MessagingSupport.JoinAsync(otherClient, Resources.WhereNowChannel);
-                await MessagingSupport.WaitForWhereNowAsync(reader, Resources.SomeOtherUuid, Resources.WhereNowChannel);
-                var mark = recorder.Mark();
-
-                // snippet.where_now_other_uuid
-                PNResult<PNWhereNowResult> wherenowResponse = await pubnub.WhereNow()
-                    .Uuid("some-other-uuid") // uuid of the user we want to spy on.
-                    .ExecuteAsync();
-
-                PNWhereNowResult wherenowResult = wherenowResponse.Result;
-                PNStatus status = wherenowResponse.Status;
-                // returns a pojo with channels
-                // channel groups which "some-other-uuid" part of.ere_now_example_1
-                // snippet.end
-
-                var whereNowCall = await recorder.WaitFor(PNOperationType.PNWhereNowOperation, MessagingSupport.RecordTimeout, mark);
-                Assertions.RecordedOk(whereNowCall, "where_now_other_uuid where now");
-                Assertions.NoError(status, "where_now_other_uuid where now");
-                Assert.That(whereNowCall.Path, Does.Contain("/uuid/" + Resources.SomeOtherUuid),
-                    "the where now call did not name the other uuid");
-                Assert.That(wherenowResult.Channels, Does.Contain(Resources.WhereNowChannel),
-                    "the where now result does not list the channel");
-                presence.Stop();
-            }
+            PNWhereNowResult wherenowResult = wherenowResponse.Result;
+            PNStatus status = wherenowResponse.Status;
+            // returns a pojo with channels
+            // channel groups which "some-other-uuid" part of.ere_now_example_1
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator SetPresenceStateBasicUsage() {
-            yield return RunAsync().AsCoroutine();
+        private async Task SetPresenceStateBasicUsage() {
+            // snippet.set_presence_state_basic_usage
+            Dictionary<string, object> myState = new Dictionary<string, object>();
+            myState.Add("age", 20);
 
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var reader = DocsClients.Observer(Role.Open);
-                var presence = await MessagingSupport.JoinAsync(pubnub, Resources.Ch1, Resources.Ch2, Resources.Ch3);
-                var mark = recorder.Mark();
+            PNResult<PNSetStateResult> setstateResponse = await pubnub.SetPresenceState()
+                .Channels(new string[] {
+                    "ch1",
+                    "ch2",
+                    "ch3"
+                })
+                .State(myState)
+                .ExecuteAsync();
 
-                // snippet.set_presence_state_basic_usage
-                Dictionary<string, object> myState = new Dictionary<string, object>();
-                myState.Add("age", 20);
-
-                PNResult<PNSetStateResult> setstateResponse = await pubnub.SetPresenceState()
-                    .Channels(new string[] {
-                        "ch1",
-                        "ch2",
-                        "ch3"
-                    })
-                    .State(myState)
-                    .ExecuteAsync();
-
-                PNSetStateResult setstateResult = setstateResponse.Result;
-                PNStatus status = setstateResponse.Status;
-                // handle set state response
-                // snippet.end
-
-                var setStateCall = await recorder.WaitFor(PNOperationType.PNSetStateOperation, MessagingSupport.RecordTimeout, mark);
-                Assertions.RecordedOk(setStateCall, "set_presence_state_basic_usage set state");
-                Assertions.NoError(status, "set_presence_state_basic_usage set state");
-                await Wait.Eventually(
-                    () => MessagingSupport.StateOfAsync(reader, Resources.DefaultUser, Resources.Ch1),
-                    state => state.Contains("\"age\":20"),
-                    "set_presence_state_basic_usage state of ch1",
-                    timeout: MessagingSupport.PresenceTimeout);
-                presence.Stop();
-            }
+            PNSetStateResult setstateResult = setstateResponse.Result;
+            PNStatus status = setstateResponse.Status;
+            // handle set state response
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator GetPresenceStateBasicUsage() {
-            yield return RunAsync().AsCoroutine();
+        private async Task GetPresenceStateBasicUsage() {
+            // snippet.get_presence_state_basic_usage
+            PNResult<PNGetStateResult> getstateResponse = await pubnub.GetPresenceState()
+                .Channels(new string[] {
+                    // channels to fetch state for
+                    "ch1",
+                    "ch2",
+                    "ch3"
+                })
+                .ChannelGroups(new string[] {
+                    // channel groups to fetch state for
+                    "cg1",
+                    "cg2",
+                    "cg3"
+                })
+                .Uuid("suchUUID") // uuid of user to fetch, or for own uuid
+                .ExecuteAsync();
 
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var reader = DocsClients.Observer(Role.Open);
-                var suchClient = DocsClients.Observer(Role.Open, Resources.SuchUuid);
-                var presence = await MessagingSupport.JoinAsync(suchClient, Resources.Ch1);
-                await suchClient.SetPresenceState().Channels(new[] { Resources.Ch1 })
-                    .State(new Dictionary<string, object> { { "age", 20 } }).ExecuteAsync();
-                await MessagingSupport.WaitForOccupantStateAsync(reader, Resources.Ch1, Resources.SuchUuid, "\"age\":20");
-                var mark = recorder.Mark();
-
-                // snippet.get_presence_state_basic_usage
-                PNResult<PNGetStateResult> getstateResponse = await pubnub.GetPresenceState()
-                    .Channels(new string[] {
-                        // channels to fetch state for
-                        "ch1",
-                        "ch2",
-                        "ch3"
-                    })
-                    .ChannelGroups(new string[] {
-                        // channel groups to fetch state for
-                        "cg1",
-                        "cg2",
-                        "cg3"
-                    })
-                    .Uuid("suchUUID") // uuid of user to fetch, or for own uuid
-                    .ExecuteAsync();
-
-                PNGetStateResult getstateResult = getstateResponse.Result;
-                PNStatus status = getstateResponse.Status;
-                // handle response
-                // snippet.end
-
-                var getStateCall = await recorder.WaitFor(PNOperationType.PNGetStateOperation, MessagingSupport.RecordTimeout, mark);
-                Assertions.RecordedOk(getStateCall, "get_presence_state_basic_usage get state");
-                Assertions.NoError(status, "get_presence_state_basic_usage get state");
-                var state = pubnub.JsonPluggableLibrary.SerializeToJsonString(getstateResult.StateByUUID);
-                Assert.That(state.Contains("\"age\":20"), Is.True, "the state of suchUUID was not returned");
-                presence.Stop();
-            }
+            PNGetStateResult getstateResult = getstateResponse.Result;
+            PNStatus status = getstateResponse.Status;
+            // handle response
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         [UnityTest]
@@ -481,52 +361,32 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Presence {
             }
         }
 
-        [UnityTest]
-        public IEnumerator SetPresenceStateForChannelGroups() {
-            yield return RunAsync().AsCoroutine();
+        private async Task SetPresenceStateForChannelGroups() {
+            // snippet.set_presence_state_for_channel_groups
+            Dictionary<string, object> myState = new Dictionary<string, object>();
+            myState.Add("age", 20);
 
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var reader = DocsClients.Observer(Role.Open);
-                var presence = await MessagingWatch.Start(pubnub, new[] { Resources.Ch1, Resources.Ch2, Resources.Ch3 },
-                    new[] { Resources.Cg1, Resources.Cg2, Resources.Cg3 }, withPresence: true);
-                var mark = recorder.Mark();
+            PNResult<PNSetStateResult> setstateResponse = await pubnub.SetPresenceState()
+                .ChannelGroups(new string[] {
+                    // apply on those channel groups
+                    "cg1",
+                    "cg2",
+                    "cg3"
+                })
+                .Channels(new string[] {
+                    // apply on those channels
+                    "ch1",
+                    "ch2",
+                    "ch3"
+                })
+                .State(myState) // the new state
+                .ExecuteAsync();
 
-                // snippet.set_presence_state_for_channel_groups
-                Dictionary<string, object> myState = new Dictionary<string, object>();
-                myState.Add("age", 20);
-
-                PNResult<PNSetStateResult> setstateResponse = await pubnub.SetPresenceState()
-                    .ChannelGroups(new string[] {
-                        // apply on those channel groups
-                        "cg1",
-                        "cg2",
-                        "cg3"
-                    })
-                    .Channels(new string[] {
-                        // apply on those channels
-                        "ch1",
-                        "ch2",
-                        "ch3"
-                    })
-                    .State(myState) // the new state
-                    .ExecuteAsync();
-
-                PNSetStateResult setstateResult = setstateResponse.Result;
-                PNStatus status = setstateResponse.Status;
-                // on new state for those channels
-                // snippet.end
-
-                var setStateCall = await recorder.WaitFor(PNOperationType.PNSetStateOperation, MessagingSupport.RecordTimeout, mark);
-                Assertions.RecordedOk(setStateCall, "set_presence_state_for_channel_groups set state");
-                Assertions.NoError(status, "set_presence_state_for_channel_groups set state");
-                await Wait.Eventually(
-                    () => MessagingSupport.StateOfAsync(reader, Resources.DefaultUser, Resources.Ch1),
-                    state => state.Contains("\"age\":20"),
-                    "set_presence_state_for_channel_groups state of ch1",
-                    timeout: MessagingSupport.PresenceTimeout);
-                presence.Stop();
-            }
+            PNSetStateResult setstateResult = setstateResponse.Result;
+            PNStatus status = setstateResponse.Status;
+            // on new state for those channels
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
         }
     }
 }
