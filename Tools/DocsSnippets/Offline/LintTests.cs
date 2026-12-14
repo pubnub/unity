@@ -294,6 +294,35 @@ public class LintTests
         }
     }
 
+    [Test]
+    public void CompileOnlyRegionIsExemptFromRunRules()
+    {
+        var root = NewTempRoot();
+        try
+        {
+            var dir = Path.Combine(SnippetScan.SourceDir(root), "Live", "Lint");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "CompileOnlyRunRules.cs"), Fixture(CompileOnlyRunRules));
+            WriteResources(root);
+
+            // A catch without a wait (M7), a return (H3) and a Retry call (H6) are errors in a running region. No test
+            // runs these compile-only regions, so the file reports none of them.
+            var report = LintMarkers.Run(root);
+            var findings = report.Errors.Concat(report.Warnings)
+                .Where(finding => finding.Path.EndsWith("/Live/Lint/CompileOnlyRunRules.cs", StringComparison.Ordinal))
+                .ToList();
+            Assert.That(findings, Is.Empty, Describe(findings));
+
+            var scan = SnippetScan.Scan(root);
+            Assert.That(scan.Regions.Count(item => item.Mode == "compile-only"), Is.EqualTo(3),
+                "the three regions of the fixture did not all get mode compile-only");
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
     /// <summary>The temporary tree's Support/Resources.cs: the names the R1 self-tests may use.</summary>
     private static void WriteResources(string root)
     {
@@ -657,6 +686,48 @@ public class LintTests
             // snippet.helper_without_lint
             var plain = 2;
             // snippet.end
+        }
+
+        [Test]
+        public void NoRegion()
+        {
+        }
+        """;
+
+    private const string CompileOnlyRunRules = """
+        public void CatchWithoutWait()
+        {
+            // snippet.compile_only_catch
+            try
+            {
+                pubnub.Publish().Channel(channel).Execute();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            // snippet.end
+            // lint: compile-only fixture that no test runs, so its catch needs no wait
+        }
+
+        public void ReturnInRegion()
+        {
+            // snippet.compile_only_return
+            var value = 1;
+            return;
+            // snippet.end
+            // lint: compile-only fixture that no test runs, so its return skips no assertion
+        }
+
+        public async Task RetriedRegion()
+        {
+            await Retry.RetryTransient(async () =>
+            {
+                // snippet.compile_only_retry
+                var attempt = 2;
+                // snippet.end
+                // lint: compile-only fixture that no test runs, so no retry repeats it
+            }, "label");
         }
 
         [Test]

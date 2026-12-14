@@ -18,6 +18,7 @@ public sealed record LintReport(IReadOnlyList<LintFinding> Errors, IReadOnlyList
 /// H7 no compile-only comment after a region that a test runs,
 /// W1 the test method name matches its first region, ignoring case (warning), R1 a literal resource name in a region is listed in
 /// Support/Resources.cs.
+/// M7, H3, H6 and R1 concern a run, so they skip a compile-only region, which no test runs. The other rules apply to every region.
 /// </summary>
 public static class LintMarkers
 {
@@ -107,10 +108,14 @@ public static class LintMarkers
             }
         }
 
+        // Rules M7, H3, H6 and R1 concern a run. A compile-only region is never run, so they skip it.
+        var executed = region.Mode != "compile-only";
+
         var assertions = AssertionCode(region);
         // An exception region of a whole-file sample is run by the test that names its class, which asserts its effects,
         // so the wait rule does not apply to it.
-        if (region.Mode != "exception"
+        if (executed
+            && region.Mode != "exception"
             && region.NoRequestNote.Length == 0
             && visible.Any(line => CatchWord.IsMatch(file.Code[line]))
             && !assertions.Any(code => code.Contains(".WaitFor(", StringComparison.Ordinal)))
@@ -128,19 +133,22 @@ public static class LintMarkers
 
         foreach (var ret in file.Returns)
         {
-            if (ret.Line > region.StartLine && ret.Line < region.EndLine && ret.Depth == region.Depth)
+            if (executed && ret.Line > region.StartLine && ret.Line < region.EndLine && ret.Depth == region.Depth)
             {
                 Add("H3", "error", ret.Line, $"return inside the region {region.Id} would skip its assertions");
             }
         }
 
-        if (region.ParenOpeners.Any(opener => RetryOpener.IsMatch(opener)))
+        if (executed && region.ParenOpeners.Any(opener => RetryOpener.IsMatch(opener)))
         {
             Add("H6", "error", region.StartLine,
                 $"the region {region.Id} sits inside an open Retry or Wait call");
         }
 
-        CheckResourceNames(region, findings, listed);
+        if (executed)
+        {
+            CheckResourceNames(region, findings, listed);
+        }
     }
 
     /// <summary>
