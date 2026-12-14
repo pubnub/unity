@@ -187,14 +187,17 @@ strings with a small lexer and tracks braces, so it reads the marker, brace and 
   `WaitFor(` and the names of the test helpers.
 - M7: a region with a `catch` has a `.WaitFor(` call after its end marker in the same method. Exception regions are exempt.
 - M8: a hidden block holds 1 to 3 lines.
-- H1: a region is in a `[Test]` or `[UnityTest]` method, or it is the `using` region, or a lint comment follows it, or its
-  id is listed in `snippet-exceptions.json` for its file.
+- H1: a region is in a `[Test]` or `[UnityTest]` method, or it is the `using` region, or a lint comment after its end marker
+  accepts it (see Escape comments), or its id is listed in `snippet-exceptions.json` for its file. A region in a method
+  without `[Test]` is accepted only by `// lint: compile-only`.
 - H2: a live region has an assertion after its end marker in the same method.
 - H3: no `return` sits at the depth of a region's start, so no return skips the assertions.
 - H4: no `[Ignore`, `[Explicit`, `[UnityPlatform`, `Assert.Ignore`, `Assert.Inconclusive`, `Assume.That` or `Assert.Pass`
   under `PubNubUnity/Assets/DocsSnippets`.
 - H5: a whole-file sample, a file with markers and no test method, is named by the class of some test method.
 - H6: no region sits inside an open `Retry.`, `Wait.Eventually` or `Wait.Settled` call.
+- H7: a region in a `[Test]` or `[UnityTest]` method has no `// lint: compile-only` comment after its end marker. The test
+  runs the region, so the comment would contradict it.
 - W1 (warning): a test method is named the PascalCase of the first region it holds. The comparison ignores case.
 - R1: a string literal that is an argument of a channel, group, user or device call in the visible text of a region is
   written in `PubNubUnity/Assets/DocsSnippets/Support/Resources.cs`.
@@ -203,8 +206,10 @@ strings with a small lexer and tracks braces, so it reads the marker, brace and 
 
 - `// lint: used-by <MethodName>` right after `// snippet.end` of a class member or file-scope region names the
   `[Test]` or `[UnityTest]` method in the same file that runs it.
-- `// lint: compile-only <reason>` right after `// snippet.end` marks a region that is compiled but not run. The reason
-  is required.
+- `// lint: compile-only <reason>` right after `// snippet.end` marks a region that is compiled but not run by a test of its
+  own. It works for a class member, a file-scope region, or a region in a method without `[Test]`, such as a helper method.
+  The coverage manifest records such a region as `compile-only`. A region in a `[Test]` or `[UnityTest]` method cannot use
+  it (rule H7), because that test runs the region. The reason is required.
 - `// lint: no-request <reason>` right after `// snippet.end` says the region sends no request. A catch in such a region
   needs no `.WaitFor(` call under rule M7. The reason is required.
 - A region listed in `snippet-exceptions.json` needs no lint comment. Its file is the `path` of the entry, its id is in

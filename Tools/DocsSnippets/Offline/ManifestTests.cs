@@ -79,6 +79,33 @@ public class ManifestTests
     }
 
     [Test]
+    public void ManifestWritesCompileOnlyForAMethodRegion()
+    {
+        var root = NewTempRoot();
+        try
+        {
+            var dir = Path.Combine(SnippetScan.SourceDir(root), "Live", "Manifest");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "CompileOnlyDocsTests.cs"), CompileOnlyFixture);
+
+            var json = Manifest.Build(root);
+            using var document = JsonDocument.Parse(json);
+            var region = document.RootElement.GetProperty("snippets").EnumerateArray()
+                .Single(item => item.GetProperty("id").GetString() == "helper_region");
+            Assert.That(region.GetProperty("mode").GetString(), Is.EqualTo("compile-only"),
+                "a region in a method without [Test] with a compile-only comment is compile-only");
+            Assert.That(region.GetProperty("test").GetString(), Is.EqualTo(""),
+                "a compile-only region names no test method");
+            Assert.That(region.GetProperty("class").GetString(),
+                Is.EqualTo("PubNub.Unity.DocsSnippets.Live.Manifest.CompileOnlyDocsTests"));
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    [Test]
     public void ExceptionsFileHasTheShape()
     {
         var root = Equivalence.RepoRoot();
@@ -139,6 +166,26 @@ public class ManifestTests
                 var a = 1;
                 // snippet.end
                 Assertions.NoError(a, "after");
+            }
+        }
+        """;
+
+    private const string CompileOnlyFixture = """
+        namespace PubNub.Unity.DocsSnippets.Live.Manifest;
+
+        public sealed class CompileOnlyDocsTests
+        {
+            public void HelperRegion()
+            {
+                // snippet.helper_region
+                var a = 1;
+                // snippet.end
+                // lint: compile-only fixture helper that no test of its own runs
+            }
+
+            [Test]
+            public void NoRegion()
+            {
             }
         }
         """;
