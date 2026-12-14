@@ -16,7 +16,7 @@ public class LintTests
 {
     private static readonly string[] RequiredRules =
     {
-        "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "H1", "H2", "H3", "H4", "H5", "H6", "W1", "R1",
+        "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "H1", "H2", "H3", "H4", "H5", "H6", "H7", "W1", "R1",
     };
 
     /// <summary>One self-test file: it must report Rule on the first line that contains Anchor (the Nth one).</summary>
@@ -238,6 +238,62 @@ public class LintTests
         }
     }
 
+    [Test]
+    public void CompileOnlyLintDependsOnTheMethod()
+    {
+        var root = NewTempRoot();
+        try
+        {
+            var dir = Path.Combine(SnippetScan.SourceDir(root), "Live", "Lint");
+            Directory.CreateDirectory(dir);
+            var helpers = Fixture(CompileOnlyHelpers);
+            var testMethod = Fixture(H7TestCompileOnly);
+            File.WriteAllText(Path.Combine(dir, "CompileOnlyHelpers.cs"), helpers);
+            File.WriteAllText(Path.Combine(dir, "CompileOnlyTest.cs"), testMethod);
+            WriteResources(root);
+
+            var report = LintMarkers.Run(root);
+            var helperPath = "/Live/Lint/CompileOnlyHelpers.cs";
+            var testPath = "/Live/Lint/CompileOnlyTest.cs";
+
+            // A method without [Test] that has the lint comment is compile-only, and no H1 reports it.
+            Assert.That(report.Errors.Where(finding => finding.Path.EndsWith(helperPath, StringComparison.Ordinal))
+                    .Select(finding => finding.Rule).ToList(),
+                Is.EqualTo(new[] { "H1" }),
+                "the helper file should report only the region without a lint comment");
+            var withoutLint = AnchorLine(helpers, "// snippet.helper_without_lint", 1);
+            Assert.That(
+                report.Errors.Any(finding => finding.Rule == "H1" && finding.Path.EndsWith(helperPath, StringComparison.Ordinal)
+                    && finding.Line == withoutLint),
+                Is.True,
+                $"H1 did not report the method region without a lint comment at line {withoutLint}");
+
+            // A [Test] method with the lint comment is a lint error (H7), and the region stays live.
+            var running = AnchorLine(testMethod, "// snippet.test_compile_only", 1);
+            Assert.That(report.Errors.Where(finding => finding.Path.EndsWith(testPath, StringComparison.Ordinal))
+                    .Select(finding => finding.Rule).ToList(),
+                Is.EqualTo(new[] { "H7" }),
+                "the test method with a compile-only comment should report only H7");
+            Assert.That(
+                report.Errors.Any(finding => finding.Rule == "H7" && finding.Path.EndsWith(testPath, StringComparison.Ordinal)
+                    && finding.Line == running),
+                Is.True,
+                $"H7 did not report the test region at line {running}");
+
+            var scan = SnippetScan.Scan(root);
+            Assert.That(scan.Regions.Single(item => item.Id == "helper_compile_only").Mode, Is.EqualTo("compile-only"),
+                "a method region with a compile-only comment did not get mode compile-only");
+            Assert.That(scan.Regions.Single(item => item.Id == "helper_without_lint").Mode, Is.Empty,
+                "a method region without a lint comment got a mode");
+            Assert.That(scan.Regions.Single(item => item.Id == "test_compile_only").Mode, Is.EqualTo("live"),
+                "a region in a [Test] method stayed live under H7");
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
     /// <summary>The temporary tree's Support/Resources.cs: the names the R1 self-tests may use.</summary>
     private static void WriteResources(string root)
     {
@@ -302,6 +358,7 @@ public class LintTests
         new("H2", "UnityTestNoAssert", "// snippet.unity_no_assert", 1, Fixture(UnityTestNoAssert)),
         new("H5", "OrphanSample", "// snippet.orphan_region", 1, H5OrphanSample),
         new("H6", "H6Retry", "// snippet.retry_region", 1, Fixture(H6Retry)),
+        new("H7", "H7TestCompileOnly", "// snippet.test_compile_only", 1, Fixture(H7TestCompileOnly)),
         new("W1", "W1Name", "// snippet.publish_basic_usage", 1, Fixture(W1Name)),
         new("R1", "R1Unlisted", ".Channel(\"lint-self-test-unlisted\")", 1, Fixture(R1Unlisted)),
     };
@@ -571,6 +628,40 @@ public class LintTests
                 // snippet.end
             }, "label");
             Assertions.NoError(a, "after");
+        }
+        """;
+
+    private const string H7TestCompileOnly = """
+        [Test]
+        public void TestCompileOnly()
+        {
+            // snippet.test_compile_only
+            var running = 3;
+            // snippet.end
+            // lint: compile-only fixture with a comment that contradicts the test
+            Assert.That(running, Is.EqualTo(3), "after");
+        }
+        """;
+
+    private const string CompileOnlyHelpers = """
+        public void HelperWithLint()
+        {
+            // snippet.helper_compile_only
+            var helper = 1;
+            // snippet.end
+            // lint: compile-only fixture helper that no test of its own runs
+        }
+
+        public void HelperWithoutLint()
+        {
+            // snippet.helper_without_lint
+            var plain = 2;
+            // snippet.end
+        }
+
+        [Test]
+        public void NoRegion()
+        {
         }
         """;
 

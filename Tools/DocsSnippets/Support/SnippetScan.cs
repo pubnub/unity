@@ -219,7 +219,7 @@ public sealed class ScanResult
     /// <summary>Every test class under Live.</summary>
     public List<TestClassInfo> TestClasses { get; } = new();
 
-    /// <summary>The findings of the marker scan (M1 to M4, M8 and H1).</summary>
+    /// <summary>The findings of the marker scan (M1 to M4, M8, H1 and H7).</summary>
     public List<LintFinding> Findings { get; } = new();
 }
 
@@ -722,12 +722,28 @@ public static class SnippetScan
             region.NoRequestNote = noRequest.Groups[1].Value.Trim();
         }
 
+        var next = region.EndLine + 1 < file.Lines.Length ? file.Lines[region.EndLine + 1].Trim() : "";
+        var compileOnly = CompileOnly.Match(next);
         if (region.Context == RegionContext.Method)
         {
             if (region.Method!.IsTest)
             {
+                // The test runs the region, so a compile-only comment after it contradicts the run (rule H7). The region
+                // stays live, so its assertions still run.
+                if (compileOnly.Success)
+                {
+                    file.Error("H7", region.StartLine,
+                        $"the region {region.Id} is in the [Test] method {region.Method.Name}, which runs it, " +
+                        "so the compile-only lint comment after snippet.end contradicts it");
+                }
+
                 region.Mode = "live";
                 region.TestMethod = region.Method;
+            }
+            else if (compileOnly.Success)
+            {
+                region.Mode = "compile-only";
+                region.LintNote = compileOnly.Groups[1].Value.Trim();
             }
             else if (Manifest.IsException(exceptions, file.RepoPath, region.Id))
             {
@@ -751,7 +767,6 @@ public static class SnippetScan
             return;
         }
 
-        var next = region.EndLine + 1 < file.Lines.Length ? file.Lines[region.EndLine + 1].Trim() : "";
         var usedBy = UsedBy.Match(next);
         if (usedBy.Success)
         {
@@ -770,7 +785,6 @@ public static class SnippetScan
             return;
         }
 
-        var compileOnly = CompileOnly.Match(next);
         if (compileOnly.Success)
         {
             region.Mode = "compile-only";

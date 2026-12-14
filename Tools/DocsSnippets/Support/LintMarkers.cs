@@ -12,9 +12,10 @@ public sealed record LintReport(IReadOnlyList<LintFinding> Errors, IReadOnlyList
 
 /// <summary>
 /// Static checks of the snippet markers under Live and Samples, and of the skip ban under the DocsSnippets folder. Rules:
-/// M1 to M4 and M8 and H1 come from the scan. M5 empty region, M6 test-only code in the visible text,
+/// M1 to M4 and M8 and H1 and H7 come from the scan. M5 empty region, M6 test-only code in the visible text,
 /// M7 catch needs a WaitFor after the end marker unless a no-request comment says the region sends none, H2 an assertion after the end marker, H3 no return at the
 /// region depth, H4 no skips, H5 whole-file samples named by a test, H6 no region inside Retry or Wait calls,
+/// H7 no compile-only comment after a region that a test runs,
 /// W1 the test method name matches its first region, ignoring case (warning), R1 a literal resource name in a region is listed in
 /// Support/Resources.cs.
 /// </summary>
