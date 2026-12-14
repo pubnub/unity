@@ -5,38 +5,18 @@ using PubnubApi.Unity;
 // snippet.end
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using NUnit.Framework;
-using PubnubApi.Unity.DocsSnippets.Support;
-using UnityEngine.TestTools;
 using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.AccessManager {
     /// <summary>
-    /// Live tests of the DataSync token docs samples (AccessManager/AccessManagerSample.cs). The DataSync keyset
-    /// needs a token for its DataSync objects, and its grants need the secret key of the DataSync keyset. The sample prints the
-    /// token, and the test revokes it.
+    /// The DataSync token docs samples (AccessManager/AccessManagerSample.cs). The DataSync keyset needs a token for its
+    /// DataSync objects, and its grants need the secret key of the DataSync keyset. The C# SDK docs tests run these samples
+    /// against the live service, so the samples are compiled only here.
     /// </summary>
-    public class AccessManagerDataSyncDocsTests : DocsSnippetTest {
-        private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
-
-        private Pubnub pubnub;
-
-        [SetUp]
-        public void SetUp() {
-            pubnub = AccessManagerSupport.Server(Role.DataSync);
-        }
-
-        [UnityTest]
-        public IEnumerator GrantTokenDatasync() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+    public class AccessManagerDataSyncDocsTests {
+        private async Task GrantTokenDatasync(Pubnub pubnub) {
                 // snippet.grant_token_datasync
                 try
                 {
@@ -72,26 +52,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.AccessManager {
                     Debug.Log($"Request can't be executed due to error: {ex.Message}");
                 }
                 // snippet.end
-
-                var token = AccessManagerSupport.LastPlainLine(Log);
-                AccessManagerSupport.RevokeAfter(pubnub, "revoke the DataSync token", token);
-                var grantCall = await recorder
-                    .WaitFor(PNOperationType.PNAccessManagerGrantToken, RecordTimeout, mark);
-                Assertions.RecordedOk(grantCall, "grant_token_datasync grant");
-                Assert.That(Log.Contains("Request can't be executed"), Is.False,
-                    "grant_token_datasync logged the error line of a grant that the service refused");
-                Assert.That(string.IsNullOrEmpty(token), Is.False, "grant_token_datasync printed no token");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator GrantTokenDatasyncProjection() {
-            yield return RunAsync().AsCoroutine();
-
-            async Task RunAsync() {
-                var recorder = DocsClients.RecorderOf(pubnub);
-                var mark = recorder.Mark();
-
+        private async Task GrantTokenDatasyncProjection(Pubnub pubnub) {
                 // snippet.grant_token_datasync_projection
                 try
                 {
@@ -137,16 +101,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.AccessManager {
                     Debug.Log($"Request can't be executed due to error: {ex.Message}");
                 }
                 // snippet.end
-
-                var token = AccessManagerSupport.LastPlainLine(Log);
-                AccessManagerSupport.RevokeAfter(pubnub, "revoke the DataSync projection token", token);
-                var grantCall = await recorder
-                    .WaitFor(PNOperationType.PNAccessManagerGrantToken, RecordTimeout, mark);
-                Assertions.RecordedOk(grantCall, "grant_token_datasync_projection grant");
-                Assert.That(Log.Contains("Request can't be executed"), Is.False,
-                    "grant_token_datasync_projection logged the error line of a grant that the service refused");
-                Assert.That(string.IsNullOrEmpty(token), Is.False, "grant_token_datasync_projection printed no token");
-            }
+            // lint: compile-only covered by the C# SDK docs tests
         }
     }
 }

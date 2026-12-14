@@ -1,8 +1,4 @@
-using System;
-using System.Linq;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 
 namespace PubnubApi.Unity.DocsSnippets.Support {
     /// <summary>
@@ -53,37 +49,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
                 var revoked = await server.RevokeToken().Token(value).ExecuteAsync();
                 return revoked.Status;
             });
-        }
-
-        /// <summary>
-        /// The token of the JSON result that a sample logged, read from the capture. Returns null when no logged JSON object
-        /// has a string Token property.
-        /// </summary>
-        public static string TokenOfLoggedJson(LogCapture log) {
-            foreach (var entry in log.Entries) {
-                if (!entry.Message.StartsWith("{", StringComparison.Ordinal)) {
-                    continue;
-                }
-
-                try {
-                    var token = JObject.Parse(entry.Message)["Token"];
-                    if (token != null && token.Type == JTokenType.String) {
-                        return token.Value<string>();
-                    }
-                } catch (JsonException) {
-                    // Not the result line of the sample.
-                }
-            }
-
-            return null;
-        }
-
-        /// <summary>The last non-empty plain log message of the capture, or null. A sample that logs its token alone uses it.</summary>
-        public static string LastPlainLine(LogCapture log) {
-            return log.Entries
-                .Where(entry => entry.Type == UnityEngine.LogType.Log && entry.Message.Length > 0)
-                .Select(entry => entry.Message)
-                .LastOrDefault();
         }
     }
 }

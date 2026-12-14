@@ -7,6 +7,7 @@ using PubnubApi.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using NUnit.Framework;
 using PubnubApi.Security.Crypto;
 using PubnubApi.Security.Crypto.Cryptors;
@@ -15,37 +16,18 @@ using UnityEngine.TestTools;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Configuration {
     /// <summary>
-    /// Live tests of the configuration docs samples (Configuration/ConfigurationSample.cs). The text between a
-    /// start marker and its end marker is the published sample. The arrangement is above it and the assertions below it.
-    /// The samples here build configurations and clients without a request, so the tests pin the values the configuration
-    /// holds afterwards. The pubnub field is the recording client of the open keyset, assigned in SetUp, for the sample
-    /// that reads its user id from a shared client.
+    /// Live tests of the configuration docs samples (Configuration/ConfigurationSample.cs). The text between a start marker
+    /// and its end marker is the published sample. The samples that build a client without keys, and the samples that only set
+    /// configuration values, are compiled only, because the C# SDK docs tests cover them. The live tests keep the samples that
+    /// build a client with the Unity layer, and the WebGL and HTTP/2 variants.
     /// </summary>
     public class ConfigurationDocsTests : DocsSnippetTest {
-        private Pubnub pubnub;
-
-        [SetUp]
-        public void SetUp() {
-            pubnub = DocsClients.Recording(Role.Open);
-        }
-
         [UnityTest]
-        public IEnumerator InitConfig() {
-            // snippet.init_config
-            PNConfiguration pnConfiguration = new PNConfiguration(new UserId("myUniqueUserId"));
-            // snippet.end
+        public IEnumerator NewPubnub() {
+            yield return RunAsync().AsCoroutine();
 
-            // snippet.crypto
-            // encrypts using 256-bit AES-CBC cipher (recommended)
-            // decrypts data encrypted with the legacy and the 256-bit AES-CBC ciphers
-            pnConfiguration.CryptoModule = new CryptoModule(new AesCbcCryptor("enigma"),
-                new List<ICryptor> { new LegacyCryptor("enigma") });
-
-            // encrypts with 128-bit cipher key entropy (legacy)
-            // decrypts data encrypted with the legacy and the 256-bit AES-CBC ciphers
-            pnConfiguration.CryptoModule = new CryptoModule(new LegacyCryptor("enigma"),
-                new List<ICryptor> { new AesCbcCryptor("enigma") });
-            // snippet.end
+            async Task RunAsync() {
+                PNConfiguration pnConfiguration = new PNConfiguration(new UserId("myUniqueUserId"));
 
             // snippet.new_pubnub
             Pubnub pubnub = PubnubUnityUtils.NewUnityPubnub(pnConfiguration);
@@ -59,66 +41,68 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Configuration {
 
             // snippet.end
 
-            DocsClients.Track(pubnub);
+                DocsClients.Track(pubnub);
 
-            // The sample sets no keys, so the test pins the user id and the crypto module only.
-            Assert.That(pnConfiguration.UserId.ToString(), Is.EqualTo(Resources.SampleUser),
-                "init_config user id is not the documented one");
-            Assert.That(pubnub.GetCurrentUserId().ToString(), Is.EqualTo(Resources.SampleUser),
-                "new_pubnub client does not carry the documented user id");
+                // The sample sets no keys, so the test pins the user id of the client it builds.
+                Assert.That(pubnub.GetCurrentUserId().ToString(), Is.EqualTo(Resources.SampleUser),
+                    "new_pubnub client does not carry the documented user id");
 
-            // The final crypto module writes with the legacy cryptor and reads the AES-CBC cryptor too.
-            const string marker = "configuration sample";
-            var legacyReader = new CryptoModule(new LegacyCryptor("enigma"), new List<ICryptor>());
-            var aesWriter = new CryptoModule(new AesCbcCryptor("enigma"), new List<ICryptor>());
-            Assert.That(legacyReader.Decrypt(pnConfiguration.CryptoModule.Encrypt(marker)), Is.EqualTo(marker),
-                "the crypto module of crypto does not write with the legacy cryptor");
-            Assert.That(pnConfiguration.CryptoModule.Decrypt(aesWriter.Encrypt(marker)), Is.EqualTo(marker),
-                "the crypto module of crypto cannot read AES-CBC messages");
-            yield return null;
+                // The same user id on the live open keyset. Only the keys differ from the documented client.
+                var live = DocsClients.Recording(Role.Open, pnConfiguration.UserId.ToString());
+                var time = await live.Time().ExecuteAsync();
+                Assertions.NoError(time.Status, "time with the live open keys");
+                Assertions.Timetoken(time.Result.Timetoken, "time with the live open keys");
+            }
         }
 
-        [UnityTest]
-        public IEnumerator GetUserId() {
+        private void InitConfig() {
+            // snippet.init_config
+            PNConfiguration pnConfiguration = new PNConfiguration(new UserId("myUniqueUserId"));
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
+
+            // snippet.crypto
+            // encrypts using 256-bit AES-CBC cipher (recommended)
+            // decrypts data encrypted with the legacy and the 256-bit AES-CBC ciphers
+            pnConfiguration.CryptoModule = new CryptoModule(new AesCbcCryptor("enigma"),
+                new List<ICryptor> { new LegacyCryptor("enigma") });
+
+            // encrypts with 128-bit cipher key entropy (legacy)
+            // decrypts data encrypted with the legacy and the 256-bit AES-CBC ciphers
+            pnConfiguration.CryptoModule = new CryptoModule(new LegacyCryptor("enigma"),
+                new List<ICryptor> { new AesCbcCryptor("enigma") });
+            // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
+        }
+
+        private void GetUserId(Pubnub pubnub) {
             // snippet.get_user_id
             UserId currentUserId = pubnub.GetCurrentUserId();
             // snippet.end
-
-            // The shared client was built with the recording user id.
-            Assert.That(currentUserId.ToString(), Is.EqualTo(Resources.DefaultUser),
-                "get_user_id did not return the user id of the client");
-            yield return null;
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator ChangeUserId() {
+        private void ChangeUserId() {
             // snippet.change_user_id
             //Setting the initial UserId
             PNConfiguration pnConfiguration = new PNConfiguration(new UserId("myUniqueUserId"));
             //Changing to a new UserId
             pnConfiguration.UserId = new UserId("myUserId");
             // snippet.end
-
-            Assert.That(pnConfiguration.UserId.ToString(), Is.EqualTo("myUserId"),
-                "the user id after the change is not myUserId");
-            yield return null;
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
-        [UnityTest]
-        public IEnumerator FilterExpression() {
+        private void FilterExpression() {
             // snippet.filter_expression
             PNConfiguration pnConfiguration = new PNConfiguration(new UserId("myUniqueUserId"));
             pnConfiguration.FilterExpression = "such=wow";
             // snippet.end
+            // lint: compile-only covered by the C# SDK docs tests
 
             // snippet.get_filter_expression
             string filterExpression = pnConfiguration.FilterExpression;
             // snippet.end
-
-            Assert.That(filterExpression, Is.EqualTo("such=wow"), "the documented filter expression differs");
-            Assert.That(pnConfiguration.FilterExpression, Is.EqualTo("such=wow"),
-                "the filter expression of the configuration differs from the documented one");
-            yield return null;
+            // lint: compile-only covered by the C# SDK docs tests
         }
 
         [UnityTest]

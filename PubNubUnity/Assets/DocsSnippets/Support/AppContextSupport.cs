@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -87,53 +86,11 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
                 .ExecuteAsync();
         }
 
-        /// <summary>Adds the user to the members of the channel and registers its removal for the end of the test.</summary>
-        public static async Task SeedChannelMemberAsync(Pubnub client, string channel, string uuid) {
-            var write = await Retry.Transient(
-                () => client.SetChannelMembers().Channel(channel)
-                    .Uuids(new List<PNChannelMember> { new PNChannelMember() { Uuid = uuid } })
-                    .ExecuteAsync(),
-                "seed channel members");
-            Assertions.NoError(write.Status, "seed the channel members");
-            RemoveChannelMemberAfterTest(client, channel, uuid);
-            await Wait.Eventually(
-                () => ReadChannelMembersAsync(client, channel),
-                read => MemberUuids(read.Result).Contains(uuid),
-                "seeded channel members");
-        }
-
-        /// <summary>Registers the removal of one channel member for the end of the test. A missing member is not an error.</summary>
-        public static void RemoveChannelMemberAfterTest(Pubnub client, string channel, string uuid) {
-            Cleanup.AfterTest("remove channel member " + channel + " " + uuid, async () =>
-                (await client.RemoveChannelMembers().Channel(channel)
-                    .Uuids(new List<string> { uuid })
-                    .ExecuteAsync()).Status);
-        }
-
-        /// <summary>Reads the members of a channel, with their user ids.</summary>
-        public static Task<PNResult<PNChannelMembersResult>> ReadChannelMembersAsync(Pubnub client, string channel) {
-            return client.GetChannelMembers().Channel(channel)
-                .Include(new PNChannelMemberField[] { PNChannelMemberField.UUID })
-                .ExecuteAsync();
-        }
-
         /// <summary>The channel names of a memberships result. Empty when the result holds no memberships.</summary>
         public static List<string> MembershipChannels(PNMembershipsResult result) {
             return result?.Memberships?
                 .Select(item => item.ChannelMetadata?.Channel ?? string.Empty)
                 .ToList() ?? new List<string>();
-        }
-
-        /// <summary>The user ids of a channel members result. Empty when the result holds no members.</summary>
-        public static List<string> MemberUuids(PNChannelMembersResult result) {
-            return result?.ChannelMembers?
-                .Select(item => item.UuidMetadata?.Uuid ?? string.Empty)
-                .ToList() ?? new List<string>();
-        }
-
-        /// <summary>The recorded calls of one operation, from the mark on. Pass the mark taken before the sample ran.</summary>
-        public static IReadOnlyList<RecordedCall> CallsSince(RecordingHttpClientService recorder, int mark, PNOperationType operation) {
-            return recorder.Calls.Where(call => call.Index >= mark && call.Operation == operation).ToList();
         }
     }
 }
