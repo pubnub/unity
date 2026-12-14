@@ -19,6 +19,7 @@ public sealed record LintReport(IReadOnlyList<LintFinding> Errors, IReadOnlyList
 /// W1 the test method name matches its first region, ignoring case (warning), R1 a literal resource name in a region is listed in
 /// Support/Resources.cs.
 /// M7, H3, H6 and R1 concern a run, so they skip a compile-only region, which no test runs. The other rules apply to every region.
+/// H5 skips a file whose regions are all compile-only, because no test runs such a file and no test needs to name its class.
 /// </summary>
 public static class LintMarkers
 {
@@ -307,6 +308,11 @@ public static class LintMarkers
         foreach (var file in scan.Files)
         {
             if (file.MarkerCount == 0 || file.Scopes.Any(scope => scope.Kind == ScopeKind.Method && scope.IsTest))
+            {
+                continue;
+            }
+
+            if (file.Regions.Count > 0 && file.Regions.All(region => region.Mode == "compile-only"))
             {
                 continue;
             }

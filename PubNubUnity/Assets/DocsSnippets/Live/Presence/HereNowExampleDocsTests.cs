@@ -1,10 +1,7 @@
-using System;
 using System.Collections;
 using System.Threading.Tasks;
-using NUnit.Framework;
 using PubnubApi.Unity.DocsSnippets.Support;
 using UnityEngine.TestTools;
-using Debug = UnityEngine.Debug;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Presence {
     /// <summary>

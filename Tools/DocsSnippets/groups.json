@@ -72,12 +72,10 @@
       "name": "access-manager",
       "roles": [
         "open",
-        "pam",
-        "datasync"
+        "pam"
       ],
       "classes": [
         "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDocsTests",
-        "PubnubApi.Unity.DocsSnippets.Live.AccessManager.AccessManagerDataSyncDocsTests",
         "PubnubApi.Unity.DocsSnippets.Live.AccessManager.GrantTokenExampleDocsTests"
       ]
     },

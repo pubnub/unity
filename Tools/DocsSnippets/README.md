@@ -196,7 +196,8 @@ strings with a small lexer and tracks braces, so it reads the marker, brace and 
   because they run no assertion.
 - H4: no `[Ignore`, `[Explicit`, `[UnityPlatform`, `Assert.Ignore`, `Assert.Inconclusive`, `Assume.That` or `Assert.Pass`
   under `PubNubUnity/Assets/DocsSnippets`.
-- H5: a whole-file sample, a file with markers and no test method, is named by the class of some test method.
+- H5: a whole-file sample, a file with markers and no test method, is named by the class of some test method. A file whose
+  regions are all compile-only is exempt, because no test runs it.
 - H6: no region sits inside an open `Retry.`, `Wait.Eventually` or `Wait.Settled` call. Compile-only regions are exempt,
   because nothing runs them, so nothing repeats them.
 - H7: a region in a `[Test]` or `[UnityTest]` method has no `// lint: compile-only` comment after its end marker. The test

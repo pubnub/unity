@@ -1,11 +1,9 @@
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace PubnubApi.Unity.DocsSnippets.Support {
     /// <summary>
-    /// Setup, cleanup and reads shared by the App Context (Entities) docs tests. The writes go through a client that the
-    /// test passes in, so the tests choose the keyset. Every write registers its removal for the end of the test.
+    /// Setup, cleanup and reads of the user metadata that the App Context (Entities) docs tests write. The writes go through a
+    /// client that the test passes in, so the test chooses the keyset. Every write registers its removal for the end of the test.
     /// </summary>
     public static class AppContextSupport {
         /// <summary>Writes the user metadata through the client and registers its removal for the end of the test.</summary>
@@ -30,67 +28,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
         /// <summary>Reads the metadata of a user.</summary>
         public static Task<PNResult<PNGetUuidMetadataResult>> ReadUuidAsync(Pubnub client, string uuid) {
             return client.GetUuidMetadata().Uuid(uuid).ExecuteAsync();
-        }
-
-        /// <summary>Writes the channel metadata through the client and registers its removal for the end of the test.</summary>
-        public static async Task SeedChannelAsync(Pubnub client, string channel, string name) {
-            var write = await Retry.Transient(
-                () => client.SetChannelMetadata().Channel(channel).Name(name).ExecuteAsync(),
-                "seed channel metadata");
-            Assertions.NoError(write.Status, "seed the channel metadata");
-            RemoveChannelAfterTest(client, channel);
-            await Wait.Eventually(
-                () => ReadChannelAsync(client, channel),
-                read => !read.Status.Error && read.Result?.Name == name,
-                "seeded channel metadata");
-        }
-
-        /// <summary>Registers the removal of the channel metadata for the end of the test. A missing object is not an error.</summary>
-        public static void RemoveChannelAfterTest(Pubnub client, string channel) {
-            Cleanup.AfterTest("remove channel metadata " + channel, async () =>
-                (await client.RemoveChannelMetadata().Channel(channel).ExecuteAsync()).Status);
-        }
-
-        /// <summary>Reads the metadata of a channel, with its custom fields.</summary>
-        public static Task<PNResult<PNGetChannelMetadataResult>> ReadChannelAsync(Pubnub client, string channel) {
-            return client.GetChannelMetadata().Channel(channel).IncludeCustom(true).ExecuteAsync();
-        }
-
-        /// <summary>Adds the channel to the memberships of the user and registers its removal for the end of the test.</summary>
-        public static async Task SeedMembershipAsync(Pubnub client, string uuid, string channel) {
-            var write = await Retry.Transient(
-                () => client.SetMemberships().Uuid(uuid)
-                    .Channels(new List<PNMembership> { new PNMembership { Channel = channel } })
-                    .ExecuteAsync(),
-                "seed memberships");
-            Assertions.NoError(write.Status, "seed the memberships");
-            RemoveMembershipAfterTest(client, uuid, channel);
-            await Wait.Eventually(
-                () => ReadMembershipsAsync(client, uuid),
-                read => MembershipChannels(read.Result).Contains(channel),
-                "seeded memberships");
-        }
-
-        /// <summary>Registers the removal of one membership for the end of the test. A missing membership is not an error.</summary>
-        public static void RemoveMembershipAfterTest(Pubnub client, string uuid, string channel) {
-            Cleanup.AfterTest("remove membership " + uuid + " " + channel, async () =>
-                (await client.RemoveMemberships().Uuid(uuid)
-                    .Channels(new List<string> { channel })
-                    .ExecuteAsync()).Status);
-        }
-
-        /// <summary>Reads the memberships of a user, with their channels.</summary>
-        public static Task<PNResult<PNMembershipsResult>> ReadMembershipsAsync(Pubnub client, string uuid) {
-            return client.GetMemberships().Uuid(uuid)
-                .Include(new PNMembershipField[] { PNMembershipField.CHANNEL })
-                .ExecuteAsync();
-        }
-
-        /// <summary>The channel names of a memberships result. Empty when the result holds no memberships.</summary>
-        public static List<string> MembershipChannels(PNMembershipsResult result) {
-            return result?.Memberships?
-                .Select(item => item.ChannelMetadata?.Channel ?? string.Empty)
-                .ToList() ?? new List<string>();
         }
     }
 }

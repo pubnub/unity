@@ -48,6 +48,14 @@ public class LintTests
             }
 
             File.WriteAllText(Path.Combine(dir, "CleanExample.cs"), CleanExample);
+            File.WriteAllText(Path.Combine(SnippetScan.ToolsDir(root), "snippet-exceptions.json"), """
+                {
+                  "exceptions": [
+                    { "path": "PubNubUnity/Assets/DocsSnippets/Live/Lint/OrphanSample.cs", "ids": ["orphan_region"],
+                      "reason": "self-test" }
+                  ]
+                }
+                """);
             WriteResources(root);
 
             var report = LintMarkers.Run(root);
@@ -316,6 +324,33 @@ public class LintTests
             var scan = SnippetScan.Scan(root);
             Assert.That(scan.Regions.Count(item => item.Mode == "compile-only"), Is.EqualTo(3),
                 "the three regions of the fixture did not all get mode compile-only");
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    [Test]
+    public void CompileOnlyFileNeedsNoTestName()
+    {
+        var root = NewTempRoot();
+        try
+        {
+            var dir = Path.Combine(SnippetScan.SourceDir(root), "Live", "Lint");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "CompileOnlySample.cs"), H5CompileOnlySample);
+            WriteResources(root);
+
+            // No test runs a file whose regions are all compile-only, so H5 does not ask a test to name its class.
+            var report = LintMarkers.Run(root);
+            var findings = report.Errors.Concat(report.Warnings)
+                .Where(finding => finding.Path.EndsWith("/Live/Lint/CompileOnlySample.cs", StringComparison.Ordinal))
+                .ToList();
+            Assert.That(findings, Is.Empty, Describe(findings));
+
+            var scan = SnippetScan.Scan(root);
+            Assert.That(scan.Regions.Single(item => item.Id == "compile_only_sample").Mode, Is.EqualTo("compile-only"));
         }
         finally
         {
@@ -642,7 +677,18 @@ public class LintTests
             // snippet.orphan_region
             public static int Value = 1;
             // snippet.end
-            // lint: compile-only fixture
+        }
+        """;
+
+    private const string H5CompileOnlySample = """
+        namespace PubNub.Unity.DocsSnippets.Live.Lint;
+
+        public sealed class CompileOnlySample
+        {
+            // snippet.compile_only_sample
+            public static int Value = 1;
+            // snippet.end
+            // lint: compile-only fixture, no test runs this file
         }
         """;
 

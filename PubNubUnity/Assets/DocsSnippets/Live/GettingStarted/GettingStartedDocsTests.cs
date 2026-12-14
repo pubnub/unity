@@ -22,7 +22,6 @@ namespace PubnubApi.Unity.DocsSnippets.Live.GettingStarted {
     /// of the open keyset, assigned in SetUp, so the samples that use the shared client send their requests with the live keys.
     /// </summary>
     public class GettingStartedDocsTests : DocsSnippetTest {
-        private static readonly TimeSpan RecordTimeout = TimeSpan.FromSeconds(15);
         private static readonly TimeSpan EventTimeout = TimeSpan.FromSeconds(30);
 
         private Pubnub pubnub;

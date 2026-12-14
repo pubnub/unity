@@ -108,11 +108,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
             return NextAsync<PNObjectEventResult>("object event", "object event", match, timeout ?? DefaultTimeout);
         }
 
-        /// <summary>Completes with the first DataSync event, recorded or later, that matches.</summary>
-        public Task<PNDataSyncEventResult> NextDataSyncEvent(Func<PNDataSyncEventResult, bool> match, TimeSpan? timeout = null) {
-            return NextAsync<PNDataSyncEventResult>("datasync event", "DataSync event", match, timeout ?? DefaultTimeout);
-        }
-
         /// <summary>
         /// Unsubscribes the channels and channel groups this watch subscribed to, and makes the watch inert. Later events
         /// are not recorded, and no new wait completes. A watch made with Listen unsubscribes nothing.
@@ -284,10 +279,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
 
             public override void ObjectEvent(Pubnub pubnub, PNObjectEventResult objectEvent) {
                 owner.Record("object event", objectEvent);
-            }
-
-            public override void DataSyncEvent(Pubnub pubnub, PNDataSyncEventResult dataSyncEvent) {
-                owner.Record("datasync event", dataSyncEvent);
             }
 
             public override void MessageAction(Pubnub pubnub, PNMessageActionEventResult messageAction) {

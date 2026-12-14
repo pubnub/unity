@@ -41,10 +41,9 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
         }
 
         private static async Task CleanRoleAsync(Role role, Report report) {
-            // DataSync keyset: the entities first, because the ProductOwner relationship refers to the seller user.
+            // DataSync keyset: the fixed relationship, product and seller of the entity docs tests.
             if (role == Role.DataSync) {
                 await CleanDataSyncEntitiesAsync(report);
-                await CleanDataSyncObjectsAsync(report);
                 return;
             }
 
@@ -65,7 +64,7 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
 
                 await CleanAppContextAsync(client, report);
 
-                // Storage, MessageActions and Files: the history of the channels the tests store messages on.
+                // Storage and MessageActions: the history of the channel the message action tests publish to.
                 foreach (var channel in Support.Resources.HistoryChannels) {
                     await report.CallAsync(
                         "delete history of " + channel,
@@ -126,29 +125,13 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
             }
         }
 
-        // App Context (Entities) samples: the memberships, channel members and metadata the samples write.
+        // App Context (Entities) samples: the metadata of the user that the metadata sample seeds. The test removes it in its
+        // teardown too, so this pass only cleans up after a run that stopped early.
         private static async Task CleanAppContextAsync(Pubnub client, Report report) {
             foreach (var user in Support.Resources.AppContextUsers) {
                 await report.CallAsync(
-                    "remove the memberships of " + user,
-                    () => client.RemoveMemberships().Uuid(user)
-                        .Channels(new List<string>(Support.Resources.AppContextMembershipChannels))
-                        .ExecuteAsync());
-                await report.CallAsync(
                     "remove the metadata of " + user,
                     () => client.RemoveUuidMetadata().Uuid(user).ExecuteAsync());
-            }
-
-            await report.CallAsync(
-                "remove the members of " + Support.Resources.SampleMyChannel,
-                () => client.RemoveChannelMembers().Channel(Support.Resources.SampleMyChannel)
-                    .Uuids(new List<string> { Support.Resources.SampleMyUuid, Support.Resources.SampleYourUuid })
-                    .ExecuteAsync());
-
-            foreach (var channel in Support.Resources.AppContextChannels) {
-                await report.CallAsync(
-                    "remove the metadata of " + channel,
-                    () => client.RemoveChannelMetadata().Channel(channel).ExecuteAsync());
             }
         }
 
@@ -162,33 +145,6 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                     () => server.Grant().Read(false).Write(false).Manage(false).Delete(false).TTL(1).ExecuteAsync());
             } finally {
                 server.Destroy();
-            }
-        }
-
-        // DataSync users, channels and memberships (datasync-objects group). The DataSync keyset has Access Manager on, so the
-        // janitor removes them with a client that holds the secret key. The memberships go first, then the users and channels.
-        private static async Task CleanDataSyncObjectsAsync(Report report) {
-            var client = NewSecretClient(Role.DataSync, JanitorUser);
-            try {
-                foreach (var id in Support.Resources.DataSyncMembershipIds) {
-                    await report.StatusAsync(
-                        "delete membership " + id,
-                        () => DataSyncObjectsSupport.RemoveMembershipAsync(client, id));
-                }
-
-                foreach (var id in Support.Resources.DataSyncUserIds) {
-                    await report.StatusAsync(
-                        "delete user " + id,
-                        () => DataSyncObjectsSupport.RemoveUserAsync(client, id));
-                }
-
-                foreach (var id in Support.Resources.DataSyncChannelIds) {
-                    await report.StatusAsync(
-                        "delete channel " + id,
-                        () => DataSyncObjectsSupport.RemoveChannelAsync(client, id));
-                }
-            } finally {
-                client.Destroy();
             }
         }
 
@@ -255,29 +211,6 @@ namespace PubnubApi.Unity.DocsSnippets.Maintenance {
                 }
 
                 return null;
-            }
-
-            /// <summary>Runs a DataSync removal. An object that is already gone is not a failure, any other error is one.</summary>
-            public async Task StatusAsync(string label, Func<Task<PNStatus>> call) {
-                Calls++;
-                PNStatus status;
-                try {
-                    status = await call();
-                } catch (Exception ex) {
-                    Failed(label, ex.Message);
-                    return;
-                }
-
-                var failure = DataSyncObjectsSupport.Reportable(status);
-                if (failure == null) {
-                    if (!status.Error) {
-                        Removals++;
-                    }
-
-                    return;
-                }
-
-                Failed(label, DataSyncObjectsSupport.Describe(failure));
             }
 
             public void Failed(string label, string message) {
