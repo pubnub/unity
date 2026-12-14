@@ -35,7 +35,8 @@ Run everything from the repository root or from this folder.
 | `docs-snippets.sh manifest` | Regenerates `coverage.json` from the scan | No |
 | `docs-snippets.sh goldens <pairs.tsv> [--ref <git ref>]` | Regenerates `Fixtures/goldens.json` from the old sample files at a git ref (default `91c46612`, the commit the goldens were read from). See [Goldens](#goldens) | No |
 | `docs-snippets.sh docs-check <docs repo> [--ref <git ref>] [--report-only]` | Checks the Unity embeds of a docs checkout | No |
-| `docs-snippets.sh run <group>` | Runs the live tests of a group from `groups.json` in the editor | Open role |
+| `docs-snippets.sh run all` | Runs the live tests of every group in `groups.json` in one editor launch. CI uses this | Open role |
+| `docs-snippets.sh run <group>` | Runs the live tests of one group from `groups.json` in the editor | Open role |
 | `docs-snippets.sh run --filter <names>` | Runs the named tests (a `;`-separated list of class or test names, or a regular expression) | Per test |
 | `docs-snippets.sh warm-up` | Starts the editor once in batch mode without tests, to import the project before the tests. A failure is a warning | License |
 | `docs-snippets.sh compile` | Compiles the project with `PUBNUB_DOCS_SNIPPETS`, runs no tests, and fails on a compile error. See [Compile check](#compile-check) | License |
@@ -70,9 +71,10 @@ root when that is not set. The names are `UNITY_PUBLISH_KEY`, `UNITY_SUBSCRIBE_K
 `UNITY_DS_SECRET_KEY`. A missing key fails the test that needs it, and names the key. The values are never printed.
 In CI the workflow passes the keys from repository secrets, and sets `LIVE_ENV_FILE` to `/dev/null`.
 
-Before the first test, `LiveRun` checks the open keys and runs the janitor once. Set `LIVE_JANITOR=off` to skip the
-janitor. Every test runs in a fresh client with a recording transport, and its teardown runs its cleanups and destroys
-its clients. A run does not run the janitor after the tests, so run `janitor` again after a run when it matters.
+Before the first test, `LiveRun` checks the open keys and runs the janitor once. A run of `all` is one editor session, so
+it runs the janitor once for every group. Set `LIVE_JANITOR=off` to skip the janitor. Every test runs in a fresh client
+with a recording transport, and its teardown runs its cleanups and destroys its clients. A run does not run the janitor
+after the tests, so run `janitor` again after a run when it matters.
 
 Live tests use the `DocsSnippets` folder layout: `Live/` holds the marked test classes, `Samples/` holds the whole-file
 copies of published samples, `Support/` holds the helpers, and `Maintenance/` holds the janitor. `Support/Resources.cs`
@@ -141,16 +143,16 @@ the published text and the file stay the same. A whole-file sample has no test m
 
 ## Continuous integration
 
-`.github/workflows/docs-snippets-live.yml` runs on each pull request into `master`, and on demand. Its `workflow_dispatch`
-inputs are `group` (one group of `groups.json`, or `all`) and `strict` (off by default).
+`.github/workflows/docs-snippets-live.yml` runs on each pull request into `master`, except drafts. It has no manual or scheduled
+trigger.
 
 - `offline` runs on the `organization/Default` runner group, with .NET 10 installed by `actions/setup-dotnet`. It builds the
-  project and runs the offline tests (with `LIVE_EQUIVALENCE_STRICT=1` when `strict` is set). It does not run the docs check, because that needs a checkout of the docs repository. Run
-  `docs-snippets.sh docs-check <docs repo> --ref origin/master` locally against one.
-- One `live` job per group runs on the `organization/macos-gh` runner group, one group at a time. Each job runs `warm-up`
-  first, then the janitor, then `run <group>`, then the janitor and `return-license` again, also after a failure. A failed
-  `warm-up` or `return-license` prints a warning and does not fail the job. It redacts `out/` and uploads it as the
-  `docs-snippets-out-<group>` artifact.
+  project and runs the offline tests with `LIVE_EQUIVALENCE_STRICT=1`. It does not run the docs check, because that needs a
+  checkout of the docs repository. Run `docs-snippets.sh docs-check <docs repo> --ref origin/master` locally against one.
+- One `live` job runs on the `organization/macos-gh` runner group. It runs `warm-up` first, then the janitor, then
+  `run all`, then the janitor and `return-license` again, also after a failure or a cancel. A failed `warm-up` or
+  `return-license` prints a warning and does not fail the job. It redacts `out/` and uploads it as the `docs-snippets-out`
+  artifact.
 - Draft pull requests run nothing. Pull requests from forks run the offline job only, because fork code must not see the
   keys.
 
@@ -228,13 +230,14 @@ region is the first `Role.Open`, `Role.Pam` or `Role.DataSync` in its test metho
 
 ## Groups
 
-`groups.json` assigns each test class to one group, and each group lists the roles its classes use. The groups check
-requires that:
+`groups.json` assigns each test class to one group, and each group lists the roles its classes use. CI runs every group in
+one editor session with `run all`, and `run <group>` runs one group for local work. The groups check requires that:
 
 - each test class is in exactly one group,
 - each class named in a group exists,
-- each role a class uses is listed by its group, and
-- the choices of the `group` input of `.github/workflows/docs-snippets-live.yml` are the group names and `all`.
+- each role a class uses is listed by its group,
+- each group holds at least one class, and
+- no group is named `all`, because `run all` uses that name for every group.
 
 ## Equivalence and docs check
 
@@ -288,8 +291,8 @@ A whole-file entry is `{ "oldPath", "newPath", "remove": [...], "approved": null
 changes on purpose, set `approved` to `{ "date": "YYYY-MM-DD", "note": "...", "text": "<the approved new text>" }`. The
 approved text then replaces the golden for that entry.
 
-`LIVE_EQUIVALENCE_STRICT=1` makes `offline` fail on each golden that has no new location. Without it, those goldens
-are only counted (`not yet ported: <n> ids`).
+`LIVE_EQUIVALENCE_STRICT=1` makes `offline` fail on each golden that has no new location. CI sets it, because every id has a
+new location. Without it, as on a local run, those goldens are only counted (`not yet ported: <n> ids`).
 
 ### Docs check
 

@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace PubNub.Unity.DocsSnippets.Support;
 
@@ -11,14 +9,14 @@ namespace PubNub.Unity.DocsSnippets.Support;
 public sealed record GroupDef(string Name, IReadOnlyList<string> Roles, IReadOnlyList<string> Classes);
 
 /// <summary>
-/// Checks groups.json against the test classes under Live and against the group input of the live workflow.
-/// Every test class is in exactly one group, every listed class exists, every role a class uses is listed by its
-/// group, and the workflow choices are the group names plus all.
+/// Checks groups.json against the test classes under Live. Every test class is in exactly one group, every listed
+/// class exists, every role a class uses is listed by its group, every group holds at least one class, and no group
+/// takes the name all, which docs-snippets.sh run uses for every group at once.
 /// </summary>
 internal static class GroupsCheck
 {
-    /// <summary>The file name of the live workflow, relative to the repository root.</summary>
-    public const string WorkflowPath = ".github/workflows/docs-snippets-live.yml";
+    /// <summary>The group name that selects the classes of every group in docs-snippets.sh run.</summary>
+    public const string AllGroups = "all";
 
     /// <summary>Reads the groups of a groups.json text.</summary>
     public static IReadOnlyList<GroupDef> ReadGroups(string json)
@@ -42,64 +40,9 @@ internal static class GroupsCheck
     }
 
     /// <summary>
-    /// Reads the choices of the group input of a workflow file: the options list under the input named group.
-    /// Returns null when the file has no such input.
+    /// Runs every groups rule. Returns one message per problem, empty when the groups are consistent.
     /// </summary>
-    public static IReadOnlyList<string>? ReadWorkflowChoices(string yaml)
-    {
-        var lines = yaml.Replace("\r\n", "\n").Split('\n');
-        for (var i = 0; i < lines.Length; i++)
-        {
-            var header = Regex.Match(lines[i], @"^(\s*)group:\s*$");
-            if (!header.Success)
-            {
-                continue;
-            }
-
-            var indent = header.Groups[1].Value.Length;
-            var choices = new List<string>();
-            var inOptions = false;
-            for (var j = i + 1; j < lines.Length; j++)
-            {
-                var line = lines[j];
-                if (line.Trim().Length == 0)
-                {
-                    continue;
-                }
-
-                var lineIndent = line.Length - line.TrimStart().Length;
-                if (lineIndent <= indent)
-                {
-                    break;
-                }
-
-                if (!inOptions)
-                {
-                    inOptions = Regex.IsMatch(line, @"^\s*options:\s*$");
-                    continue;
-                }
-
-                var item = Regex.Match(line, @"^\s*-\s*['""]?([^'""]+?)['""]?\s*$");
-                if (!item.Success)
-                {
-                    break;
-                }
-
-                choices.Add(item.Groups[1].Value);
-            }
-
-            return choices;
-        }
-
-        return null;
-    }
-
-    /// <summary>
-    /// Runs every groups rule. The workflow choices are checked only when they are given (null skips that check).
-    /// Returns one message per problem, empty when the groups are consistent.
-    /// </summary>
-    public static IReadOnlyList<string> Check(IReadOnlyList<GroupDef> groups, IReadOnlyList<TestClassInfo> classes,
-        IReadOnlyList<string>? workflowChoices)
+    public static IReadOnlyList<string> Check(IReadOnlyList<GroupDef> groups, IReadOnlyList<TestClassInfo> classes)
     {
         var problems = new List<string>();
         var classNames = new HashSet<string>(classes.Select(cls => cls.Fqn), StringComparer.Ordinal);
@@ -132,25 +75,19 @@ internal static class GroupsCheck
 
         foreach (var group in groups)
         {
+            if (group.Name == AllGroups)
+            {
+                problems.Add($"group name {AllGroups} is reserved, docs-snippets.sh run {AllGroups} runs every group");
+            }
+
+            if (group.Classes.Count == 0)
+            {
+                problems.Add($"group {group.Name} has no test classes");
+            }
+
             foreach (var name in group.Classes.Where(name => !classNames.Contains(name)))
             {
                 problems.Add($"groups.json lists {name} in group {group.Name}, but no test class has that name");
-            }
-        }
-
-        if (workflowChoices != null)
-        {
-            var expected = groups.Select(group => group.Name).Append("all").ToList();
-            var missingChoices = expected.Except(workflowChoices, StringComparer.Ordinal).ToList();
-            var extraChoices = workflowChoices.Except(expected, StringComparer.Ordinal).ToList();
-            if (missingChoices.Count > 0)
-            {
-                problems.Add($"the workflow group input lacks the choices {string.Join(", ", missingChoices)}");
-            }
-
-            if (extraChoices.Count > 0)
-            {
-                problems.Add($"the workflow group input has the extra choices {string.Join(", ", extraChoices)}");
             }
         }
 

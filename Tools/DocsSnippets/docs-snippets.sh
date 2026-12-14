@@ -32,9 +32,10 @@ Usage: docs-snippets.sh <command>
                                  the goldens were read from). The TSV needs repo_file and id columns. See the README.
   docs-check <docs repo> [--ref <git ref>] [--report-only]
                                  Check the Unity embeds of a docs checkout (no keys needed)
-  run <group> | run --filter <names>
-                                 Run the live tests of a group from groups.json, or the named tests, in the Unity
-                                 editor (batch mode, live keys). One live run at a time on this machine.
+  run all | run <group> | run --filter <names>
+                                 Run the live tests of every group of groups.json (all), of one group, or the named
+                                 tests, in one editor launch (batch mode, live keys). One live run at a time on this
+                                 machine.
   warm-up                        Start the editor once in batch mode to import the project, before the tests (live)
   compile                        Compile the project with the docs sample define, without running tests or needing keys
   janitor                        Run the janitor tests (live, Janitor category)
@@ -63,15 +64,24 @@ CSC_RSP="$UNITY_PROJECT/Assets/csc.rsp"
 OUT_DIR="$SCRIPT_DIR/out"
 GROUPS_FILE="$SCRIPT_DIR/groups.json"
 
+# Prints the test classes of one group, or of every group for the name all, joined with semicolons for --testFilter. Each
+# class is printed once, in the order of groups.json.
 GROUP_CLASSES_PY='
 import json, sys
 path, group = sys.argv[1], sys.argv[2]
 with open(path, encoding="utf-8") as handle:
     groups = json.load(handle).get("groups", [])
-matches = [item for item in groups if item.get("name") == group]
-if not matches:
-    sys.exit("unknown group: " + group)
-classes = matches[0].get("classes", [])
+if group == "all":
+    selected = groups
+else:
+    selected = [item for item in groups if item.get("name") == group]
+    if not selected:
+        sys.exit("unknown group: " + group)
+classes = []
+for item in selected:
+    for name in item.get("classes", []):
+        if name not in classes:
+            classes.append(name)
 if not classes:
     sys.exit("group has no test classes: " + group)
 print(";".join(classes))
@@ -296,7 +306,7 @@ cmd_run() {
         filter="$classes"
     fi
     if [ -z "$filter" ]; then
-        echo "run needs a group from groups.json or --filter" >&2
+        echo "run needs all, a group from groups.json or --filter" >&2
         usage >&2
         exit 1
     fi

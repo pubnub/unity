@@ -8,8 +8,8 @@ using PubNub.Unity.DocsSnippets.Support;
 namespace PubNub.Unity.DocsSnippets.Offline;
 
 /// <summary>
-/// The groups check. RealTreeGroupsAreConsistent checks groups.json against the test classes and, when the live
-/// workflow exists, its group input. The other tests feed the check in-memory data, one failure each.
+/// The groups check. RealTreeGroupsAreConsistent checks groups.json against the test classes under Live. The other
+/// tests feed the check in-memory data, one failure each.
 /// </summary>
 [TestFixture]
 public class GroupsTests
@@ -32,20 +32,7 @@ public class GroupsTests
         var groups = GroupsCheck.ReadGroups(File.ReadAllText(groupsPath));
         var classes = SnippetScan.Scan(root!).TestClasses;
 
-        IReadOnlyList<string>? choices = null;
-        var workflow = Path.Combine(root!, GroupsCheck.WorkflowPath.Replace('/', Path.DirectorySeparatorChar));
-        if (File.Exists(workflow))
-        {
-            choices = GroupsCheck.ReadWorkflowChoices(File.ReadAllText(workflow));
-            Assert.That(choices, Is.Not.Null, "the workflow has no group input");
-        }
-        else
-        {
-            TestContext.Progress.WriteLine(
-                $"note: {GroupsCheck.WorkflowPath} does not exist yet, the workflow choices are not checked");
-        }
-
-        var problems = GroupsCheck.Check(groups, classes, choices);
+        var problems = GroupsCheck.Check(groups, classes);
         Assert.That(problems, Is.Empty, string.Join("\n", problems));
     }
 
@@ -57,8 +44,7 @@ public class GroupsTests
             new TestClassInfo("NS.PublishDocsTests", "a.cs", new[] { "open" }),
             new TestClassInfo("NS.DataSyncDocsTests", "b.cs", new[] { "datasync" }),
         };
-        var problems = GroupsCheck.Check(new[] { Messaging, Datasync }, classes,
-            new[] { "messaging", "datasync", "all" });
+        var problems = GroupsCheck.Check(new[] { Messaging, Datasync }, classes);
         Assert.That(problems, Is.Empty, string.Join("\n", problems));
     }
 
@@ -66,7 +52,7 @@ public class GroupsTests
     public void ClassInNoGroupFails()
     {
         var classes = new[] { new TestClassInfo("NS.Orphan", "a.cs", new[] { "open" }) };
-        var problems = GroupsCheck.Check(new[] { Messaging }, classes, null);
+        var problems = GroupsCheck.Check(new[] { Messaging }, classes);
         AssertContains(problems, "NS.Orphan is in no group");
     }
 
@@ -79,7 +65,7 @@ public class GroupsTests
             new GroupDef("other", new[] { "open" }, new[] { "NS.PublishDocsTests" }),
         };
         var classes = new[] { new TestClassInfo("NS.PublishDocsTests", "a.cs", new[] { "open" }) };
-        var problems = GroupsCheck.Check(groups, classes, null);
+        var problems = GroupsCheck.Check(groups, classes);
         AssertContains(problems, "NS.PublishDocsTests is in two groups");
     }
 
@@ -87,7 +73,7 @@ public class GroupsTests
     public void ListedClassThatDoesNotExistFails()
     {
         var classes = new[] { new TestClassInfo("NS.PublishDocsTests", "a.cs", new[] { "open" }) };
-        var problems = GroupsCheck.Check(new[] { Messaging, Datasync }, classes, null);
+        var problems = GroupsCheck.Check(new[] { Messaging, Datasync }, classes);
         AssertContains(problems, "groups.json lists NS.DataSyncDocsTests in group datasync");
     }
 
@@ -95,45 +81,26 @@ public class GroupsTests
     public void UndeclaredRoleFails()
     {
         var classes = new[] { new TestClassInfo("NS.PublishDocsTests", "a.cs", new[] { "open", "pam" }) };
-        var problems = GroupsCheck.Check(new[] { Messaging }, classes, null);
+        var problems = GroupsCheck.Check(new[] { Messaging }, classes);
         AssertContains(problems, "uses the role pam, which group messaging does not list");
     }
 
     [Test]
-    public void WorkflowChoicesMismatchFails()
+    public void GroupNamedAllFails()
     {
+        var groups = new[] { new GroupDef("all", new[] { "open" }, new[] { "NS.PublishDocsTests" }) };
         var classes = new[] { new TestClassInfo("NS.PublishDocsTests", "a.cs", new[] { "open" }) };
-        var problems = GroupsCheck.Check(new[] { Messaging }, classes, new[] { "messaging", "stale" });
-        AssertContains(problems, "lacks the choices all");
-        AssertContains(problems, "extra choices stale");
+        var problems = GroupsCheck.Check(groups, classes);
+        AssertContains(problems, "group name all is reserved");
     }
 
     [Test]
-    public void WorkflowChoicesAreReadFromTheGroupInput()
+    public void EmptyGroupFails()
     {
-        const string yaml = """
-            on:
-              workflow_dispatch:
-                inputs:
-                  group:
-                    description: "Group"
-                    required: false
-                    type: choice
-                    options:
-                      - messaging
-                      - datasync
-                      - all
-                  filter:
-                    type: string
-            """;
-        var choices = GroupsCheck.ReadWorkflowChoices(yaml);
-        Assert.That(choices, Is.EqualTo(new[] { "messaging", "datasync", "all" }));
-    }
-
-    [Test]
-    public void WorkflowWithoutGroupInputReadsAsNull()
-    {
-        Assert.That(GroupsCheck.ReadWorkflowChoices("on:\n  push:\n"), Is.Null);
+        var groups = new[] { Messaging, new GroupDef("empty", new[] { "open" }, Array.Empty<string>()) };
+        var classes = new[] { new TestClassInfo("NS.PublishDocsTests", "a.cs", new[] { "open" }) };
+        var problems = GroupsCheck.Check(groups, classes);
+        AssertContains(problems, "group empty has no test classes");
     }
 
     private static void AssertContains(IReadOnlyList<string> problems, string expected)
