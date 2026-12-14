@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -70,34 +69,9 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
             return failures.FirstOrDefault(status => status != null);
         }
 
-        /// <summary>Removes a relationship that a sample created with a generated id. Returns the status to report, or null.</summary>
-        public static Task<PNStatus> RemoveCreatedRelationshipAsync(Pubnub server, string id) {
-            return RemoveWithAsync(() => server.DataSync.DeleteRelationship(new DeleteRelationshipParameters { Id = id }));
-        }
-
-        /// <summary>Creates the seller user that the relationship samples use as entity A.</summary>
-        public static async Task SeedSellerAsync(Pubnub server) {
-            var created = await Retry.Transient(
-                () => server.DataSync.CreateUser(new CreateUserParameters {
-                    Id = Resources.ProductSeller,
-                    EntityClassVersion = 1,
-                    Payload = new Dictionary<string, object> {
-                        { "name", "Bob" },
-                        { "type", "seller" },
-                    },
-                }),
-                "seed the seller " + Resources.ProductSeller);
-            Assertions.NoError(created.Status, "seed the seller " + Resources.ProductSeller);
-        }
-
-        /// <summary>Creates the product with the given price and stock. The operation targets add the fields the patch sample touches.</summary>
-        public static async Task SeedProductAsync(Pubnub server, double price, int stock, bool withOperationTargets = false) {
+        /// <summary>Creates the product with the given price and stock.</summary>
+        public static async Task SeedProductAsync(Pubnub server, double price, int stock) {
             var payload = ProductPayload(price, stock);
-            if (withOperationTargets) {
-                payload["tags"] = new List<string>();
-                payload["legacy"] = new Dictionary<string, object> { { "field", "old" } };
-                payload["legacyName"] = "Retro Sneaker Classic";
-            }
 
             var created = await Retry.Transient(
                 () => server.DataSync.CreateEntity(new CreateEntityParameters {
@@ -110,26 +84,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
             Assertions.NoError(created.Status, "seed the product " + Resources.SneakerProduct);
         }
 
-        /// <summary>Seeds the seller, the product and the ProductOwner relationship between them, with the tier in the payload.</summary>
-        public static async Task SeedOwnershipAsync(Pubnub server, string tier) {
-            await SeedSellerAsync(server);
-            await SeedProductAsync(server, 89.99, 12);
-            var created = await Retry.Transient(
-                () => server.DataSync.CreateRelationship(new CreateRelationshipParameters {
-                    Id = Resources.ProductOwnerRelationship,
-                    EntityAId = Resources.ProductSeller,
-                    EntityBId = Resources.SneakerProduct,
-                    RelationshipClass = "ProductOwner",
-                    RelationshipClassVersion = 1,
-                    Payload = new Dictionary<string, object> {
-                        { "since", "2026-07-13" },
-                        { "tier", tier },
-                    },
-                }),
-                "seed the relationship " + Resources.ProductOwnerRelationship);
-            Assertions.NoError(created.Status, "seed the relationship " + Resources.ProductOwnerRelationship);
-        }
-
         /// <summary>Sets the price of the product through the server client, with the stock the other samples expect.</summary>
         public static async Task SetProductPriceAsync(Pubnub server, double price) {
             var set = await server.DataSync.SetEntity(new SetEntityParameters {
@@ -138,18 +92,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
                 Payload = ProductPayload(price, 12),
             });
             Assertions.NoError(set.Status, "set the product price");
-        }
-
-        public static async Task<PNDataSyncEntityResult> ReadEntityAsync(Pubnub server, string id) {
-            var result = await server.DataSync.GetEntity(new GetEntityParameters { Id = id });
-            Assertions.NoError(result.Status, "read the entity " + id);
-            return result.Result;
-        }
-
-        public static async Task<PNDataSyncRelationshipResult> ReadRelationshipAsync(Pubnub server, string id) {
-            var result = await server.DataSync.GetRelationship(new GetRelationshipParameters { Id = id });
-            Assertions.NoError(result.Status, "read the relationship " + id);
-            return result.Result;
         }
 
         /// <summary>True when the object is already gone: a 404, or the DataSync "Entity not found" answer (HTTP 500, DS-0100).</summary>
@@ -168,21 +110,6 @@ namespace PubnubApi.Unity.DocsSnippets.Support {
                 .Select(entry => entry.Message)
                 .Where(text => !text.StartsWith("retryTransient:", StringComparison.Ordinal))
                 .ToList();
-        }
-
-        /// <summary>Asserts that the sample printed no error line after the given count of console entries.</summary>
-        public static void AssertNoErrorPrinted(LogCapture log, int since) {
-            var failed = PrintedSince(log, since).Any(text => text.StartsWith("Request can't be executed", StringComparison.Ordinal));
-            Assert.That(failed, Is.False, "the sample printed an error line instead of its result");
-        }
-
-        /// <summary>The number of a payload value. Accepts the boxed numbers and the JSON values the adapter returns.</summary>
-        public static double NumberOf(object value) {
-            if (value is IConvertible convertible && !(value is string)) {
-                return convertible.ToDouble(CultureInfo.InvariantCulture);
-            }
-
-            return double.Parse(value?.ToString() ?? string.Empty, CultureInfo.InvariantCulture);
         }
 
         private static Dictionary<string, object> ProductPayload(double price, int stock) {
