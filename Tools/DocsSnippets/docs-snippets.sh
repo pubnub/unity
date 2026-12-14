@@ -28,7 +28,7 @@ Usage: docs-snippets.sh <command>
   offline                        Run the offline tests (no keys needed)
   manifest                       Regenerate coverage.json from the scan (offline, writes the file)
   goldens <pairs.tsv> [--ref <git ref>]
-                                 Regenerate Fixtures/goldens.json from the files at a git ref (default 91c46612, the commit
+                                 Regenerate Fixtures/goldens.json from the files at a git ref (default 68113557, the commit
                                  the goldens were read from). The TSV needs repo_file and id columns. See the README.
   docs-check <docs repo> [--ref <git ref>] [--report-only]
                                  Check the Unity embeds of a docs checkout (no keys needed)
@@ -562,7 +562,7 @@ cmd_manifest() {
 # read from a git archive of the ref, so the working tree and its uncommitted changes do not affect the goldens.
 GOLDENS_TMP=""
 cmd_goldens() {
-    local pairs="" ref="91c46612" commit
+    local pairs="" ref="68113557" commit
     while [ "$#" -gt 0 ]; do
         case "$1" in
             --ref)

@@ -1,7 +1,7 @@
 {
   "source": {
-    "ref": "91c46612",
-    "commit": "91c4661275fe582321c0f8a9d16574506b2a3694"
+    "ref": "68113557",
+    "commit": "681135578c87a6e81db0229044662538a6872489"
   },
   "snippets": [
     {
@@ -494,7 +494,7 @@
       "path": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
       "id": "set_membership_basic_usage",
       "found": true,
-      "text": "try\n{\n    PNResult<PNDataSyncMembershipResult> response = await pubnub.DataSync.SetMembership(new UpdateMembershipParameters\n    {\n        Id = \"membership-alice-summer-sale\",\n        RelationshipClassVersion = 1,\n        Payload = new Dictionary<string, object>\n        {\n            { \"role\", \"moderator\" },\n        },\n    });\n\n    if (!response.Status.Error)\n    {\n        Debug.Log(response.Result.Id);\n    }\n    else\n    {\n        Debug.Log($\"Request can't be executed due to error: {response.Status.ErrorData.Information}\");\n    }\n}\ncatch (Exception ex)\n{\n    Debug.Log($\"Request can't be executed due to error: {ex.Message}\");\n}"
+      "text": "try\n{\n    PNResult<PNDataSyncMembershipResult> response = await pubnub.DataSync.SetMembership(new SetMembershipParameters\n    {\n        Id = \"membership-alice-summer-sale\",\n        RelationshipClassVersion = 1,\n        Payload = new Dictionary<string, object>\n        {\n            { \"role\", \"moderator\" },\n        },\n    });\n\n    if (!response.Status.Error)\n    {\n        Debug.Log(response.Result.Id);\n    }\n    else\n    {\n        Debug.Log($\"Request can't be executed due to error: {response.Status.ErrorData.Information}\");\n    }\n}\ncatch (Exception ex)\n{\n    Debug.Log($\"Request can't be executed due to error: {ex.Message}\");\n}"
     },
     {
       "path": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
@@ -536,7 +536,7 @@
       "path": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
       "id": "update_membership_basic_usage",
       "found": true,
-      "text": "try\n{\n    PNResult<PNDataSyncMembershipResult> response = await pubnub.DataSync.UpdateMembership(new PatchMembershipParameters\n    {\n        Id = \"membership-alice-summer-sale\",\n        Operations = new List<JsonPatchOperation>\n        {\n            new JsonPatchOperation { Op = JsonPatchOperationType.Replace, Path = \"/payload/role\", Value = \"moderator\" },\n        },\n    });\n\n    if (!response.Status.Error)\n    {\n        Debug.Log(response.Result.Id);\n    }\n    else\n    {\n        Debug.Log($\"Request can't be executed due to error: {response.Status.ErrorData.Information}\");\n    }\n}\ncatch (Exception ex)\n{\n    Debug.Log($\"Request can't be executed due to error: {ex.Message}\");\n}"
+      "text": "try\n{\n    PNResult<PNDataSyncMembershipResult> response = await pubnub.DataSync.UpdateMembership(new UpdateMembershipParameters\n    {\n        Id = \"membership-alice-summer-sale\",\n        Operations = new List<JsonPatchOperation>\n        {\n            new JsonPatchOperation { Op = JsonPatchOperationType.Replace, Path = \"/payload/role\", Value = \"moderator\" },\n        },\n    });\n\n    if (!response.Status.Error)\n    {\n        Debug.Log(response.Result.Id);\n    }\n    else\n    {\n        Debug.Log($\"Request can't be executed due to error: {response.Status.ErrorData.Information}\");\n    }\n}\ncatch (Exception ex)\n{\n    Debug.Log($\"Request can't be executed due to error: {ex.Message}\");\n}"
     },
     {
       "path": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",

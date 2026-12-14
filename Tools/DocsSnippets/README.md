@@ -33,7 +33,7 @@ Run everything from the repository root or from this folder.
 | `docs-snippets.sh build` | Builds the project | No |
 | `docs-snippets.sh offline` | Runs the offline tests (`PubNub.Unity.DocsSnippets.Offline`) | No |
 | `docs-snippets.sh manifest` | Regenerates `coverage.json` from the scan | No |
-| `docs-snippets.sh goldens <pairs.tsv> [--ref <git ref>]` | Regenerates `Fixtures/goldens.json` from the old sample files at a git ref (default `91c46612`, the commit the goldens were read from). See [Goldens](#goldens) | No |
+| `docs-snippets.sh goldens <pairs.tsv> [--ref <git ref>]` | Regenerates `Fixtures/goldens.json` from the old sample files at a git ref (default `68113557`, the commit the goldens were read from). See [Goldens](#goldens) | No |
 | `docs-snippets.sh docs-check <docs repo> [--ref <git ref>] [--report-only]` | Checks the Unity embeds of a docs checkout | No |
 | `docs-snippets.sh run all` | Runs the live tests of every group in `groups.json` in one editor launch. CI uses this | Open role |
 | `docs-snippets.sh run <group>` | Runs the live tests of one group from `groups.json` in the editor | Open role |
@@ -277,8 +277,11 @@ from a git archive of the ref, so uncommitted changes in the working tree do not
 endings, because the docs fetch LF bytes.
 
 The old sample files live at `PubNubUnity/Assets/Snippets` in the history, before the samples moved to
-`PubNubUnity/Assets/DocsSnippets`. Regenerate from a ref that still holds that folder. The default is `91c46612`, the
-commit that the goldens were read from:
+`PubNubUnity/Assets/DocsSnippets`. Regenerate from a ref that still holds that folder. The default is `68113557`, the
+commit that the goldens were read from. It is the last commit that changed the folder, and it holds the fixed
+`DataSyncSample.cs`, which the published `set_membership_basic_usage` and `update_membership_basic_usage` regions follow.
+The folder is byte-identical at `91c46612` except for that file, so the goldens of every other id are the same at both
+refs. The goldens hold one ref for all their entries. When the folder changes again, regenerate them from the newer ref.
 
 ```bash
 Tools/DocsSnippets/docs-snippets.sh goldens <pairs.tsv>
