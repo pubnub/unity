@@ -670,7 +670,11 @@
       "oldId": "datasync_local_copy_sync",
       "newPath": "PubNubUnity/Assets/DocsSnippets/Live/Publish/PublishSubscribeDataSyncDocsTests.cs",
       "newId": "datasync_local_copy_sync",
-      "approved": null
+      "approved": {
+        "date": "2026-12-15",
+        "note": "refresh failure prints a line (else branch in RefreshLocalCopy)",
+        "text": "PNDataSyncEntityResult localCopy = null;\n\nasync void RefreshLocalCopy()\n{\n    PNResult<PNDataSyncEntityResult> response = await pubnub.DataSync.GetEntity(new GetEntityParameters\n    {\n        Id = \"product-sneaker-42\",\n    });\n\n    if (!response.Status.Error)\n    {\n        localCopy = response.Result;\n    }\n    else\n    {\n        Debug.Log(\"refresh failed: \" + response.Status.ErrorData?.Information);\n    }\n}\n\nvoid ApplyEvent(PNDataSyncEventResult dataSyncEvent)\n{\n    const string objectId = \"product-sneaker-42\";\n\n    // This channel can also receive relationship events and events about\n    // connected entities. Only apply events for the fetched entity.\n    // `Product` is a class of your own, so its events report Type \"entity\".\n    // A built-in user, channel, or membership reports \"user\", \"channel\", or \"membership\".\n    if (dataSyncEvent.Type != \"entity\")\n    {\n        return;\n    }\n\n    if (dataSyncEvent.Event == \"delete\")\n    {\n        if (dataSyncEvent.Id != objectId)\n        {\n            return;\n        }\n\n        localCopy = null;\n        return;\n    }\n\n    PNDataSyncEntityResult changedEntity = dataSyncEvent.EntityData;\n    if (changedEntity == null || changedEntity.Id != objectId)\n    {\n        return;\n    }\n\n    // Skip events that are older than what you already have.\n    if (localCopy != null && string.CompareOrdinal(changedEntity.UpdatedAt, localCopy.UpdatedAt) <= 0)\n    {\n        return;\n    }\n\n    localCopy = changedEntity;\n}"
+      }
     },
     {
       "oldPath": "PubNubUnity/Assets/Snippets/Publish/PublishSubscribeSample.cs",
@@ -950,7 +954,11 @@
       "oldId": "parse_token_categories",
       "newPath": "PubNubUnity/Assets/DocsSnippets/Live/AccessManager/AccessManagerDocsTests.cs",
       "newId": "parse_token_categories",
-      "approved": null
+      "approved": {
+        "date": "2026-12-15",
+        "note": "null-safe reads of the categories, so a token without a category reads as false",
+        "text": "PNTokenContent parsedTokenContent =\n    pubnub.ParseToken(\n        \"p0thisAkFl043rhDdHRsCkNyZXisRGNoYW6hanNlY3JldAFDZ3Jwsample3KgQ3NwY6BDcGF0pERjaGFuoENnctokenVzcqBDc3BjoERtZXRhoENzaWdYIGOAeTyWGJI\");\n\n// category permissions are decoded from the \"cat\" section of the token\nbool canListChannelMetadata = parsedTokenContent.Categories?.Channels?.Get ?? false;\nbool canListUuidMetadata = parsedTokenContent.Categories?.Uuids?.Get ?? false;\nDebug.Log($\"Channels get: {canListChannelMetadata}, uuids get: {canListUuidMetadata}\");"
+      }
     },
     {
       "oldPath": "PubNubUnity/Assets/Snippets/AccessManager/AccessManagerSample.cs",
@@ -1083,7 +1091,11 @@
       "oldId": "update_entity_multiple_operations",
       "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncEntitiesDocsTests.cs",
       "newId": "update_entity_multiple_operations",
-      "approved": null
+      "approved": {
+        "date": "2026-12-15",
+        "note": "read the stored product first and pass its ETag in IfMatch",
+        "text": "try\n{\n    // Read the product first, so that the eTag in IfMatch is the one the service stores.\n    PNResult<PNDataSyncEntityResult> current = await pubnub.DataSync.GetEntity(new GetEntityParameters\n    {\n        Id = \"product-sneaker-42\",\n    });\n\n    PNResult<PNDataSyncEntityResult> response = await pubnub.DataSync.UpdateEntity(new UpdateEntityParameters\n    {\n        Id = \"product-sneaker-42\",\n        Operations = new List<JsonPatchOperation>\n        {\n            new JsonPatchOperation { Op = JsonPatchOperationType.Test, Path = \"/payload/stock\", Value = 8 },\n            new JsonPatchOperation { Op = JsonPatchOperationType.Replace, Path = \"/payload/price\", Value = 74.99 },\n            new JsonPatchOperation { Op = JsonPatchOperationType.Add, Path = \"/payload/tags/-\", Value = \"clearance\" },\n            new JsonPatchOperation { Op = JsonPatchOperationType.Remove, Path = \"/payload/legacy/field\" },\n            new JsonPatchOperation { Op = JsonPatchOperationType.Move, Path = \"/payload/displayName\", From = \"/payload/legacyName\" },\n            new JsonPatchOperation { Op = JsonPatchOperationType.Copy, Path = \"/payload/previousName\", From = \"/payload/displayName\" },\n        },\n        IfMatch = current.Result.ETag,\n    });\n\n    if (!response.Status.Error)\n    {\n        Debug.Log(response.Result.Id);\n    }\n    else\n    {\n        Debug.Log($\"Request can't be executed due to error: {response.Status.ErrorData.Information}\");\n    }\n}\ncatch (Exception ex)\n{\n    Debug.Log($\"Request can't be executed due to error: {ex.Message}\");\n}"
+      }
     },
     {
       "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",
@@ -1167,7 +1179,11 @@
       "oldId": "set_user_basic_usage",
       "newPath": "PubNubUnity/Assets/DocsSnippets/Live/DataSync/DataSyncObjectsDocsTests.cs",
       "newId": "set_user_basic_usage",
-      "approved": null
+      "approved": {
+        "date": "2026-12-15",
+        "note": "read the stored user first and pass its ETag in IfMatch",
+        "text": "try\n{\n    // Read the user first, so that the eTag in IfMatch is the one the service stores.\n    PNResult<PNDataSyncUserResult> current = await pubnub.DataSync.GetUser(new GetUserParameters\n    {\n        Id = \"user-alice\",\n    });\n\n    PNResult<PNDataSyncUserResult> response = await pubnub.DataSync.SetUser(new SetUserParameters\n    {\n        Id = \"user-alice\",\n        EntityClassVersion = 1,\n        Payload = new Dictionary<string, object>\n        {\n            { \"name\", \"Alice B.\" },\n            { \"type\", \"shopper\" },\n        },\n        IfMatch = current.Result.ETag,\n    });\n\n    if (!response.Status.Error)\n    {\n        Debug.Log(response.Result.Id);\n    }\n    else\n    {\n        Debug.Log($\"Request can't be executed due to error: {response.Status.ErrorData.Information}\");\n    }\n}\ncatch (Exception ex)\n{\n    Debug.Log($\"Request can't be executed due to error: {ex.Message}\");\n}"
+      }
     },
     {
       "oldPath": "PubNubUnity/Assets/Snippets/DataSync/DataSyncSample.cs",

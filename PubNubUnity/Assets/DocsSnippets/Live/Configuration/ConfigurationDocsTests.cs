@@ -19,7 +19,8 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Configuration {
     /// Live tests of the configuration docs samples (Configuration/ConfigurationSample.cs). The text between a start marker
     /// and its end marker is the published sample. The samples that build a client without keys, and the samples that only set
     /// configuration values, are compiled only, because the C# SDK docs tests cover them. The live tests keep the samples that
-    /// build a client with the Unity layer, and the WebGL and HTTP/2 variants.
+    /// build a client with the Unity layer, and the WebGL and HTTP/2 variants. The crypto sample only sets configuration values,
+    /// so its test pins the crypto module that the sample leaves in effect.
     /// </summary>
     public class ConfigurationDocsTests : DocsSnippetTest {
         [UnityTest]
@@ -60,6 +61,11 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Configuration {
             PNConfiguration pnConfiguration = new PNConfiguration(new UserId("myUniqueUserId"));
             // snippet.end
             // lint: compile-only covered by the C# SDK docs tests
+        }
+
+        [UnityTest]
+        public IEnumerator Crypto() {
+            PNConfiguration pnConfiguration = new PNConfiguration(new UserId("myUniqueUserId"));
 
             // snippet.crypto
             // encrypts using 256-bit AES-CBC cipher (recommended)
@@ -72,7 +78,18 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Configuration {
             pnConfiguration.CryptoModule = new CryptoModule(new LegacyCryptor("enigma"),
                 new List<ICryptor> { new AesCbcCryptor("enigma") });
             // snippet.end
-            // lint: compile-only covered by the C# SDK docs tests
+
+            // The second assignment is the module in effect. It encrypts with the legacy cryptor, and it decrypts the legacy
+            // and the AES-CBC formats.
+            const string plainText = "configuration sample";
+            Assert.That(pnConfiguration.CryptoModule, Is.Not.Null, "the crypto module of the sample is not set");
+            var legacyCipherText = pnConfiguration.CryptoModule.Encrypt(plainText);
+            Assert.That(new LegacyCryptor("enigma").Decrypt(legacyCipherText), Is.EqualTo(plainText),
+                "the crypto module of the sample does not encrypt with the legacy cryptor");
+            var aesCipherText = new AesCbcCryptor("enigma").Encrypt(plainText);
+            Assert.That(pnConfiguration.CryptoModule.Decrypt(aesCipherText), Is.EqualTo(plainText),
+                "the crypto module of the sample does not decrypt AES-CBC data");
+            yield return null;
         }
 
         private void GetUserId(Pubnub pubnub) {

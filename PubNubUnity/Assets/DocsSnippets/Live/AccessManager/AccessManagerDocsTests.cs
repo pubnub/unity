@@ -209,8 +209,8 @@ namespace PubnubApi.Unity.DocsSnippets.Live.AccessManager {
                             "p0thisAkFl043rhDdHRsCkNyZXisRGNoYW6hanNlY3JldAFDZ3Jwsample3KgQ3NwY6BDcGF0pERjaGFuoENnctokenVzcqBDc3BjoERtZXRhoENzaWdYIGOAeTyWGJI");
 
                     // category permissions are decoded from the "cat" section of the token
-                    bool canListChannelMetadata = parsedTokenContent.Categories.Channels.Get;
-                    bool canListUuidMetadata = parsedTokenContent.Categories.Uuids.Get;
+                    bool canListChannelMetadata = parsedTokenContent.Categories?.Channels?.Get ?? false;
+                    bool canListUuidMetadata = parsedTokenContent.Categories?.Uuids?.Get ?? false;
                     Debug.Log($"Channels get: {canListChannelMetadata}, uuids get: {canListUuidMetadata}");
                     // snippet.end
             // lint: compile-only covered by the C# SDK docs tests

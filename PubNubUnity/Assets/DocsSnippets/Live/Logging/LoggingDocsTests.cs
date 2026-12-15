@@ -146,9 +146,11 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Logging {
             }
         }
 
-        private void MultipleLoggers() {
+        [UnityTest]
+        public IEnumerator MultipleLoggers() {
             // The published sample reads pnConfiguration, a static field that the sample never assigns, so it starts from null.
             PNConfiguration pnConfiguration = null;
+            var thrown = Assert.Throws<ArgumentNullException>(() => {
             	    // snippet.multiple_loggers
             	    var pubnub = new Pubnub(pnConfiguration);
 
@@ -164,10 +166,18 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Logging {
             		// To remove a custom logger
             	    pubnub.RemoveLogger(fileLogger);
             	    // snippet.end
-            // lint: compile-only covered by the C# SDK docs tests
+            });
+            // new Pubnub throws on the null configuration, before any logger is attached.
+            Assert.That(thrown.ParamName, Is.EqualTo("config"),
+                "multiple_loggers did not fail on the missing configuration of the new client");
+            yield return null;
         }
 
-        private void DisableLogging() {
+        [UnityTest]
+        public IEnumerator DisableLogging() {
+            yield return RunAsync().AsCoroutine();
+
+            async Task RunAsync() {
         	    // snippet.disable_logging
         	    var pubnubConfiguration = new PNConfiguration(new UserId("uniqueUserId"))
                 {
@@ -178,12 +188,35 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Logging {
                 };
                 var pubnub = new Pubnub(pubnubConfiguration);
         	    // snippet.end
-            // lint: compile-only covered by the C# SDK docs tests
+                DocsClients.Track(pubnub);
+                Assert.That(pubnubConfiguration.LogLevel, Is.EqualTo(PubnubLogLevel.None),
+                    "the documented log level is not none");
+
+                // The live copy has the live open keys and log level none, with a logger attached. SetLogger writes the
+                // configuration block to the logger once, even at level none. The request writes no other entry.
+                var live = DocsClients.Recording(Role.Open, "uniqueUserId", config => config.LogLevel = PubnubLogLevel.None);
+                live.SetLogger(new PubnubUnityConsoleLoggerExample());
+                await Wait.Eventually(
+                    () => Task.FromResult(ConfigurationEntries()),
+                    count => count > 0,
+                    "the attached logger wrote the configuration block",
+                    EntryTimeout);
+                var result = await live.Time().ExecuteAsync();
+                Assertions.NoError(result.Status, "time with the live open keys and log level none");
+                await Task.Delay(TimeSpan.FromSeconds(1));
+                Assert.That(ConfigurationEntries(), Is.EqualTo(1),
+                    "the logger did not get exactly one configuration block at log level none");
+            }
         }
 
         /// <summary>The console entries of the Debug level, written by the custom logger or the SDK at that level.</summary>
         private int DebugEntries() {
             return Log.Entries.Count(entry => entry.Message.Contains("[DEBUG]"));
+        }
+
+        /// <summary>The console entries of the configuration block that SetLogger writes to the logger it adds.</summary>
+        private int ConfigurationEntries() {
+            return Log.Entries.Count(entry => entry.Message.Contains("PubNub Create with configuration"));
         }
     }
 }

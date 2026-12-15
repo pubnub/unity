@@ -147,6 +147,10 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Publish {
                 {
                     localCopy = response.Result;
                 }
+                else
+                {
+                    Debug.Log("refresh failed: " + response.Status.ErrorData?.Information);
+                }
             }
 
             void ApplyEvent(PNDataSyncEventResult dataSyncEvent)

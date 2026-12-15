@@ -238,10 +238,10 @@
       "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
       "id": "crypto",
       "class": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests",
-      "test": "",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Configuration.ConfigurationDocsTests.Crypto",
       "group": "getting-started-config",
       "role": "open",
-      "mode": "compile-only"
+      "mode": "live"
     },
     {
       "path": "PubNubUnity/Assets/DocsSnippets/Live/Configuration/ConfigurationDocsTests.cs",
@@ -1102,19 +1102,19 @@
       "path": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
       "id": "multiple_loggers",
       "class": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests",
-      "test": "",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests.MultipleLoggers",
       "group": "push-misc",
       "role": "open",
-      "mode": "compile-only"
+      "mode": "live"
     },
     {
       "path": "PubNubUnity/Assets/DocsSnippets/Live/Logging/LoggingDocsTests.cs",
       "id": "disable_logging",
       "class": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests",
-      "test": "",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Logging.LoggingDocsTests.DisableLogging",
       "group": "push-misc",
       "role": "open",
-      "mode": "compile-only"
+      "mode": "live"
     },
     {
       "path": "PubNubUnity/Assets/DocsSnippets/Live/MessageActions/MessageActionsDocsTests.cs",
@@ -1264,10 +1264,10 @@
       "path": "PubNubUnity/Assets/DocsSnippets/Live/Misc/MiscDocsTests.cs",
       "id": "create_push_payload_basic_usage",
       "class": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests",
-      "test": "",
+      "test": "PubnubApi.Unity.DocsSnippets.Live.Misc.MiscDocsTests.CreatePushPayloadBasicUsage",
       "group": "push-misc",
       "role": "open",
-      "mode": "compile-only"
+      "mode": "live"
     },
     {
       "path": "PubNubUnity/Assets/DocsSnippets/Live/Presence/PresenceDocsTests.cs",

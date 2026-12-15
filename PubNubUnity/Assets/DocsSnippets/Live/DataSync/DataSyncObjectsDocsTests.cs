@@ -152,6 +152,12 @@ namespace PubnubApi.Unity.DocsSnippets.Live.DataSync {
             // snippet.set_user_basic_usage
             try
             {
+                // Read the user first, so that the eTag in IfMatch is the one the service stores.
+                PNResult<PNDataSyncUserResult> current = await pubnub.DataSync.GetUser(new GetUserParameters
+                {
+                    Id = "user-alice",
+                });
+
                 PNResult<PNDataSyncUserResult> response = await pubnub.DataSync.SetUser(new SetUserParameters
                 {
                     Id = "user-alice",
@@ -161,7 +167,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.DataSync {
                         { "name", "Alice B." },
                         { "type", "shopper" },
                     },
-                    IfMatch = "AbQdEfGhIjKlMn",
+                    IfMatch = current.Result.ETag,
                 });
 
                 if (!response.Status.Error)

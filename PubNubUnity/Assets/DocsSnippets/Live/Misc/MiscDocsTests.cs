@@ -12,9 +12,9 @@ using UnityEngine.TestTools;
 
 namespace PubnubApi.Unity.DocsSnippets.Live.Misc {
     /// <summary>
-    /// Live tests of the miscellaneous docs samples (Misc/MiscSample.cs). The live test keeps the Unity client setup of the
-    /// samples. The encryption, subscription and push payload samples are compiled only, because the C# SDK docs tests run
-    /// them against the live service.
+    /// Live tests of the miscellaneous docs samples (Misc/MiscSample.cs). The live tests keep the Unity client setup of the init
+    /// sample and the push payload sample, which makes no request, so its test pins the payload it builds. The encryption and
+    /// subscription samples are compiled only, because the C# SDK docs tests run them against the live service.
     /// </summary>
     public class MiscDocsTests : DocsSnippetTest {
         [UnityTest]
@@ -142,7 +142,8 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Misc {
             // lint: compile-only covered by the C# SDK docs tests
         }
 
-        private void CreatePushPayloadBasicUsage() {
+        [UnityTest]
+        public IEnumerator CreatePushPayloadBasicUsage() {
                 // snippet.create_push_payload_basic_usage
                 // APNS2 specific delivery settings
                 Apns2Data apns2Data = new Apns2Data
@@ -174,7 +175,33 @@ namespace PubnubApi.Unity.DocsSnippets.Live.Misc {
                     .Custom(customData)
                     .GetPayload();
                 // snippet.end
-            // lint: compile-only covered by the C# SDK docs tests
+
+                // The sample builds the payload without a request. The payload has one entry for APNS2 and one for FCM.
+                Assert.That(payload.Count, Is.EqualTo(2), "the push payload does not have one entry for each push type");
+                Assert.That(payload.ContainsKey("pn_apns") && payload.ContainsKey("pn_fcm"), Is.True,
+                    "the push payload does not have the pn_apns and pn_fcm entries");
+
+                var apns = (Dictionary<string, object>)payload["pn_apns"];
+                var aps = (Dictionary<string, object>)apns["aps"];
+                var alert = (Dictionary<string, object>)aps["alert"];
+                Assert.That(alert["title"], Is.EqualTo("Game update 49ers touchdown"), "the APNS title is not the documented title");
+                Assert.That(alert["body"], Is.EqualTo("The 49ers scored a touchdown"), "the APNS body is not the documented body");
+                Assert.That(aps["badge"], Is.EqualTo(2), "the APNS badge is not the documented badge");
+                Assert.That((int[])apns["score"], Is.EqualTo(new[] { 7, 0 }), "the APNS custom data is not the documented data");
+
+                var pushSettings = (List<Apns2Data>)apns["pn_push"];
+                Assert.That(pushSettings.Count, Is.EqualTo(1), "the APNS2 delivery settings do not hold one entry");
+                Assert.That(pushSettings[0].collapseId, Is.EqualTo("invitations"), "the APNS2 collapse id is not the documented id");
+                Assert.That(pushSettings[0].targets[0].topic, Is.EqualTo("com.meetings.chat.app"),
+                    "the APNS2 target topic is not the documented topic");
+                Assert.That(pushSettings[0].targets[0].environment, Is.EqualTo(PubnubApi.Environment.Development),
+                    "the APNS2 target environment is not development");
+
+                var fcm = (Dictionary<string, object>)payload["pn_fcm"];
+                var fcmData = (Dictionary<string, object>)fcm["data"];
+                Assert.That(fcmData["summary"], Is.EqualTo("Game update 49ers touchdown"), "the FCM summary is not the documented title");
+                Assert.That((int[])fcmData["score"], Is.EqualTo(new[] { 7, 0 }), "the FCM custom data is not the documented data");
+                yield return null;
         }
     }
 }

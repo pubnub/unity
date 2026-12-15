@@ -469,6 +469,12 @@ namespace PubnubApi.Unity.DocsSnippets.Live.DataSync {
             // snippet.update_entity_multiple_operations
             try
             {
+                // Read the product first, so that the eTag in IfMatch is the one the service stores.
+                PNResult<PNDataSyncEntityResult> current = await pubnub.DataSync.GetEntity(new GetEntityParameters
+                {
+                    Id = "product-sneaker-42",
+                });
+
                 PNResult<PNDataSyncEntityResult> response = await pubnub.DataSync.UpdateEntity(new UpdateEntityParameters
                 {
                     Id = "product-sneaker-42",
@@ -481,7 +487,7 @@ namespace PubnubApi.Unity.DocsSnippets.Live.DataSync {
                         new JsonPatchOperation { Op = JsonPatchOperationType.Move, Path = "/payload/displayName", From = "/payload/legacyName" },
                         new JsonPatchOperation { Op = JsonPatchOperationType.Copy, Path = "/payload/previousName", From = "/payload/displayName" },
                     },
-                    IfMatch = "StUvWxYzAbCdEf",
+                    IfMatch = current.Result.ETag,
                 });
 
                 if (!response.Status.Error)
