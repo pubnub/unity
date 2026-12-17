@@ -1,6 +1,6 @@
 ---
 description: Main-thread dispatching (SubscribeCallbackListener, Dispatcher) and async rules in the PubNub Unity layer
-globs: PubNubUnity/Assets/PubNub/Runtime/**/*.cs, PubNubUnity/Assets/PubNub/Samples~/**/*.cs, PubNubUnity/Assets/Example/**/*.cs, PubNubUnity/Assets/Snippets/**/*.cs
+globs: PubNubUnity/Assets/PubNub/Runtime/**/*.cs, PubNubUnity/Assets/PubNub/Samples~/**/*.cs, PubNubUnity/Assets/Example/**/*.cs, PubNubUnity/Assets/DocsSnippets/**/*.cs
 alwaysApply: false
 ---
 

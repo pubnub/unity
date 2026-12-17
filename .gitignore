@@ -23,6 +23,7 @@ ExportedObj/
 *.svd
 *.userprefs
 *.csproj
+!Tools/DocsSnippets/PubNub.Unity.DocsSnippets.Offline.csproj
 *.pidb
 *.suo
 *.sln
@@ -66,3 +67,14 @@ logs
 # AI agent personal settings
 CLAUDE.local.md
 .claude/settings.local.json
+.claude/worktrees/
+
+# Local live test keys
+.env.local
+
+# Docs snippet offline tooling build output
+Tools/DocsSnippets/bin/
+Tools/DocsSnippets/obj/
+Tools/DocsSnippets/out/
+PubNubUnity/Assets/csc.rsp
+PubNubUnity/Assets/csc.rsp.meta

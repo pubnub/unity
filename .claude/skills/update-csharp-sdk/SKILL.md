@@ -53,7 +53,7 @@ Read the C# changes since the last import (the C# repo's `CHANGELOG` and `git lo
 | `IHttpClientService`, `TransportRequest` or `TransportResponse` | `Runtime/Util/UnityWebGLHttpClientService.cs` |
 | New operation or builder method | `Runtime/Adapters/ExecAsyncOperations.cs` and `SubscribeOperation.cs` extensions |
 | `Pubnub` constructor or `SetLogger`/`SetJsonPluggableLibrary` | `Runtime/Util/PubnubUnityUtils.cs` |
-| New or changed docs snippet | `Assets/Snippets/` (mirrors `src/PubnubApi.Snippets/`) |
+| New or changed docs snippet | `PubNubUnity/Assets/DocsSnippets/Live/<Area>/` (the live test of the region), `PubNubUnity/Assets/DocsSnippets/Samples/<Area>/` for whole-file samples, and `Tools/DocsSnippets/repoint.json` for a moved id. Then run `Tools/DocsSnippets/docs-snippets.sh manifest` and `offline`. See "Docs snippets" in AGENTS.md |
 
 Add play-mode tests in `Assets/PubNub/Tests/` for new behavior; `AesGcmCryptoModule.cs` is an example from a previous import. New files need `.meta` files, which Unity generates when the project is opened.
 
